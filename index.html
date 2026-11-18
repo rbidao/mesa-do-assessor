@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa do Assessor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: barra preta no topo, formulário fixo à esquerda, resultados à direita. Identidade vermelho / preto / cinza, tema único. */
+:root {
+  /* tema claro */
+  --ink: #15181b; --ink-2: #3a4046; --muted: #6a7077;
+  --paper: #eceeef; --card: #ffffff; --card-2: #f6f7f8; --line: #d8dbde; --line-2: #b9bec3;
+  --control: #ffffff; --control-off: #f1f2f3;
+  --red: #d6001c; --red-dark: #a80016;
+  --good: #0c7a43; --bad: #d6001c; --warn: #a35a00;
+  --up-bg: rgba(12,122,67,.10); --dn-bg: rgba(214,0,28,.09);
+  --top: #15181b; --top-ink: #ffffff; --top-muted: #c4c8cc;
+  --hero: #15181b; --hero-ink: #ffffff; --hero-muted: #b9bec3;
+  --pressed: #15181b; --pressed-ink: #ffffff;
+  --hl: #fff3f4; --warn-bg: #fff8ee; --grid: #e3e5e7; --chart-2: #3a4046; --chart-ref: #8d949a;
+  --halo: #ffffff; --shadow: none; --bg-art: none;
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  /* tema escuro: grafite profundo, vermelho como acento */
+  --ink: #eceef1; --ink-2: #c3c8cf; --muted: #8b929c;
+  --paper: #0c0e11; --card: #14171c; --card-2: #1a1e24; --line: #252a32; --line-2: #343a44;
+  --control: #0f1216; --control-off: #181b20;
+  --red: #e5303f; --red-dark: #ff6b77;
+  --good: #34d27f; --bad: #ff5468; --warn: #f0a24a;
+  --up-bg: rgba(52,210,127,.13); --dn-bg: rgba(255,84,104,.13);
+  --top: #08090b; --top-ink: #f5f6f8; --top-muted: #9aa1aa;
+  --hero: linear-gradient(150deg, #2a1015 0%, #171a1f 62%); --hero-ink: #ffffff; --hero-muted: #b3a9ab;
+  --pressed: #e5303f; --pressed-ink: #ffffff;
+  --hl: rgba(229,48,63,.10); --warn-bg: rgba(240,162,74,.10); --grid: #22272e; --chart-2: #9aa1aa; --chart-ref: #5d646e;
+  --halo: #14171c; --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
+  --bg-art: radial-gradient(1200px 520px at 85% -120px, rgba(229,48,63,.12), transparent 60%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg-art), var(--paper); background-attachment: fixed; color: var(--ink); font: 15px/1.45 var(--font); -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.num, td.num, th.num { font-variant-numeric: tabular-nums; }
+
+/* barra superior */
+.top { background: var(--top); color: var(--top-ink); border-bottom: 4px solid var(--red); }
+.top-in { max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; min-height: 58px; }
+.brand { font-weight: 700; font-size: 18px; letter-spacing: .01em; padding: 12px 0; }
+.brand span { color: var(--red); }
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.tab { background: none; border: 0; color: var(--top-muted); padding: 19px 14px 15px; border-bottom: 3px solid transparent; cursor: pointer; font-weight: 500; }
+.tab[aria-selected="true"] { color: var(--top-ink); border-bottom-color: var(--red); }
+.tab[aria-disabled="true"] { cursor: default; color: var(--top-muted); opacity: .6; }
+.tab small { font-size: 11px; margin-left: 6px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; color: var(--top-muted); }
+
+.app { max-width: 1240px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 920px) { .app { grid-template-columns: 1fr; } }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 18px; }
+.card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.card h2 .hint { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+
+/* formulário */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+.field:last-child { margin-bottom: 0; }
+.field label, .lbl { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.control { width: 100%; background: var(--control); border: 1px solid var(--line-2); border-radius: 4px; padding: 8px 10px; min-height: 38px; }
+.control:hover { border-color: var(--muted); }
+.control:disabled { background: var(--control-off); color: var(--muted); }
+.suffix { position: relative; }
+.suffix .control { padding-right: 82px; font-family: var(--mono); font-weight: 500; }
+.suffix em { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 12px; color: var(--muted); pointer-events: none; }
+.money { font-family: var(--mono); font-weight: 500; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.chip { background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; color: var(--ink-2); }
+.chip:hover { border-color: var(--red); color: var(--red-dark); }
+.small { font-size: 12.5px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+.seg button { background: var(--control); border: 0; padding: 9px 8px; cursor: pointer; font-weight: 500; color: var(--ink-2); }
+.seg button + button { border-left: 1px solid var(--line-2); }
+.seg button[aria-pressed="true"] { background: var(--pressed); color: var(--pressed-ink); }
+.early-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.err { margin-top: 10px; color: var(--red-dark); font-size: 13px; font-weight: 500; }
+.hidden { display: none !important; }
+
+/* resultados */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 14px 16px; min-width: 0; }
+.tile .k { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.tile .v { font-size: 21px; font-weight: 600; margin: 4px 0 2px; font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+@media (max-width: 1100px) { .tile .v { font-size: 25px; } }
+@media (max-width: 420px) { .tile .v { font-size: 20px; } }
+.tile .s { font-size: 12.5px; color: var(--muted); }
+.tile.main { background: var(--hero); border-color: var(--line); border-top: 4px solid var(--red); }
+.tile.main .k, .tile.main .s { color: var(--hero-muted); }
+.tile.main .v { color: var(--hero-ink); }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+
+.callout { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 4px; padding: 12px 16px; }
+.callout b { font-weight: 600; }
+.callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.callout .btn { margin-top: 8px; display: block; }
+
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; margin: 0; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.chart-wrap { position: relative; }
+.chart-wrap svg { width: 100%; height: auto; display: block; }
+.tip { position: absolute; pointer-events: none; background: var(--top); color: var(--top-ink); border: 1px solid var(--line); font-size: 12.5px; padding: 6px 9px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 500; background: var(--card-2); }
+tr.base td { background: var(--hl); font-weight: 600; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line-2); background: var(--control); color: var(--ink); border-radius: 4px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+.btn:hover { background: var(--card-2); }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.notes { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+
+/* modal */
+.overlay { position: fixed; inset: 0; background: rgba(15,17,19,.66); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+.modal { background: var(--card); border: 1px solid var(--line); border-radius: 8px; width: min(560px, 100%); max-height: calc(100% - 8px); overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.modal h3 { font-size: 17px; }
+.modal textarea { width: 100%; min-height: 280px; resize: vertical; border: 1px solid var(--line-2); background: var(--control); border-radius: 4px; padding: 10px; font: 13.5px/1.5 var(--mono); }
+.modal img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.modal .actions { justify-content: flex-end; }
+.mkt { max-width: 1240px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.mkt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.mkt-head h1 { font-size: 22px; }
+.mkt-head p { margin: 4px 0 0; }
+.mkt-upd { max-width: 440px; font-size: 13px; }
+.mkt-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .mkt-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .mkt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mkt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.mkt-grid .wide { grid-column: 1 / -1; }
+@media (max-width: 920px) { .mkt-grid { grid-template-columns: 1fr; } }
+h3.sub { font-size: 13.5px; font-weight: 600; margin: 16px 0 6px; color: var(--ink-2); }
+h3.sub .hint { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.src { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.src a { color: var(--ink-2); }
+.movers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 420px) { .movers { grid-template-columns: 1fr; } }
+dd .var { font-size: 12.5px; margin-left: 6px; }
+.up { color: var(--good); } .dn { color: var(--bad); }
+.var.up, .var.dn, .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.var.up, .pill.up { background: var(--up-bg); color: var(--good); }
+.var.dn, .pill.dn { background: var(--dn-bg); color: var(--bad); }
+.pill { min-width: 70px; text-align: right; }
+.theme-btn { margin-left: auto; background: transparent; border: 1px solid var(--top-muted); color: var(--top-ink); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer; opacity: .85; }
+.theme-btn:hover { opacity: 1; border-color: var(--top-ink); }
+.foot .upd { margin: 0 0 6px; color: var(--ink-2); font-weight: 500; }
+.foot .upd b { color: var(--good); }
+.foot { max-width: 1240px; margin: 0 auto; padding: 4px 20px 28px; color: var(--muted); font-size: 12.5px; }
+@media (prefers-reduced-motion: no-preference) { .tile, .card { transition: border-color .15s; } }
+</style>
+<script>try { document.documentElement.dataset.mode = localStorage.getItem('mesa-tema') || 'dark'; } catch (e) { document.documentElement.dataset.mode = 'dark'; }</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Mesa do <span>Assessor</span></div>
+    <nav class="tabs" aria-label="Módulos">
+      <button class="tab" aria-selected="true" id="tab-rf">Renda fixa</button>
+      <button class="tab" aria-selected="false" id="tab-mkt">Mercado</button>
+      <button class="tab" aria-disabled="true" title="Módulo futuro">Fundos <small>em breve</small></button>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-btn">Tela clara</button>
+  </div>
+</header>
+
+<main class="app" id="v-rf">
+  <div class="col">
+    <section class="card" aria-labelledby="h-sim">
+      <h2 id="h-sim">Simulação</h2>
+      <div class="field">
+        <label for="prod">Produto</label>
+        <select id="prod" class="control"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ind">Indexador</label>
+          <select id="ind" class="control"></select>
+        </div>
+        <div class="field">
+          <label for="rate" id="rate-l">Taxa</label>
+          <div class="suffix"><input id="rate" class="control" inputmode="decimal" autocomplete="off"><em id="rate-u">% a.a.</em></div>
+        </div>
+      </div>
+      <div class="small" style="margin:-4px 0 12px">Taxa inicial é um exemplo. Ajuste para a oferta do cliente.</div>
+      <div class="row2">
+        <div class="field" style="margin-bottom:4px">
+          <label for="valor">Valor aplicado (total pago)</label>
+          <input id="valor" class="control money" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field" style="margin-bottom:4px">
+          <label for="qtd">Quantidade <span class="small">(opcional)</span></label>
+          <input id="qtd" class="control money" inputmode="decimal" autocomplete="off" placeholder="títulos">
+        </div>
+      </div>
+      <div class="small" id="qtd-hint" style="margin-bottom:12px">Informe a quantidade se for trabalhar com PU por título.</div>
+      <div class="row2">
+        <div class="field">
+          <label for="dtApl">Aplicação</label>
+          <input id="dtApl" type="date" class="control">
+        </div>
+        <div class="field">
+          <label for="dtVenc">Vencimento</label>
+          <input id="dtVenc" type="date" class="control">
+        </div>
+      </div>
+      <div class="chips" id="chips" aria-label="Prazo rápido"></div>
+      <div class="field hidden" id="f-cupom" style="margin-top:12px">
+        <label for="cupom">Pagamento de juros</label>
+        <select id="cupom" class="control">
+          <option value="0">Sem cupom (juros no vencimento)</option>
+          <option value="12">Mensal</option>
+          <option value="2">Semestral</option>
+          <option value="1">Anual</option>
+        </select>
+        <span class="small">Escolha a periodicidade só se o papel paga juros antes do vencimento. Com cupom, o PU volta para perto do valor de compra a cada pagamento.</span>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <span class="lbl">Cálculo</span>
+        <div class="seg" role="group" aria-label="Tipo de cálculo">
+          <button type="button" id="m-hold" aria-pressed="true">Até o vencimento</button>
+          <button type="button" id="m-early" aria-pressed="false">Venda antecipada</button>
+        </div>
+      </div>
+      <div class="early-box hidden" id="early">
+        <div class="field">
+          <label for="dtVenda">Data da venda</label>
+          <input id="dtVenda" type="date" class="control">
+          <div class="chips" style="margin-top:2px"><button type="button" class="chip" id="chip-hoje">Usar hoje</button></div>
+          <span class="small" id="venda-hint"></span>
+        </div>
+        <div class="field">
+          <span class="lbl">Como informar o preço de venda</span>
+          <div class="seg" role="group" aria-label="Forma de informar o preço">
+            <button type="button" id="pm-pu" aria-pressed="true">PU de mercado</button>
+            <button type="button" id="pm-tx" aria-pressed="false">Taxa de mercado</button>
+          </div>
+        </div>
+        <div id="g-pu">
+          <div class="field">
+            <label for="pu" id="pu-l">PU de mercado (R$)</label>
+            <input id="pu" class="control money" inputmode="decimal" autocomplete="off" placeholder="0,00">
+          </div>
+          <div class="small" id="pu-curva" style="margin-bottom:6px"></div>
+          <div class="small" id="pu-total">Sem quantidade, o PU é tratado como o valor total da posição. A taxa de mercado é calculada a partir dele.</div>
+        </div>
+        <div id="g-tx" class="hidden">
+          <div class="field">
+            <label for="mkt" id="mkt-l">Taxa de mercado</label>
+            <div class="suffix"><input id="mkt" class="control" inputmode="decimal" autocomplete="off"><em id="mkt-u">% a.a.</em></div>
+          </div>
+          <div class="small">Taxa que o mercado paga na data da venda para o prazo restante, no mesmo indexador.</div>
+        </div>
+        <div class="field hidden" id="g-cup" style="margin-top:12px">
+          <label for="cupRec">Cupons já recebidos (R$, líquidos)</label>
+          <input id="cupRec" class="control money" inputmode="decimal" autocomplete="off" placeholder="Em branco: estimar pelo modelo">
+          <span class="small">Informe o que caiu na conta. O valor entra na rentabilidade final.</span>
+        </div>
+      </div>
+      <div class="err hidden" id="err" role="alert"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-prem">
+      <h2 id="h-prem">Premissas de mercado <span class="hint">editáveis</span></h2>
+      <div class="lbl" style="margin-bottom:6px">Projetado, de hoje até o vencimento</div>
+      <div class="row2">
+        <div class="field">
+          <label for="cdi">CDI</label>
+          <div class="suffix"><input id="cdi" class="control" inputmode="decimal" autocomplete="off"><em>% a.a.</em></div>
+        </div>
+        <div class="field">
+          <label for="ipca">IPCA</label>
+          <div class="suffix"><input id="ipca" class="control" inputmode="decimal" autocomplete="off"><em>% a.a.</em></div>
+        </div>
+      </div>
+      <div class="lbl" style="margin:12px 0 6px">Realizado, da aplicação até hoje</div>
+      <div class="row2">
+        <div class="field">
+          <label for="cdiR">CDI no período</label>
+          <div class="suffix"><input id="cdiR" class="control" inputmode="decimal" autocomplete="off" placeholder="projetado"><em>% a.a.</em></div>
+        </div>
+        <div class="field">
+          <label for="ipcaR">IPCA no período</label>
+          <div class="suffix"><input id="ipcaR" class="control" inputmode="decimal" autocomplete="off" placeholder="projetado"><em>% a.a.</em></div>
+        </div>
+      </div>
+      <p class="small" style="margin:6px 0 0">Para aplicação anterior a hoje, informe o CDI e o IPCA que de fato correram no período, em % a.a. equivalente. Em branco, vale o projetado também para o passado. Prefixados não usam essas premissas.</p>
+      <p class="small" style="margin:8px 0 0" id="prem-ref"></p>
+      <button type="button" class="chip" id="prem-mkt" style="margin-top:8px">Usar CDI e IPCA do painel</button>
+    </section>
+
+    <section class="card" aria-labelledby="h-cli">
+      <h2 id="h-cli">Material para o cliente</h2>
+      <div class="field">
+        <label for="assessor">Seu nome (aparece no resumo e na imagem)</label>
+        <input id="assessor" class="control" autocomplete="off" placeholder="Nome do assessor">
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="b-wa" type="button">Resumo para WhatsApp</button>
+        <button class="btn" id="b-img" type="button">Imagem para o cliente</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="col" id="out" aria-live="polite"></div>
+</main>
+<main class="mkt hidden" id="v-mkt" aria-labelledby="mkt-h">
+  <div class="mkt-head">
+    <div>
+      <h1 id="mkt-h">Painel de mercado</h1>
+      <p class="small" id="mkt-asof"></p>
+    </div>
+  </div>
+  <div class="tiles mkt-tiles" id="mkt-tiles"></div>
+  <div class="mkt-grid">
+    <section class="card" aria-labelledby="h-jur">
+      <h2 id="h-jur">Juros e inflação</h2>
+      <dl class="kv" id="mkt-jur"></dl>
+      <h3 class="sub">Boletim Focus <span class="hint" id="focus-data"></span></h3>
+      <div class="scroll"><table id="mkt-focus"></table></div>
+      <p class="src" id="focus-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-di">
+      <h2 id="h-di">Curva de juros futuros (DI) <span class="hint" id="di-hint"></span></h2>
+      <div class="legend"><span><i style="border-color:var(--chart-ref);border-top-style:dashed"></i>Dia anterior</span><span><i style="border-color:var(--red)"></i>Fechamento</span></div>
+      <div id="mkt-di"></div>
+      <div class="scroll"><table id="mkt-di-t"></table></div>
+      <p class="src" id="di-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-bol">
+      <h2 id="h-bol">Bolsa brasileira</h2>
+      <dl class="kv" id="mkt-bol"></dl>
+      <div class="movers">
+        <div><h3 class="sub">Maiores altas</h3><table id="mkt-up"></table></div>
+        <div><h3 class="sub">Maiores baixas</h3><table id="mkt-dn"></table></div>
+      </div>
+      <p class="src" id="bol-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-fii">
+      <h2 id="h-fii">Fundos imobiliários (IFIX)</h2>
+      <dl class="kv" id="mkt-fii"></dl>
+      <div class="movers">
+        <div><h3 class="sub">Maiores altas</h3><table id="fii-up"></table></div>
+        <div><h3 class="sub">Maiores baixas</h3><table id="fii-dn"></table></div>
+      </div>
+      <p class="src" id="fii-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-cam">
+      <h2 id="h-cam">Câmbio e cripto</h2>
+      <dl class="kv" id="mkt-cam"></dl>
+      <p class="src" id="cam-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-glo">
+      <h2 id="h-glo">Mercado global</h2>
+      <dl class="kv" id="mkt-glo"></dl>
+      <p class="src" id="glo-src"></p>
+    </section>
+    <section class="card" aria-labelledby="h-com">
+      <h2 id="h-com">Commodities</h2>
+      <dl class="kv" id="mkt-com"></dl>
+      <p class="src" id="com-src"></p>
+    </section>
+    <section class="card wide" aria-labelledby="h-td">
+      <h2 id="h-td">Tesouro Direto <span class="hint" id="td-hint"></span></h2>
+      <div class="scroll"><table id="mkt-td"></table></div>
+      <p class="src" id="td-src"></p>
+    </section>
+  </div>
+</main>
+<div class="foot"><p class="upd" id="foot-upd"></p>Cálculos de apoio à assessoria. Confira os números na plataforma da instituição antes de enviar ao cliente.</div>
+
+<div class="overlay hidden" id="ov-wa" role="dialog" aria-modal="true" aria-labelledby="t-wa">
+  <div class="modal">
+    <h3 id="t-wa">Resumo para WhatsApp</h3>
+    <textarea id="wa-text" readonly></textarea>
+    <div class="actions"><button class="btn" data-close type="button">Fechar</button><button class="btn primary" id="wa-copy" type="button">Copiar texto</button></div>
+  </div>
+</div>
+<div class="overlay hidden" id="ov-img" role="dialog" aria-modal="true" aria-labelledby="t-img">
+  <div class="modal">
+    <h3 id="t-img">Imagem para o cliente</h3>
+    <img id="img-prev" alt="Prévia da imagem da simulação">
+    <div class="small" id="img-msg">No celular, mantenha o dedo sobre a imagem para salvar.</div>
+    <div class="actions"><button class="btn" data-close type="button">Fechar</button><button class="btn" id="img-copy" type="button">Copiar imagem</button><button class="btn primary" id="img-save" type="button">Salvar PNG</button></div>
+  </div>
+</div>
+
+<script>
+/* Motor de cálculo de renda fixa (pt-BR). Sem dependências. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RF = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var MS = 86400000;
+
+  // ---------- datas ----------
+  function utc(y, m, d) { return Date.UTC(y, m - 1, d); }
+  function parseISO(s) { var p = s.split('-').map(Number); return utc(p[0], p[1], p[2]); }
+  function fmtISO(t) { return new Date(t).toISOString().slice(0, 10); }
+  function addMonths(t, n) {
+    var d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    return Date.UTC(ny, nm, Math.min(day, last));
+  }
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7,
+      m = Math.floor((a + 11 * h + 22 * l) / 451), month = Math.floor((h + l - 7 * m + 114) / 31),
+      day = ((h + l - 7 * m + 114) % 31) + 1;
+    return utc(y, month, day);
+  }
+  var holCache = {};
+  // Feriados nacionais (calendário ANBIMA): fixos + Carnaval, Sexta-feira Santa, Corpus Christi.
+  function holidays(y) {
+    if (holCache[y]) return holCache[y];
+    var s = {};
+    [[1, 1], [4, 21], [5, 1], [9, 7], [10, 12], [11, 2], [11, 15], [12, 25]].forEach(function (x) { s[utc(y, x[0], x[1])] = 1; });
+    if (y >= 2024) s[utc(y, 11, 20)] = 1;
+    var e = easter(y);
+    s[e - 48 * MS] = 1; s[e - 47 * MS] = 1; s[e - 2 * MS] = 1; s[e + 60 * MS] = 1;
+    return (holCache[y] = s);
+  }
+  function isBD(t) {
+    var dow = new Date(t).getUTCDay();
+    if (dow === 0 || dow === 6) return false;
+    return !holidays(new Date(t).getUTCFullYear())[t];
+  }
+  function nextBD(t) { while (!isBD(t)) t += MS; return t; }
+  // dias úteis em (a, b]
+  function du(a, b) {
+    var n = 0;
+    for (var t = a + MS; t <= b; t += MS) if (isBD(t)) n++;
+    return n;
+  }
+  function days(a, b) { return Math.round((b - a) / MS); }
+
+  // ---------- tributos ----------
+  function irRate(d) { return d <= 180 ? 0.225 : d <= 360 ? 0.20 : d <= 720 ? 0.175 : 0.15; }
+  var IOF = [96, 93, 90, 86, 83, 80, 76, 73, 70, 66, 63, 60, 56, 53, 50, 46, 43, 40, 36, 33, 30, 26, 23, 20, 16, 13, 10, 6, 3];
+  function iofRate(d) { if (d >= 30) return 0; if (d < 1) return 0.96; return IOF[d - 1] / 100; }
+
+  // ---------- produtos ----------
+  // tax: 'ir' (IR regressivo) | 'isento' (pessoa física)
+  var PRODUCTS = {
+    cdb:   { label: 'CDB / LC', tax: 'ir', inds: ['POS', 'PRE', 'IPCA', 'CDIS'], coupon: false, def: 'POS' },
+    lci:   { label: 'LCI / LCA', tax: 'isento', inds: ['POS', 'PRE', 'IPCA'], coupon: false, def: 'POS' },
+    cri:   { label: 'CRI / CRA', tax: 'isento', inds: ['POS', 'PRE', 'IPCA', 'CDIS'], coupon: true, def: 'IPCA' },
+    debi:  { label: 'Debênture incentivada', tax: 'isento', inds: ['IPCA', 'PRE', 'CDIS', 'POS'], coupon: true, def: 'IPCA' },
+    debc:  { label: 'Debênture convencional', tax: 'ir', inds: ['CDIS', 'POS', 'IPCA', 'PRE'], coupon: true, def: 'CDIS' },
+    tsel:  { label: 'Tesouro Selic', tax: 'ir', inds: ['CDIS'], coupon: false, def: 'CDIS' },
+    tpre:  { label: 'Tesouro Prefixado', tax: 'ir', inds: ['PRE'], coupon: false, def: 'PRE' },
+    tprej: { label: 'Tesouro Prefixado c/ juros semestrais', tax: 'ir', inds: ['PRE'], coupon: true, fixedCoupon: 2, def: 'PRE' },
+    tipca: { label: 'Tesouro IPCA+', tax: 'ir', inds: ['IPCA'], coupon: false, def: 'IPCA' },
+    tipcaj:{ label: 'Tesouro IPCA+ c/ juros semestrais', tax: 'ir', inds: ['IPCA'], coupon: true, fixedCoupon: 2, def: 'IPCA' }
+  };
+  var INDS = {
+    PRE:  { label: 'Prefixado', unit: '% a.a.' },
+    POS:  { label: '% do CDI', unit: '% do CDI' },
+    CDIS: { label: 'CDI + taxa', unit: '% a.a.' },
+    IPCA: { label: 'IPCA + taxa', unit: '% a.a.' }
+  };
+
+  // fator de acúmulo para n dias úteis
+  function factor(ind, rate, n, ctx) {
+    var cdi = ctx.cdi / 100, ipca = ctx.ipca / 100;
+    switch (ind) {
+      case 'PRE': return Math.pow(1 + rate / 100, n / 252);
+      case 'POS': return Math.pow(1 + (Math.pow(1 + cdi, 1 / 252) - 1) * (rate / 100), n);
+      case 'CDIS': return Math.pow(1 + cdi, n / 252) * Math.pow(1 + rate / 100, n / 252);
+      case 'IPCA': return Math.pow((1 + ipca) * (1 + rate / 100), n / 252);
+    }
+    throw new Error('indexador inválido: ' + ind);
+  }
+
+  // fator de acúmulo entre duas datas, com CDI/IPCA realizados até ctx.cut (hoje) e projetados depois.
+  // ctx: {cdi, ipca} projetados; opcionais cdiR, ipcaR (realizados no período) e cut (data de corte).
+  function acc(ind, rate, a, b, ctx) {
+    if (ind === 'PRE') return Math.pow(1 + rate / 100, du(a, b) / 252);
+    var total = du(a, b), nR = 0;
+    if (ctx.cut !== undefined && ctx.cut !== null && ctx.cut > a) nR = du(a, Math.min(b, ctx.cut));
+    if (nR === 0) return factor(ind, rate, total, ctx);
+    var ctxR = { cdi: ctx.cdiR > 0 ? ctx.cdiR : ctx.cdi, ipca: ctx.ipcaR !== undefined && ctx.ipcaR !== null && !isNaN(ctx.ipcaR) ? ctx.ipcaR : ctx.ipca };
+    return factor(ind, rate, nR, ctxR) * factor(ind, rate, total - nR, ctx);
+  }
+
+  // ---------- fluxo de caixa bruto (modelo a par) ----------
+  // in: {prod, ind, rate, P, t0, T, perYear (0|1|2|12), ctx}
+  function schedule(inp) {
+    var t0 = inp.t0, T = nextBD(inp.T), P = inp.P, flows = [];
+    var per = inp.perYear || 0;
+    var dates = [];
+    if (per > 0) {
+      var step = 12 / per, k = 0, d;
+      while (true) {
+        d = addMonths(inp.T, -step * k); // âncora no vencimento contratual; cada data é ajustada a dia útil
+        if (d <= t0) break;
+        dates.unshift(nextBD(d));
+        k++;
+      }
+      if (dates[dates.length - 1] !== T) dates.push(T);
+    } else dates = [T];
+    var prev = t0, ipcaMode = inp.ind === 'IPCA';
+    dates.forEach(function (d, i) {
+      var dup = du(prev, d), du0 = du(t0, d), last = i === dates.length - 1;
+      var coupon = 0, principal = 0, base = 0;
+      if (per === 0) {
+        var gross = P * acc(inp.ind, inp.rate, t0, d, inp.ctx);
+        principal = gross; base = gross - P;
+      } else if (ipcaMode) {
+        var vna = P * acc('IPCA', 0, t0, d, inp.ctx);
+        coupon = vna * (Math.pow(1 + inp.rate / 100, dup / 252) - 1);
+        if (last) { principal = vna; }
+        base = coupon + (last ? vna - P : 0);
+      } else {
+        coupon = P * (acc(inp.ind, inp.rate, prev, d, inp.ctx) - 1);
+        if (last) principal = P;
+        base = coupon;
+      }
+      flows.push({ date: d, du0: du0, dias: days(t0, d), coupon: coupon, principal: principal, gross: coupon + principal, base: base });
+      prev = d;
+    });
+    return flows;
+  }
+
+  function taxOn(prodTax, base, dias, iofDias) {
+    var b = Math.max(0, base), iof = 0, ir = 0;
+    if (iofDias !== undefined && iofDias < 30) iof = b * iofRate(iofDias);
+    if (prodTax === 'ir') ir = (b - iof) * irRate(dias);
+    return { ir: ir, iof: iof };
+  }
+
+  function xirr(flows) { // flows: [{t, v}]
+    var t0 = flows[0].t;
+    function f(x) { var s = 0; flows.forEach(function (c) { s += c.v / Math.pow(1 + x, (c.t - t0) / MS / 365); }); return s; }
+    var lo = -0.95, hi = 20, flo = f(lo), fhi = f(hi);
+    if (flo * fhi > 0) return NaN;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2, fm = f(mid);
+      if (flo * fm <= 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+  function toBase252(x, dCorr, duT) { return Math.pow(1 + x, (dCorr / 365) * (252 / duT)) - 1; }
+
+  // ---------- duration ----------
+  // items: [{g: fluxo bruto nominal, n: dias úteis até o fluxo}]; rate: taxa usada para descontar (mesmo indexador).
+  // Macaulay em anos (base 252) ponderada pelo valor presente de cada fluxo; modificada = Macaulay / (1 + taxa efetiva a.a.).
+  function durOf(items, ind, rate, ctx) {
+    var pv = 0, w = 0;
+    items.forEach(function (it) {
+      var v = it.g / factor(ind, rate, it.n, ctx);
+      pv += v; w += v * (it.n / 252);
+    });
+    if (!(pv > 0)) return { mac: NaN, mod: NaN, yEff: NaN };
+    var mac = w / pv, yEff = factor(ind, rate, 252, ctx) - 1;
+    return { mac: mac, mod: mac / (1 + yEff), yEff: yEff };
+  }
+
+  // ---------- resultado até o vencimento ----------
+  function hold(inp) {
+    var prod = PRODUCTS[inp.prod], flows = schedule(inp), P = inp.P, t0 = inp.t0;
+    var cf = [{ t: t0, v: -P }], totIR = 0, totGross = 0, totNet = 0;
+    flows.forEach(function (f) {
+      var tx = taxOn(prod.tax, f.base, f.dias);
+      f.ir = tx.ir; f.net = f.gross - tx.ir;
+      totIR += tx.ir; totGross += f.gross; totNet += f.net;
+      cf.push({ t: f.date, v: f.net });
+    });
+    var last = flows[flows.length - 1], x = xirr(cf);
+    var duT = last.du0, D = last.dias;
+    var xg = xirr([{ t: t0, v: -P }].concat(flows.map(function (f) { return { t: f.date, v: f.gross }; })));
+    var res = {
+      flows: flows, P: P, totGross: totGross, totNet: totNet, totIR: totIR,
+      ganhoBruto: totGross - P, ganhoLiq: totNet - P,
+      irAliq: prod.tax === 'ir' ? irRate(D) : 0, dias: D, du: duT,
+      aaLiq: toBase252(x, D, duT), aaBruta: toBase252(xg, D, duT), xirrLiq: x,
+      periodoLiq: totNet / P - 1, cashflow: cf,
+      dur: durOf(flows.map(function (f) { return { g: f.gross, n: f.du0 }; }), inp.ind, inp.rate, inp.ctx)
+    };
+    if (prod.tax === 'isento') {
+      var Geq = (Math.pow(1 + x, D / 365) - 1) / (1 - irRate(D));
+      var dcdi = Math.pow(1 + inp.ctx.cdi / 100, 1 / 252) - 1;
+      res.eq = { aliq: irRate(D), aaPre: Math.pow(1 + Geq, 252 / duT) - 1, pctCdi: (Math.pow(1 + Geq, 1 / duT) - 1) / dcdi * 100 };
+    }
+    return res;
+  }
+
+  // ---------- venda antecipada (marcação a mercado) ----------
+  // inp + S (data da venda) + (mkt = taxa de mercado  OU  pu = valor de mercado total da posição, em R$)
+  // opcional: cupomRec = cupons líquidos realmente recebidos até a venda (substitui a estimativa do modelo)
+  function early(inp) {
+    var prod = PRODUCTS[inp.prod], P = inp.P, t0 = inp.t0;
+    var flows = schedule(inp), S = nextBD(inp.S);
+    var T = flows[flows.length - 1].date;
+    if (S >= T) throw new Error('A data de venda deve ser anterior ao vencimento.');
+    var dias = days(t0, S), duS = du(t0, S);
+
+    // fluxos futuros (após a venda) com dias úteis até cada um, calculados uma única vez
+    var after = [];
+    flows.forEach(function (f) { if (f.date > S) after.push({ g: f.gross, n: du(S, f.date) }); });
+    function pr(m) {
+      var v = 0;
+      for (var i = 0; i < after.length; i++) v += after[i].g / factor(inp.ind, m, after[i].n, inp.ctx);
+      return v;
+    }
+    // taxa de mercado implícita em um preço (pr é decrescente na taxa)
+    function solve(target) {
+      var lo = inp.ind === 'POS' ? 0.0001 : -90, hi = inp.ind === 'POS' ? 1000 : 500;
+      if (!(target > 0) || pr(lo) < target || pr(hi) > target) return NaN;
+      for (var i = 0; i < 200; i++) {
+        var mid = (lo + hi) / 2;
+        if (pr(mid) > target) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+    var puMode = inp.pu !== undefined && inp.pu !== null && !isNaN(inp.pu);
+    var mkt = puMode ? solve(inp.pu) : inp.mkt, warn = null;
+    if (puMode) {
+      var implausible = !isNaN(mkt) && (inp.ind === 'POS' ? (mkt < 20 || mkt > 300) : (mkt < -5 || mkt > 60));
+      if (isNaN(mkt) || implausible) {
+        var fm = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+        var curveNow = pr(inp.rate), qtd = inp.qtd > 1 ? inp.qtd : 0, ratio = curveNow > 0 ? inp.pu / curveNow : NaN, suggest = null, msg;
+        if (qtd && ratio > qtd * 0.6 && ratio < qtd * 1.6) {
+          suggest = P * qtd;
+          msg = 'O valor aplicado (' + fm(P) + ') parece ser o PU de compra de um título. Com ' + qtd + ' títulos, o total aplicado seria ' + fm(suggest) +
+            ' (o valor aplicado é o total pago; o PU de mercado é por título).';
+        } else {
+          msg = 'O PU informado (' + fm(inp.pu) + (qtd ? ' no total, ' + qtd + ' títulos' : ' no total') + ') está ' + (ratio > 1 ? 'bem acima' : 'bem abaixo') + ' da curva do papel (cerca de ' + fm(curveNow) +
+            '), então a taxa de mercado implícita ' + (isNaN(mkt) ? 'não pôde ser calculada' : 'ficou fora do razoável (' + mkt.toFixed(2).replace('.', ',') + (inp.ind === 'POS' ? '% do CDI' : '% a.a.') + ')') +
+            '. Venda, IR e rentabilidade abaixo usam o PU informado como digitado. Confira PU, quantidade, valor aplicado e datas.';
+        }
+        warn = { msg: msg, suggestP: suggest };
+      }
+    }
+
+    // cupons recebidos até a venda: modelo, ou valor informado (distribuído nas datas de cupom do modelo)
+    var rec = [], recNet = 0, recGross = 0, recIR = 0;
+    flows.forEach(function (f) {
+      if (f.date <= S) {
+        var tx = taxOn(prod.tax, f.base, f.dias);
+        rec.push({ t: f.date, net: f.gross - tx.ir, gross: f.gross, ir: tx.ir });
+      }
+    });
+    var modelRec = rec.reduce(function (s, r) { return s + r.net; }, 0), recSource = 'modelo';
+    var curveCupGross = rec.reduce(function (s, r) { return s + r.gross; }, 0); // cupons brutos que a curva teria pago até a venda
+    if (inp.cupomRec !== undefined && inp.cupomRec !== null && !isNaN(inp.cupomRec)) {
+      recSource = 'informado';
+      if (modelRec > 0) {
+        var k = inp.cupomRec / modelRec;
+        rec = rec.map(function (r) { return { t: r.t, net: r.net * k, gross: r.gross * k, ir: r.ir * k }; });
+      } else rec = inp.cupomRec > 0 ? [{ t: S, net: inp.cupomRec, gross: inp.cupomRec, ir: 0 }] : [];
+    }
+    rec.forEach(function (r) { recNet += r.net; recGross += r.gross; recIR += r.ir; });
+
+    function at(m, exactPrice) {
+      var price = exactPrice !== undefined ? exactPrice : pr(m);
+      var cf = [{ t: t0, v: -P }];
+      rec.forEach(function (r) { cf.push({ t: r.t, v: r.net }); });
+      var gain = price - P, tx = taxOn(prod.tax, gain, dias, dias);
+      var netSale = price - tx.ir - tx.iof;
+      cf.push({ t: S, v: netSale });
+      var x = xirr(cf);
+      return { m: m, price: price, ir: tx.ir, iof: tx.iof, netSale: netSale, recNet: recNet, recGross: recGross, recIR: recIR,
+        totalNet: netSale + recNet, ganhoLiq: netSale + recNet - P, irAliq: prod.tax === 'ir' ? irRate(dias) : 0,
+        aaLiq: isNaN(x) ? NaN : toBase252(x, dias, Math.max(duS, 1)), dias: dias, du: duS, gain: gain, xirrLiq: x };
+    }
+    var base = at(mkt, puMode ? inp.pu : undefined);
+    var step = inp.ind === 'POS' ? 2.5 : 0.5, sens = [];
+    for (var k2 = -2; k2 <= 2; k2++) {
+      if (k2 === 0) { sens.push(base); continue; }
+      var m = mkt + k2 * step; if (!isNaN(m) && (inp.ind !== 'POS' || m > 0)) sens.push(at(m));
+    }
+    // PU na curva: valor aplicado rentabilizado da aplicação até a venda pelo indexador e taxa contratados
+    // (CDI/IPCA realizados até hoje, projetados depois). Com cupons: principal (corrigido) + juros desde o último cupom.
+    var lastCup = t0;
+    flows.forEach(function (f) { if (f.date <= S && f.date < T && inp.perYear > 0) lastCup = f.date; });
+    var curveAccr;
+    if (!(inp.perYear > 0)) curveAccr = P * acc(inp.ind, inp.rate, t0, S, inp.ctx);
+    else if (inp.ind === 'IPCA') {
+      var vnaS = P * acc('IPCA', 0, t0, S, inp.ctx);
+      curveAccr = vnaS * Math.pow(1 + inp.rate / 100, du(lastCup, S) / 252);
+    } else curveAccr = P * acc(inp.ind, inp.rate, lastCup, S, inp.ctx);
+    base.curve = curveAccr; base.curvePV = pr(inp.rate); base.curveLastCup = lastCup;
+    base.curveTotal = P * acc(inp.ind, inp.rate, t0, S, inp.ctx); // tudo o que a curva rendeu desde a aplicação, sem retirar cupons
+    base.sens = sens; base.S = S; base.T = T;
+    // mercado x curva: só o PU e PU + cupons recebidos (bruto)
+    base.curveCupGross = curveCupGross;
+    base.totalMarket = base.price + recGross;
+    base.totalCurve = base.curve + curveCupGross;
+    base.ageioTot = base.totalMarket / base.totalCurve - 1;
+    base.rentMkt = base.totalMarket / P - 1;
+    base.rentCurve = base.totalCurve / P - 1;
+    // duration realizada: prazo médio ponderado dos fluxos líquidos desde a aplicação até a venda
+    base.durReal = NaN;
+    if (!isNaN(base.xirrLiq)) {
+      var items = rec.map(function (r) { return { t: r.t, v: r.net }; }).concat([{ t: S, v: base.netSale }]), num = 0, den = 0;
+      items.forEach(function (it) {
+        var pv = it.v / Math.pow(1 + base.xirrLiq, (it.t - t0) / MS / 365);
+        num += pv * du(t0, it.t) / 252; den += pv;
+      });
+      if (den > 0) base.durReal = num / den;
+    }
+    base.restDias = days(S, T); base.restDu = du(S, T);
+    base.dur = durOf(after, inp.ind, isNaN(mkt) ? inp.rate : mkt, inp.ctx);
+    base.warn = warn;
+    base.ageio = base.price / base.curve - 1;
+    base.puMode = puMode; base.mkt = mkt; base.recSource = recSource; base.modelRec = modelRec;
+    base.holdRef = hold(inp);
+    return base;
+  }
+
+  // evolução do valor líquido (resgate "na curva") para gráfico — só sem cupom
+  function curveSeries(inp, n) {
+    var prod = PRODUCTS[inp.prod], t0 = inp.t0, T = nextBD(inp.T), P = inp.P, out = [];
+    var total = days(t0, T);
+    for (var i = 0; i <= n; i++) {
+      var t = t0 + Math.round(total * i / n) * MS;
+      var gross = P * acc(inp.ind, inp.rate, t0, t, inp.ctx);
+      var dias = days(t0, t), tx = taxOn(prod.tax, gross - P, dias, dias);
+      out.push({ t: t, gross: gross, net: gross - tx.ir - tx.iof });
+    }
+    return out;
+  }
+
+  return { acc: acc, PRODUCTS: PRODUCTS, INDS: INDS, hold: hold, early: early, schedule: schedule, curveSeries: curveSeries,
+    durOf: durOf, util: { parseISO: parseISO, fmtISO: fmtISO, du: du, days: days, isBD: isBD, nextBD: nextBD, addMonths: addMonths, irRate: irRate, iofRate: iofRate, factor: factor, xirr: xirr, holidays: holidays } };
+});
+
+</script>
+<script>
+window.MKT_FILE = 'dados.js';
+document.write('<script src="dados.js?t=' + Date.now() + '"><\/script>');
+</script>
+<script>
+(function () {
+  'use strict';
+  var U = RF.util, MS = 86400000;
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  /* ---------- formatação ---------- */
+  function brl(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function nf(v, d) { d = d === undefined ? 2 : d; return v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function pct(v, d) { return nf(v * 100, d === undefined ? 2 : d) + '%'; }
+  function dt(t) { var d = new Date(t); return pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear(); }
+  var MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  function mes(t) { var d = new Date(t); return MES[d.getUTCMonth()] + '/' + String(d.getUTCFullYear()).slice(2); }
+  function num(s) {
+    s = String(s).replace(/[^\d,.\-]/g, '');
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    return parseFloat(s);
+  }
+  function iso(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) ? U.parseISO(s) : NaN; }
+  function isoOf(t) { return U.fmtISO(t); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function aliq(a) { return nf(a * 100, 1).replace(',0', '') + '%'; }
+
+  /* ---------- estado e padrões ---------- */
+  var DEF = {
+    cdb: ['POS', 110], lci: ['POS', 92], cri: ['IPCA', 7.5], debi: ['IPCA', 7.2], debc: ['CDIS', 2],
+    tsel: ['CDIS', 0.1], tpre: ['PRE', 13.9], tprej: ['PRE', 13.9], tipca: ['IPCA', 7.6], tipcaj: ['IPCA', 7.6]
+  };
+  var IND_DEF = { PRE: 14, POS: 100, CDIS: 1.5, IPCA: 7 };
+  var mode = 'hold', pmode = 'pu', puAuto = true, vendaAuto = true, mktTouched = false, last = null;
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem('mesa-rf') || '{}') || {}; } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem('mesa-rf', JSON.stringify({ cdi: $('cdi').value, ipca: $('ipca').value, assessor: $('assessor').value })); } catch (e) {} }
+
+  function rateText(ind, r) {
+    if (isNaN(r)) return '—';
+    r = nf(r, ind === 'POS' ? 1 : 2).replace(/,0$/, '');
+    return ind === 'PRE' ? r + '% a.a. prefixado' : ind === 'POS' ? r + '% do CDI' : ind === 'CDIS' ? 'CDI + ' + r + '% a.a.' : 'IPCA + ' + r + '% a.a.';
+  }
+  function unitText(ind) { return ind === 'POS' ? '% do CDI' : '% a.a.'; }
+
+  /* ---------- montagem do formulário ---------- */
+  var prodSel = $('prod'), indSel = $('ind');
+  Object.keys(RF.PRODUCTS).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = RF.PRODUCTS[k].label; prodSel.appendChild(o);
+  });
+  function fillInds(prod, keep) {
+    var p = RF.PRODUCTS[prod], cur = indSel.value;
+    indSel.innerHTML = '';
+    p.inds.forEach(function (i) { var o = document.createElement('option'); o.value = i; o.textContent = RF.INDS[i].label; indSel.appendChild(o); });
+    indSel.value = keep && p.inds.indexOf(cur) >= 0 ? cur : p.def;
+    indSel.disabled = p.inds.length === 1;
+  }
+  function fillCupom(prod) {
+    var p = RF.PRODUCTS[prod], f = $('f-cupom'), s = $('cupom');
+    if (!p.coupon) { f.classList.add('hidden'); s.value = '0'; return; }
+    f.classList.remove('hidden');
+    if (p.fixedCoupon) { s.value = String(p.fixedCoupon); s.disabled = true; }
+    else { s.disabled = false; if (s.dataset.prod !== prod) s.value = '0'; }
+    s.dataset.prod = prod;
+  }
+  function labels() {
+    var ind = indSel.value;
+    $('rate-u').textContent = unitText(ind); $('mkt-u').textContent = unitText(ind);
+    $('rate-l').textContent = ind === 'POS' ? 'Taxa (% do CDI)' : ind === 'PRE' ? 'Taxa prefixada' : ind === 'CDIS' ? 'Spread sobre o CDI' : 'Taxa real sobre o IPCA';
+    $('mkt-l').textContent = ind === 'POS' ? 'Taxa de mercado (% CDI)' : 'Taxa de mercado';
+  }
+  function setRate(v) { $('rate').value = nf(v, ind2d()); if (!mktTouched) $('mkt').value = $('rate').value; }
+  function ind2d() { return indSel.value === 'POS' ? 1 : 2; }
+
+  function today() { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function setDefaultDates() {
+    var t0 = today();
+    $('dtApl').value = isoOf(t0);
+    $('dtVenc').value = isoOf(U.addMonths(t0, 24));
+    $('dtVenda').value = isoOf(U.nextBD(U.addMonths(t0, 9)));
+  }
+  var chips = [['6 meses', 6], ['1 ano', 12], ['2 anos', 24], ['3 anos', 36], ['5 anos', 60], ['10 anos', 120]];
+  chips.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c[0];
+    b.addEventListener('click', function () {
+      var t0 = iso($('dtApl').value); if (isNaN(t0)) t0 = today();
+      $('dtVenc').value = isoOf(U.addMonths(t0, c[1])); run();
+    });
+    $('chips').appendChild(b);
+  });
+
+  /* ---------- leitura e validação ---------- */
+  function read(skipPrice) {
+    var prod = prodSel.value, ind = indSel.value, p = RF.PRODUCTS[prod];
+    var inp = {
+      prod: prod, ind: ind, rate: num($('rate').value), P: num($('valor').value),
+      t0: iso($('dtApl').value), T: iso($('dtVenc').value), perYear: parseInt($('cupom').value, 10) || 0,
+      ctx: { cdi: num($('cdi').value), ipca: num($('ipca').value), cut: today() }
+    };
+    var qd = num($('qtd').value); if (qd > 0) inp.qtd = qd;
+    var cR = $('cdiR').value.trim(), iR = $('ipcaR').value.trim();
+    if (cR !== '') inp.ctx.cdiR = num(cR);
+    if (iR !== '') inp.ctx.ipcaR = num(iR);
+    var e = null;
+    if (!(inp.P > 0)) e = 'Informe o valor aplicado.';
+    else if (!(inp.rate >= 0) || isNaN(inp.rate)) e = 'Informe a taxa do papel.';
+    else if (isNaN(inp.t0) || isNaN(inp.T)) e = 'Informe as datas de aplicação e vencimento.';
+    else if (inp.T <= inp.t0) e = 'O vencimento deve ser depois da aplicação.';
+    else if (!(inp.ctx.cdi > 0) || isNaN(inp.ctx.ipca)) e = 'Preencha CDI e IPCA nas premissas.';
+    else if (('cdiR' in inp.ctx && !(inp.ctx.cdiR > 0)) || ('ipcaR' in inp.ctx && isNaN(inp.ctx.ipcaR))) e = 'CDI e IPCA realizados: informe um número em % a.a. ou deixe em branco.';
+    if (!e && mode === 'early') {
+      inp.S = iso($('dtVenda').value);
+      if (isNaN(inp.S)) e = 'Informe a data da venda.';
+      else if (inp.S <= inp.t0 || U.nextBD(inp.S) >= U.nextBD(inp.T)) e = 'A data da venda deve ficar entre a aplicação e o vencimento.';
+      else if (skipPrice) { inp.mkt = inp.rate; }
+      else if (pmode === 'pu') {
+        var pu = num($('pu').value), q = num($('qtd').value);
+        if (!(pu > 0)) e = 'Informe o PU de mercado na data da venda.';
+        else inp.pu = q > 0 ? pu * q : pu;
+      } else {
+        inp.mkt = num($('mkt').value);
+        if (!(inp.mkt > 0)) e = 'Informe a taxa de mercado na venda.';
+      }
+      if (!e && inp.perYear > 0) {
+        var cr = $('cupRec').value.trim();
+        if (cr !== '') {
+          var cv = num(cr);
+          if (isNaN(cv) || cv < 0) e = 'Cupons recebidos: informe um valor em reais, ou deixe em branco para estimar.';
+          else inp.cupomRec = cv;
+        }
+      }
+    }
+    return { inp: inp, err: e };
+  }
+
+  /* ---------- gráfico ---------- */
+  function niceTicks(min, max, n) {
+    var span = max - min, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    var step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag, out = [];
+    for (var v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(v);
+    return out;
+  }
+  function brlShort(v) { return v >= 1e6 ? 'R$ ' + nf(v / 1e6, 2) + ' mi' : 'R$ ' + nf(v, 0); }
+  function chart(inp, markSale) {
+    var s = RF.curveSeries(inp, 120), W = 720, H = 300, L = 70, R = 18, T = 22, B = 34;
+    var lo = Math.min(inp.P, s[0].net), hi = Math.max.apply(null, s.map(function (p) { return p.gross; }));
+    var pad = (hi - lo) * 0.08; var y0 = lo - pad, y1 = hi + pad * 0.6;
+    var t0 = s[0].t, t1 = s[s.length - 1].t;
+    function X(t) { return L + (t - t0) / (t1 - t0) * (W - L - R); }
+    function Y(v) { return T + (1 - (v - y0) / (y1 - y0)) * (H - T - B); }
+    var g = '', i;
+    niceTicks(y0, y1, 4).forEach(function (v) {
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e3e5e7"/>' +
+        '<text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11.5" fill="#6a7077">' + brlShort(v) + '</text>';
+    });
+    for (i = 0; i <= 4; i++) {
+      var tt = t0 + (t1 - t0) * i / 4;
+      g += '<text x="' + X(tt) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === 4 ? 'end' : 'middle') + '" font-size="11.5" fill="#6a7077">' + mes(tt) + '</text>';
+    }
+    if (RF.PRODUCTS[inp.prod].tax === 'ir') {
+      [[180, '20%'], [360, '17,5%'], [720, '15%']].forEach(function (b) {
+        var tb = t0 + b[0] * MS; if (tb >= t1) return;
+        var nearEnd = X(tb) > W - R - 56;
+        g += '<line x1="' + X(tb) + '" x2="' + X(tb) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#b9bec3" stroke-dasharray="3 4"/>' +
+          '<text x="' + (nearEnd ? X(tb) - 4 : X(tb) + 4) + '" y="' + (T + 11) + '" text-anchor="' + (nearEnd ? 'end' : 'start') + '" font-size="11" fill="#6a7077">IR ' + b[1] + '</text>';
+      });
+    }
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(inp.P) + '" y2="' + Y(inp.P) + '" stroke="#8d949a" stroke-dasharray="5 4"/>';
+    g += '<polyline fill="none" stroke="#3a4046" stroke-width="1.5" points="' + s.map(function (p) { return X(p.t).toFixed(1) + ',' + Y(p.gross).toFixed(1); }).join(' ') + '"/>';
+    g += '<polyline fill="none" stroke="#d6001c" stroke-width="2.6" stroke-linejoin="round" points="' + s.map(function (p) { return X(p.t).toFixed(1) + ',' + Y(p.net).toFixed(1); }).join(' ') + '"/>';
+    var e = s[s.length - 1];
+    g += '<circle cx="' + X(e.t) + '" cy="' + Y(e.net) + '" r="4.5" fill="#d6001c"/>' +
+      '<text x="' + (X(e.t) - 6) + '" y="' + (Y(e.net) + 24) + '" text-anchor="end" font-size="12.5" font-weight="600" fill="#15181b" stroke="#fff" stroke-width="4" paint-order="stroke">' + brl(e.net) + '</text>';
+    if (markSale) {
+      var ts = U.nextBD(markSale), pt = s.reduce(function (a, p) { return Math.abs(p.t - ts) < Math.abs(a.t - ts) ? p : a; }, s[0]);
+      g += '<line x1="' + X(ts) + '" x2="' + X(ts) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#15181b" stroke-width="1.5"/>' +
+        '<circle cx="' + X(ts) + '" cy="' + Y(pt.net) + '" r="4" fill="#fff" stroke="#15181b" stroke-width="2"/>' +
+        '<text x="' + (X(ts) + 6) + '" y="' + (H - B - 8) + '" font-size="11.5" font-weight="600" fill="#15181b">venda ' + dt(ts) + '</text>';
+    }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolução do valor líquido da aplicação até o vencimento">' + g +
+      '<line id="hv" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="#15181b" stroke-opacity=".35" visibility="hidden"/>' +
+      '<rect id="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
+    return { svg: svg, s: s, X: X, W: W, t0: t0, t1: t1, L: L, R: R };
+  }
+  function wireChart(c) {
+    var wrap = $('cw'), hit = $('hit'), hv = $('hv'), tip = $('tip');
+    if (!hit) return;
+    function move(ev) {
+      var r = wrap.getBoundingClientRect(), svgEl = wrap.querySelector('svg'), sr = svgEl.getBoundingClientRect();
+      var px = (ev.clientX - sr.left) / sr.width * c.W;
+      var f = Math.max(0, Math.min(1, (px - c.L) / (c.W - c.L - c.R)));
+      var p = c.s[Math.round(f * (c.s.length - 1))], x = c.X(p.t);
+      hv.setAttribute('x1', x); hv.setAttribute('x2', x); hv.setAttribute('visibility', 'visible');
+      tip.hidden = false; tip.textContent = dt(p.t) + ' · líquido ' + brl(p.net) + ' · bruto ' + brl(p.gross);
+      tip.style.left = Math.max(110, Math.min(r.width - 110, x / c.W * sr.width)) + 'px'; tip.style.top = '8px';
+    }
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', function () { hv.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+  }
+
+  /* ---------- blocos de resultado ---------- */
+  function tile(k, v, s, cls) { return '<div class="tile ' + (cls || '') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; }
+  function flowsTable(r) {
+    var rows = r.flows.map(function (f, i) {
+      var lastRow = i === r.flows.length - 1;
+      return '<tr><td>' + dt(f.date) + '</td><td>' + (lastRow ? (f.coupon > 0 ? 'Cupom + principal' : 'Principal') : 'Cupom') + '</td><td class="num">' + brl(f.gross) + '</td><td class="num">' + (f.ir > 0 ? brl(f.ir) : '—') + '</td><td class="num">' + brl(f.net) + '</td></tr>';
+    }).join('');
+    return '<div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th>Bruto</th><th>IR</th><th>Líquido</th></tr></thead><tbody>' + rows +
+      '</tbody><tfoot><tr><td colspan="2">Total</td><td class="num">' + brl(r.totGross) + '</td><td class="num">' + (r.totIR > 0 ? brl(r.totIR) : '—') + '</td><td class="num">' + brl(r.totNet) + '</td></tr></tfoot></table></div>';
+  }
+  function eqCallout(inp, r) {
+    if (!r.eq) return '';
+    var simple = inp.ind === 'POS' ? ' A regra simples (taxa ÷ (1 − IR)) daria ' + nf(inp.rate / (1 - r.eq.aliq), 1) + '% do CDI; o cálculo exato considera a capitalização no prazo.' : '';
+    return '<div class="callout">Equivale a um CDB tributado de <b>' + nf(r.eq.pctCdi, 1) + '% do CDI</b> (cerca de <b>' + nf(r.eq.aaPre * 100, 2) + '% a.a.</b> prefixado), com IR de ' + aliq(r.eq.aliq) + ' para ' + r.dias + ' dias.' + simple + '</div>';
+  }
+  var NOTES_COMMON = [
+    'Duration em anos (base 252), calculada sobre os fluxos projetados e descontada pela taxa do papel (na venda, pela taxa de mercado). Em pós-fixados ela mede o prazo médio dos fluxos, não a sensibilidade a juros.',
+    'Cálculo a par: a taxa contratada é a rentabilidade bruta do papel. Preços de Tesouro e de debêntures no mercado secundário podem diferir.',
+    'CDI e IPCA constantes nas premissas; o resultado real varia com a trajetória dos indicadores.',
+    'Dias úteis conforme calendário de feriados nacionais da ANBIMA. Não inclui taxa de custódia da B3 nem corretagem.'
+  ];
+  function realNote(inp) {
+    var n = [], c = inp.ctx;
+    if (inp.t0 < today() && inp.ind !== 'PRE') {
+      var haveC = c.cdiR > 0 && (inp.ind === 'POS' || inp.ind === 'CDIS'), haveI = c.ipcaR !== undefined && !isNaN(c.ipcaR) && inp.ind === 'IPCA';
+      if (!haveC && !haveI) n.push('A aplicação é anterior a hoje e o ' + (inp.ind === 'IPCA' ? 'IPCA' : 'CDI') + ' realizado no período não foi informado: o cálculo usou o projetado também para o passado. Preencha o realizado nas premissas para a curva refletir o que já aconteceu.');
+      else n.push('Da aplicação até hoje, o cálculo usa o ' + (inp.ind === 'IPCA' ? 'IPCA' : 'CDI') + ' realizado informado; de hoje em diante, o projetado.');
+    }
+    return n;
+  }
+  function notesHtml(extra) { return '<section class="card"><h2>Como foi calculado</h2><ul class="notes">' + extra.concat(NOTES_COMMON).map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></section>'; }
+
+  function renderHold(inp) {
+    var p = RF.PRODUCTS[inp.prod], r = RF.hold(inp), coupon = inp.perYear > 0, h = '';
+    h += '<div class="tiles">' +
+      tile(coupon ? 'Total líquido recebido' : 'Valor líquido no vencimento', brl(r.totNet), 'sobre ' + brl(inp.P) + ' aplicados', 'main') +
+      tile('Ganho líquido', '<span class="' + sgnCls(r.ganhoLiq) + '">' + sgnBrl(r.ganhoLiq) + '</span>', pct(r.periodoLiq) + ' no período') +
+      tile('Rentabilidade líquida', pct(r.aaLiq) + ' a.a.', 'bruta ' + pct(r.aaBruta) + ' a.a.') +
+      tile('Imposto de renda', p.tax === 'ir' ? brl(r.totIR) : 'Isento', p.tax === 'ir' ? 'alíquota ' + aliq(r.irAliq) + ' no vencimento' : 'pessoa física') + '</div>';
+    h += eqCallout(inp, r);
+    var maturity = r.flows[r.flows.length - 1].date;
+    if (!coupon) {
+      var c = chart(inp, null);
+      h += '<section class="card"><h2>Evolução do valor líquido <span class="hint">se resgatar em cada data</span></h2>' +
+        '<div class="legend"><span><i style="border-color:var(--red)"></i>Líquido</span><span><i style="border-color:var(--chart-2)"></i>Bruto</span><span><i style="border-color:var(--chart-ref);border-top-style:dashed"></i>Valor aplicado</span></div>' +
+        '<div class="chart-wrap" id="cw">' + c.svg + '<div class="tip" id="tip" hidden></div></div></section>';
+      last = { mode: 'hold', inp: inp, r: r }; out(h + detailsCard(inp, r, maturity) + notesHtml(realNote(inp)));
+      wireChart(c);
+    } else {
+      h += '<section class="card"><h2>Fluxo de caixa <span class="hint">cupons e vencimento</span></h2>' + flowsTable(r) + '</section>';
+      last = { mode: 'hold', inp: inp, r: r }; out(h + detailsCard(inp, r, maturity) + notesHtml(realNote(inp).concat(['IR dos cupons retido por faixa de prazo desde a aplicação. Em títulos IPCA+, a correção do principal é tributada no vencimento.'])));
+    }
+  }
+  function detailsCard(inp, r, maturity) {
+    var adj = maturity !== inp.T ? ' (dia útil seguinte)' : '';
+    return '<section class="card"><h2>Resumo da operação</h2><dl class="kv">' +
+      '<dt>Produto</dt><dd>' + esc(RF.PRODUCTS[inp.prod].label) + '</dd>' +
+      '<dt>Remuneração</dt><dd>' + rateText(inp.ind, inp.rate) + '</dd>' +
+      '<dt>Aplicação</dt><dd>' + dt(inp.t0) + '</dd>' +
+      '<dt>Vencimento</dt><dd>' + dt(maturity) + adj + '</dd>' +
+      '<dt>Prazo total (aplicação → vencimento)</dt><dd>' + r.dias + ' dias corridos · ' + r.du + ' dias úteis</dd>' +
+      ((inp.t0 < today() && today() < maturity) ? '<dt>Faltam até o vencimento (a partir de hoje)</dt><dd>' + U.days(today(), maturity) + ' dias corridos · ' + U.du(today(), maturity) + ' dias úteis</dd>' : '') +
+      '<dt>Duration (Macaulay)</dt><dd>' + nf(r.dur.mac, 2) + ' anos</dd>' +
+      '<dt>Duration modificada</dt><dd>' + nf(r.dur.mod, 2) + '</dd>' +
+      '<dt>Valor bruto' + (inp.perYear ? ' recebido' : ' no vencimento') + '</dt><dd>' + brl(r.totGross) + '</dd>' +
+      '</dl></section>';
+  }
+
+  function renderEarly(inp) {
+    var p = RF.PRODUCTS[inp.prod], r;
+    r = RF.early(inp); inp.mkt = r.mkt;
+    var ref = r.holdRef, coupon = inp.perYear > 0, h = '';
+    var ag = r.ageio, agTxt = sgnPct(ag), hasCup = r.recGross > 0 || r.curveCupGross > 0;
+    h += '<div class="tiles">' +
+      tile('Valor líquido na venda', brl(r.netSale), r.recNet > 0 ? 'mais ' + brl(r.recNet) + ' de cupons líquidos (' + (r.recSource === 'informado' ? 'informados' : 'estimados') + ')' : 'sobre ' + brl(inp.P) + ' aplicados', 'main') +
+      tile('Resultado líquido', '<span class="' + sgnCls(r.ganhoLiq) + '">' + sgnBrl(r.ganhoLiq) + '</span>', pct(r.ganhoLiq / inp.P) + ' em ' + r.dias + ' dias corridos (' + r.du + ' úteis)' + (r.recNet > 0 ? ', com cupons' : '') + (isNaN(r.durReal) ? '' : '<br>duration realizada: ' + nf(r.durReal, 2) + ' anos')) +
+      tile('Rentabilidade líquida', isNaN(r.aaLiq) ? '—' : pct(r.aaLiq) + ' a.a.', 'até o vencimento: ' + pct(ref.aaLiq) + ' a.a.') +
+      tile('Preço vs. curva', '<span class="' + sgnCls(ag) + '">' + agTxt + '</span>', (Math.abs(ag) < 5e-5 ? 'PU igual à curva' : ag > 0 ? 'PU com ágio' : 'PU com deságio') + ' · curva ' + (inp.qtd > 0 ? brl(r.curve / inp.qtd) + ' por título' : brl(r.curve)) + (hasCup ? '<br>PU + cupons: <b class="' + sgnCls(r.ageioTot) + '">' + sgnPct(r.ageioTot) + '</b> vs. curva' : '')) + '</div>';
+    if (r.warn) h += '<div class="callout warn" id="warn"><b>Confira os dados.</b> ' + esc(r.warn.msg) + (r.warn.suggestP ? '<button type="button" class="btn" id="fix">Usar ' + brl(r.warn.suggestP) + ' como valor aplicado</button>' : '') + '</div>';
+    if (r.puMode && !isNaN(r.mkt) && !r.warn) h += '<div class="callout">Taxa de mercado implícita no PU informado: <b>' + rateText(inp.ind, r.mkt) + '</b> (taxa contratada: ' + rateText(inp.ind, inp.rate) + ')</div>';
+    if ((inp.ind === 'PRE' || inp.ind === 'IPCA') && !isNaN(r.dur.mac) && !r.warn) h += '<div class="callout">Faltam <b>' + r.restDias + ' dias</b> para o vencimento e a duration é de <b>' + nf(r.dur.mac, 2) + ' anos</b>. Cada 1 p.p. a mais na taxa de mercado derruba o preço em cerca de <b>' + nf(r.dur.mod, 1) + '%</b>.</div>';
+    if (p.tax === 'isento') h += '<div class="callout">Este produto costuma ter carência ou negociar só no mercado secundário. A venda antecipada abaixo supõe liquidez ao preço de mercado informado.</div>';
+    if (!coupon) {
+      var c = chart(inp, inp.S);
+      h += '<section class="card"><h2>Onde a venda cai na curva <span class="hint">valor líquido se resgatar na curva</span></h2>' +
+        '<div class="legend"><span><i style="border-color:var(--red)"></i>Líquido na curva</span><span><i style="border-color:var(--chart-2)"></i>Bruto</span><span><i style="border-color:var(--chart-ref);border-top-style:dashed"></i>Valor aplicado</span></div>' +
+        '<div class="chart-wrap" id="cw">' + c.svg + '<div class="tip" id="tip" hidden></div></div></section>';
+    }
+    function rt(m) { return inp.ind === 'POS' ? nf(m, 1) + '% CDI' : nf(m, 2) + '% a.a.'; }
+    var rows = r.sens.map(function (x) {
+      var base = Math.abs(x.m - inp.mkt) < 1e-9;
+      return '<tr class="' + (base ? 'base' : '') + '"><td>' + rt(x.m) + '</td><td class="num">' + brl(x.price) + '</td><td class="num">' + brl(x.ir + x.iof) + '</td><td class="num">' + brl(x.netSale) + '</td><td class="num">' + (isNaN(x.aaLiq) ? '—' : pct(x.aaLiq)) + '</td></tr>';
+    }).join('');
+    h += vsCurve(r, hasCup, inp.qtd).replace('</section>', '<p class="small" style="margin:10px 0 0">PU na curva: ' + esc(curveExplain(r, inp)) + '</p></section>');
+    showCurvePU(r, inp);
+    if (!isNaN(r.mkt) && r.sens.length > 1) h += '<section class="card"><h2>Sensibilidade à taxa de mercado <span class="hint">venda em ' + dt(r.S) + '</span></h2><div class="scroll"><table><thead><tr><th>Taxa de mercado</th><th>Preço bruto</th><th>IR + IOF</th><th>Líquido na venda</th><th>Líq. a.a.</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+    h += '<section class="card"><h2>Resumo da venda</h2><dl class="kv">' +
+      '<dt>Produto</dt><dd>' + esc(p.label) + ' · ' + rateText(inp.ind, inp.rate) + '</dd>' +
+      '<dt>Aplicação → venda</dt><dd>' + dt(inp.t0) + ' → ' + dt(r.S) + ' (' + r.dias + ' dias corridos · ' + r.du + ' úteis)</dd>' +
+      (isNaN(r.durReal) ? '' : '<dt>Duration realizada (aplicação → venda)</dt><dd>' + nf(r.durReal, 2) + ' anos</dd>') +
+      '<dt>Vencimento</dt><dd>' + dt(r.T) + '</dd>' +
+      '<dt>Prazo restante (venda → vencimento)</dt><dd>' + r.restDias + ' dias corridos · ' + r.restDu + ' dias úteis</dd>' +
+      '<dt>Duration restante (Macaulay)</dt><dd>' + (isNaN(r.dur.mac) ? '—' : nf(r.dur.mac, 2) + ' anos') + '</dd>' +
+      '<dt>Duration modificada</dt><dd>' + (isNaN(r.dur.mod) ? '—' : nf(r.dur.mod, 2)) + '</dd>' +
+      '<dt>' + (r.puMode ? 'Valor de mercado informado' : 'Preço de mercado (bruto)') + '</dt><dd>' + brl(r.price) + '</dd>' +
+      '<dt>Taxa de mercado' + (r.puMode ? ' implícita' : '') + '</dt><dd>' + rateText(inp.ind, r.mkt) + '</dd>' +
+      '<dt>Ganho tributável</dt><dd>' + brl(Math.max(0, r.gain)) + '</dd>' +
+      '<dt>IR' + (p.tax === 'ir' ? ' (' + aliq(r.irAliq) + ')' : '') + '</dt><dd>' + (p.tax === 'ir' ? brl(r.ir) : 'Isento') + '</dd>' +
+      '<dt>IOF</dt><dd>' + (r.iof > 0 ? brl(r.iof) : 'não incide (30 dias ou mais)') + '</dd>' +
+      (coupon ? '<dt>Cupons líquidos recebidos (' + (r.recSource === 'informado' ? 'informado' : 'estimado') + ')</dt><dd>' + brl(r.recNet) + '</dd>' : '') +
+      '</dl></section>';
+    var extra = realNote(inp).concat(['O preço de mercado desconta os fluxos futuros do papel à taxa de mercado informada, mesmo indexador do contrato.']);
+    if (coupon) extra.push(r.recSource === 'informado' ? 'Cupons informados entram no resultado e na rentabilidade, distribuídos nas datas de cupom do modelo. Estimativa do modelo seria ' + brl(r.modelRec) + '.' : 'Cupons estimados pelo modelo desde a aplicação, já líquidos de IR. Informe o valor real recebido para um resultado exato.');
+    extra.push('Duration realizada: prazo médio ponderado dos fluxos líquidos (cupons recebidos e venda) desde a aplicação, descontados pela rentabilidade líquida do período. Sem cupons, é igual ao prazo decorrido.');
+    extra.push('PU na curva: valor aplicado rentabilizado pelo indexador e pela taxa contratada da aplicação até a venda (realizado até hoje, projetado depois). A comparação soma a ele os cupons que a curva teria pago, contra o PU de mercado mais os cupons recebidos.');
+    if (r.puMode) extra.push('A taxa implícita é a taxa que, aplicada aos fluxos futuros do papel, resulta no PU informado (preço com juros acumulados).');
+    last = { mode: 'early', inp: inp, r: r, ref: ref };
+    out(h + notesHtml(extra));
+    if ($('fix')) $('fix').addEventListener('click', function () { $('valor').value = nf(r.warn.suggestP, 2); qtdHint(); run(); });
+    if (!coupon) wireChart(chartCache(inp));
+  }
+  function chartCache(inp) { return chart(inp, inp.S); }
+
+  function sgnPct(v) { return Math.abs(v) < 5e-5 ? pct(0, 2) : (v > 0 ? '+' : '') + pct(v, 2); }
+  function sgnCls(v) { return Math.abs(v) < 5e-5 ? '' : v > 0 ? 'pos' : 'neg'; }
+  function sgnBrl(v) { return (v > 0 ? '+' : '') + brl(v); }
+  function vsCurve(r, hasCup, qtd) {
+    function row(lbl, m, c, extra) {
+      var df = m - c;
+      return '<tr><td>' + lbl + '</td><td class="num">' + brl(m) + '</td><td class="num">' + brl(c) + '</td><td class="num ' + sgnCls(c ? df / c : 0) + '">' + sgnBrl(df) + (c ? ' (' + sgnPct(df / c) + ')' : '') + '</td></tr>';
+    }
+    var rows = qtd > 0 ? row('PU por título', r.price / qtd, r.curve / qtd) : '';
+    rows += row(qtd > 0 ? 'PU x quantidade (posição)' : 'PU (valor de mercado da posição)', r.price, r.curve);
+    if (hasCup) rows += row('Cupons recebidos (bruto)', r.recGross, r.curveCupGross) + row('PU + cupons', r.totalMarket, r.totalCurve);
+    var pp = (r.rentMkt - r.rentCurve) * 100;
+    rows += '<tr class="base"><td>Rentabilidade bruta no período</td><td class="num">' + pct(r.rentMkt) + '</td><td class="num">' + pct(r.rentCurve) + '</td><td class="num ' + sgnCls(pp) + '">' + (pp >= 0 ? '+' : '') + nf(pp, 2) + ' p.p.</td></tr>';
+    return '<section class="card"><h2>Mercado vs. curva <span class="hint">da aplicação até a venda, antes de IR</span></h2><div class="scroll"><table><thead><tr><th></th><th>Mercado</th><th>Curva</th><th>Diferença</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+  }
+  function curveExplain(r, inp) {
+    var c = inp.ctx, idx = '';
+    if (inp.ind !== 'PRE' && inp.t0 < today()) {
+      var ir = inp.ind === 'IPCA' ? c.ipcaR : c.cdiR, nm = inp.ind === 'IPCA' ? 'IPCA' : 'CDI';
+      idx = ir !== undefined && !isNaN(ir) && (inp.ind === 'IPCA' || ir > 0) ? ', com ' + nm + ' realizado de ' + nf(ir, 2) + '% a.a. até hoje' : ', com ' + nm + ' projetado de ' + nf(inp.ind === 'IPCA' ? c.ipca : c.cdi, 2) + '% a.a. (realizado não informado)';
+    }
+    var s = 'Valor aplicado de ' + brl(inp.P) + ' rentabilizado de ' + dt(inp.t0) + ' a ' + dt(r.S) + ' (' + r.du + ' dias úteis) a ' + rateText(inp.ind, inp.rate) + idx;
+    if (inp.perYear > 0) s += '. Com cupons: ' + (inp.ind === 'IPCA' ? 'principal corrigido pelo IPCA' : 'principal') + ' + juros desde ' + (r.curveLastCup > inp.t0 ? 'o último cupom (' + dt(r.curveLastCup) + ')' : 'a aplicação') + '; cupons já pagos ficam fora do PU';
+    return s + '.';
+  }
+  function showCurvePU(r, inp) {
+    var q = inp.qtd > 0 ? inp.qtd : 0, v = q ? r.curve / q : r.curve;
+    var tot = (inp.perYear > 0) ? 'Rentabilizado na curva até ' + dt(r.S) + ': <b>' + brl(r.curveTotal) + '</b> (' + sgnPct(r.curveTotal / inp.P - 1) + ' sobre o aplicado), dos quais ' + brl(Math.max(0, r.curveTotal - r.curve)) + ' já saíram como cupons.<br>' : '';
+    $('pu-curva').innerHTML = tot + 'PU na curva em ' + dt(r.S) + (inp.perYear > 0 ? ' (após cupons pagos)' : '') + ': <b>' + brl(v) + '</b>' + (q ? ' por título (posição ' + brl(r.curve) + ')' : '') + ' <button type="button" class="chip" id="usa-curva">Usar este PU</button><br>' + esc(curveExplain(r, inp));
+    $('pu-curva').dataset.v = String(v);
+  }
+  $('pu-curva').addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'usa-curva') { $('pu').value = nf(parseFloat(this.dataset.v), 2); puAuto = true; puTotal(); run(); }
+  });
+  var SVGMAP = { '#e3e5e7': '--grid', '#6a7077': '--muted', '#b9bec3': '--line-2', '#8d949a': '--chart-ref', '#3a4046': '--chart-2', '#d6001c': '--red', '#15181b': '--ink', '#fff': '--halo' };
+  function themed(s) {
+    var cs = getComputedStyle(document.documentElement);
+    return s.replace(/(stroke|fill)="(#[0-9a-f]{3,6})"/gi, function (m, a, hex) { var v = SVGMAP[hex.toLowerCase()]; return v ? a + '="' + cs.getPropertyValue(v).trim() + '"' : m; });
+  }
+  function out(html) { $('out').innerHTML = themed(html); }
+
+  /* ---------- execução ---------- */
+  function prefillPU() {
+    var rd = read(true);
+    if (rd.err) return;
+    try { delete rd.inp.pu; var pr = RF.early(rd.inp).price, q = num($('qtd').value); $('pu').value = nf(q > 0 ? pr / q : pr, 2); } catch (ex) {}
+  }
+  function autoSaleDate() {
+    var a = iso($('dtApl').value), b = iso($('dtVenc').value), h = today();
+    if (isNaN(a) || isNaN(b)) return;
+    if (a < h && h < b) { $('dtVenda').value = isoOf(h); $('venda-hint').textContent = 'Data de hoje, para o PU do dia. Ajuste se quiser simular outra data.'; }
+    else { $('dtVenda').value = isoOf(U.nextBD(a + Math.round((b - a) / 2 / MS) * MS)); $('venda-hint').textContent = 'A aplicação precisa ser anterior a hoje para vender hoje. Usando o meio do prazo; ajuste a data.'; }
+  }
+  function run() {
+    if (mode === 'early' && vendaAuto) autoSaleDate();
+    if (mode === 'early' && pmode === 'pu' && puAuto) { prefillPU(); puTotal(); }
+    var rd = read(), er = $('err');
+    if (rd.err) { er.textContent = rd.err; er.classList.remove('hidden'); last = null; $('pu-curva').innerHTML = ''; out('<div class="card"><p class="small" style="margin:0">Corrija o campo indicado no formulário para ver o resultado.</p></div>'); return; }
+    er.classList.add('hidden');
+    try { if (mode === 'early') renderEarly(rd.inp); else renderHold(rd.inp); }
+    catch (ex) { er.textContent = ex.message || 'Não foi possível calcular com esses dados.'; er.classList.remove('hidden'); last = null;
+      if (ex.suggestP) { var fx = document.createElement('button'); fx.type = 'button'; fx.className = 'btn'; fx.style.cssText = 'display:block;margin-top:8px'; fx.textContent = 'Usar ' + brl(ex.suggestP) + ' como valor aplicado'; fx.addEventListener('click', function () { $('valor').value = nf(ex.suggestP, 2); qtdHint(); run(); }); er.appendChild(fx); } out('<div class="card"><p class="small" style="margin:0">Corrija o campo indicado no formulário para ver o resultado.</p></div>'); }
+  }
+
+  /* ---------- eventos ---------- */
+  function onProd() {
+    var k = prodSel.value; fillInds(k, false); fillCupom(k); puAuto = true; vendaAuto = true; $('qtd').value = ''; $('cupRec').value = ''; qtdHint();
+    indSel.value = DEF[k][0]; labels(); mktTouched = false; setRate(DEF[k][1]); run();
+  }
+  prodSel.addEventListener('change', onProd);
+  indSel.addEventListener('change', function () { labels(); mktTouched = false; setRate(IND_DEF[indSel.value]); run(); });
+  ['rate', 'valor', 'dtApl', 'dtVenc', 'cupom', 'cdi', 'ipca', 'cdiR', 'ipcaR'].forEach(function (id) { $(id).addEventListener('input', function () { if (id === 'cdi' || id === 'ipca') save(); run(); }); });
+  $('dtVenda').addEventListener('input', function () { vendaAuto = false; $('venda-hint').textContent = ''; run(); });
+  $('chip-hoje').addEventListener('click', function () { vendaAuto = true; run(); });
+  $('rate').addEventListener('input', function () { if (!mktTouched) $('mkt').value = $('rate').value; });
+  $('mkt').addEventListener('input', function () { mktTouched = true; run(); });
+  $('assessor').addEventListener('input', save);
+  $('valor').addEventListener('blur', function () { var v = num(this.value); if (v > 0) this.value = nf(v, 2); });
+  ['rate', 'mkt', 'cdi', 'ipca', 'cdiR', 'ipcaR'].forEach(function (id) { $(id).addEventListener('blur', function () { var v = num(this.value); if (v >= 0) this.value = nf(v, id === 'rate' || id === 'mkt' ? ind2d() : 2); }); });
+  function setMode(m) {
+    mode = m; $('m-hold').setAttribute('aria-pressed', m === 'hold'); $('m-early').setAttribute('aria-pressed', m === 'early');
+    if (m === 'early') {
+      var a0 = iso($('dtApl').value), b0 = iso($('dtVenc').value), s0 = iso($('dtVenda').value);
+      if (!isNaN(a0) && !isNaN(b0) && (isNaN(s0) || s0 <= a0 || s0 >= b0)) $('dtVenda').value = isoOf(U.nextBD(a0 + Math.round((b0 - a0) / 2 / MS) * MS));
+    }
+    $('early').classList.toggle('hidden', m !== 'early'); showEarlyGroups(); run();
+  }
+  function showEarlyGroups() {
+    $('g-pu').classList.toggle('hidden', pmode !== 'pu'); $('g-tx').classList.toggle('hidden', pmode !== 'tx');
+    $('pm-pu').setAttribute('aria-pressed', pmode === 'pu'); $('pm-tx').setAttribute('aria-pressed', pmode === 'tx');
+    $('g-cup').classList.toggle('hidden', !(parseInt($('cupom').value, 10) > 0));
+  }
+  function setPMode(m) { pmode = m; showEarlyGroups(); run(); }
+  $('pm-pu').addEventListener('click', function () { setPMode('pu'); });
+  $('pm-tx').addEventListener('click', function () { setPMode('tx'); });
+  ['pu', 'qtd', 'cupRec'].forEach(function (id) { $(id).addEventListener('input', function () { if (id === 'pu') puAuto = false; if (id !== 'cupRec') puTotal(); qtdHint(); run(); }); });
+  $('valor').addEventListener('input', qtdHint);
+  $('cupom').addEventListener('change', showEarlyGroups);
+  prodSel.addEventListener('change', showEarlyGroups);
+  function qtdHint() {
+    var v = num($('valor').value), q = num($('qtd').value), h = $('qtd-hint');
+    h.textContent = v > 0 && q > 0 ? 'PU de compra: ' + brl(v / q) + ' por título (valor aplicado ÷ quantidade).' : 'Informe a quantidade se for trabalhar com PU por título.';
+    $('pu-l').textContent = q > 0 ? 'PU de mercado por título (R$)' : 'PU de mercado (R$)';
+  }
+  function puTotal() {
+    var pu = num($('pu').value), q = num($('qtd').value);
+    if (puAuto) { $('pu-total').textContent = 'Valor inicial estimado na curva' + (q > 0 ? ' (por título, dividido pela quantidade)' : ' (valor total da posição)') + '. Substitua pelo PU da sua tela; a taxa de mercado é calculada a partir dele.'; return; }
+    $('pu-total').textContent = pu > 0 && q > 0 ? 'Valor de mercado da posição: ' + brl(pu * q) + '. A taxa de mercado é calculada a partir dele.' : 'Sem quantidade, o PU é tratado como o valor total da posição. A taxa de mercado é calculada a partir dele.';
+  }
+  $('pu').addEventListener('blur', function () { var v = num(this.value); if (v > 0) this.value = nf(v, 2); });
+  $('cupRec').addEventListener('blur', function () { var v = num(this.value); if (v >= 0) this.value = nf(v, 2); });
+  $('m-hold').addEventListener('click', function () { setMode('hold'); });
+  $('m-early').addEventListener('click', function () { setMode('early'); });
+
+  /* ---------- resumo para WhatsApp ---------- */
+  function waText() {
+    var L = last; if (!L) return '';
+    var inp = L.inp, p = RF.PRODUCTS[inp.prod], a = $('assessor').value.trim(), t = [];
+    t.push('*Simulação de renda fixa*');
+    t.push(p.label + ' · ' + rateText(inp.ind, inp.rate));
+    if (inp.perYear) t.push('Pagamento de juros: ' + ({ 12: 'mensal', 2: 'semestral', 1: 'anual' }[inp.perYear]));
+    t.push('');
+    if (L.mode === 'hold') {
+      var r = L.r, mat = r.flows[r.flows.length - 1].date;
+      t.push('Aplicação: ' + brl(inp.P) + ' em ' + dt(inp.t0));
+      t.push('Vencimento: ' + dt(mat) + ' (' + r.dias + ' dias)');
+      t.push('');
+      t.push((inp.perYear ? 'Total bruto recebido: ' : 'Valor bruto: ') + brl(r.totGross));
+      t.push(p.tax === 'ir' ? 'IR (' + aliq(r.irAliq) + (inp.perYear ? ' no vencimento' : '') + '): ' + brl(r.totIR) : 'IR: isento para pessoa física');
+      t.push('*' + (inp.perYear ? 'Total líquido recebido: ' : 'Valor líquido: ') + brl(r.totNet) + '*');
+      t.push('Ganho líquido: ' + brl(r.ganhoLiq) + ' (' + pct(r.periodoLiq) + ' no período)');
+      t.push('Rentabilidade líquida: ' + pct(r.aaLiq) + ' a.a.');
+      if (r.eq) t.push('Equivale a um CDB de ' + nf(r.eq.pctCdi, 1) + '% do CDI (IR de ' + aliq(r.eq.aliq) + ')');
+    } else {
+      var e = L.r;
+      t.push('Aplicação: ' + brl(inp.P) + ' em ' + dt(inp.t0));
+      t.push('Venda simulada: ' + dt(e.S) + ' (' + e.dias + ' dias) a ' + rateText(inp.ind, inp.mkt) + (e.puMode ? ' (implícita no PU)' : ''));
+      t.push('Vencimento do papel: ' + dt(e.T));
+      t.push('');
+      t.push('Preço de mercado (bruto): ' + brl(e.price));
+      t.push(p.tax === 'ir' ? 'IR (' + aliq(e.irAliq) + '): ' + brl(e.ir) : 'IR: isento para pessoa física');
+      if (e.iof > 0) t.push('IOF: ' + brl(e.iof));
+      t.push('*Valor líquido na venda: ' + brl(e.netSale) + '*');
+      if (e.recNet > 0) t.push('Cupons líquidos recebidos antes da venda: ' + brl(e.recNet));
+      t.push('Resultado líquido: ' + brl(e.ganhoLiq) + ' (' + pct(e.ganhoLiq / inp.P) + ')');
+      if (!isNaN(e.aaLiq)) t.push('Rentabilidade líquida: ' + pct(e.aaLiq) + ' a.a.');
+    }
+    t.push('');
+    t.push('Premissas projetadas: CDI ' + nf(inp.ctx.cdi, 2) + '% a.a. e IPCA ' + nf(inp.ctx.ipca, 2) + '% a.a., constantes até o vencimento.');
+    if (inp.t0 < today() && (inp.ctx.cdiR > 0 || (inp.ctx.ipcaR !== undefined && !isNaN(inp.ctx.ipcaR)))) t.push('Realizado da aplicação até hoje:' + (inp.ctx.cdiR > 0 ? ' CDI ' + nf(inp.ctx.cdiR, 2) + '% a.a.' : '') + (inp.ctx.ipcaR !== undefined && !isNaN(inp.ctx.ipcaR) ? ' IPCA ' + nf(inp.ctx.ipcaR, 2) + '% a.a.' : ''));
+    t.push('_Simulação com premissas de mercado. Não é garantia de rentabilidade._');
+    if (a) t.push(a);
+    return t.join('\n');
+  }
+  function flash(btn, txt) { var o = btn.textContent; btn.textContent = txt; setTimeout(function () { btn.textContent = o; }, 1600); }
+  function open(id) { $(id).classList.remove('hidden'); }
+  function closeAll() { ['ov-wa', 'ov-img'].forEach(function (i) { $(i).classList.add('hidden'); }); }
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeAll); });
+  document.querySelectorAll('.overlay').forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o) closeAll(); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+
+  $('b-wa').addEventListener('click', function () {
+    if (!last) { run(); if (!last) return; }
+    $('wa-text').value = waText(); open('ov-wa'); $('wa-text').focus(); $('wa-text').select();
+  });
+  $('wa-copy').addEventListener('click', function () {
+    var btn = this, ta = $('wa-text');
+    function fb() { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} flash(btn, ok ? 'Copiado' : 'Selecionado, use Ctrl+C'); }
+    try { navigator.clipboard.writeText(ta.value).then(function () { flash(btn, 'Copiado'); }, fb); } catch (e) { fb(); }
+  });
+
+  /* ---------- imagem para o cliente ---------- */
+  function wrap(ctx, text, x, y, maxW, lh) {
+    var words = text.split(' '), line = '', yy = y;
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = test;
+    });
+    ctx.fillText(line, x, yy); return yy;
+  }
+  function drawCard() {
+    var L = last, inp = L.inp, p = RF.PRODUCTS[inp.prod], c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    var x = c.getContext('2d'), F = '"IBM Plex Sans", Arial, sans-serif', M = '"IBM Plex Mono", Consolas, monospace', rows = [], hero, heroLbl, heroSub;
+    if (L.mode === 'hold') {
+      var r = L.r, mat = r.flows[r.flows.length - 1].date;
+      heroLbl = inp.perYear ? 'Total líquido recebido' : 'Valor líquido no vencimento'; hero = brl(r.totNet);
+      heroSub = 'Ganho líquido de ' + brl(r.ganhoLiq) + ' (' + pct(r.periodoLiq) + ')';
+      rows = [['Valor aplicado', brl(inp.P)], ['Aplicação', dt(inp.t0)], ['Vencimento', dt(mat)], ['Rentabilidade líquida', pct(r.aaLiq) + ' a.a.'],
+        [p.tax === 'ir' ? 'IR (' + aliq(r.irAliq) + ')' : 'Imposto de renda', p.tax === 'ir' ? brl(r.totIR) : 'Isento']];
+      if (r.eq) rows.push(['Equivale a um CDB de', nf(r.eq.pctCdi, 1) + '% do CDI']);
+    } else {
+      var e = L.r;
+      heroLbl = 'Valor líquido na venda'; hero = brl(e.netSale);
+      heroSub = 'Resultado líquido de ' + brl(e.ganhoLiq) + ' (' + pct(e.ganhoLiq / inp.P) + ')';
+      rows = [['Valor aplicado', brl(inp.P)], ['Aplicação', dt(inp.t0)], ['Venda simulada', dt(e.S)], ['Vencimento do papel', dt(e.T)],
+        [p.tax === 'ir' ? 'IR (' + aliq(e.irAliq) + ')' : 'Imposto de renda', p.tax === 'ir' ? brl(e.ir) : 'Isento']];
+      if (!isNaN(e.aaLiq)) rows.splice(4, 0, ['Rentabilidade líquida', pct(e.aaLiq) + ' a.a.']);
+    }
+    x.fillStyle = '#eceeef'; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = '#15181b'; x.fillRect(0, 0, 1080, 250);
+    x.fillStyle = '#d6001c'; x.fillRect(0, 250, 1080, 12);
+    x.fillStyle = '#fff'; x.font = '700 56px ' + F; x.textBaseline = 'alphabetic'; x.fillText('Simulação de renda fixa', 72, 120);
+    x.fillStyle = '#c4c8cc'; x.font = '400 34px ' + F; x.fillText(p.label + ' · ' + rateText(inp.ind, inp.rate), 72, 184);
+    x.fillStyle = '#fff'; x.fillRect(72, 320, 936, 270);
+    x.fillStyle = '#d6001c'; x.fillRect(72, 320, 10, 270);
+    x.fillStyle = '#6a7077'; x.font = '500 30px ' + F; x.fillText(heroLbl, 116, 384);
+    x.fillStyle = '#15181b'; x.font = '600 96px ' + M; var fs = 96; while (x.measureText(hero).width > 860 && fs > 40) { fs -= 4; x.font = '600 ' + fs + 'px ' + M; } x.fillText(hero, 116, 500);
+    x.fillStyle = '#3a4046'; x.font = '400 30px ' + F; x.fillText(heroSub, 116, 556);
+    var y = 660;
+    rows.forEach(function (rw) {
+      x.fillStyle = '#6a7077'; x.font = '400 32px ' + F; x.textAlign = 'left'; x.fillText(rw[0], 72, y);
+      x.fillStyle = '#15181b'; x.font = '600 34px ' + F; x.textAlign = 'right'; x.fillText(rw[1], 1008, y);
+      x.fillStyle = '#d8dbde'; x.fillRect(72, y + 22, 936, 2); y += 84;
+    });
+    x.textAlign = 'left';
+    var a = $('assessor').value.trim();
+    x.fillStyle = '#15181b'; x.font = '600 34px ' + F; if (a) x.fillText(a, 72, 1210);
+    x.fillStyle = '#6a7077'; x.font = '400 22px ' + F; x.fillText('Simulação gerada em ' + dt(today()), 72, a ? 1244 : 1210);
+    x.font = '400 21px ' + F;
+    wrap(x, 'Simulação com premissas de mercado (projeção: CDI ' + nf(inp.ctx.cdi, 2) + '% a.a. e IPCA ' + nf(inp.ctx.ipca, 2) + '% a.a., constantes). Não é garantia de rentabilidade. Valores sujeitos a variação das condições de mercado.', 72, 1290, 936, 28);
+    return c;
+  }
+  var dl = null;
+  try { if (window.claude && claude.use) claude.use('downloads').then(function (d) { dl = d; if (!d) $('img-save').classList.add('hidden'); }, function () { $('img-save').classList.add('hidden'); }); } catch (e) {}
+  $('b-img').addEventListener('click', function () {
+    if (!last) { run(); if (!last) return; }
+    var go = function () { var c = drawCard(); $('img-prev').src = c.toDataURL('image/png'); $('img-prev').dataset.ready = '1'; open('ov-img'); };
+    try { Promise.all([document.fonts.load('600 40px "IBM Plex Sans"'), document.fonts.load('700 40px "IBM Plex Sans"'), document.fonts.load('600 40px "IBM Plex Mono"')]).then(go, go); } catch (e) { go(); }
+  });
+  function canvasBlob(cb) { drawCard().toBlob(cb, 'image/png'); }
+  $('img-save').addEventListener('click', function () {
+    var btn = this;
+    canvasBlob(function (blob) {
+      if (!dl) { try { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'simulacao-renda-fixa.png'; document.body.appendChild(a); a.click(); a.remove(); flash(btn, 'Salvo'); } catch (e) { $('img-msg').textContent = 'Salvar não está disponível aqui. Use o botão direito (ou segure o dedo) sobre a imagem.'; } return; }
+      dl.save({ filename: 'simulacao-renda-fixa.png', data: blob }).then(function () { flash(btn, 'Salvo'); }, function (err) {
+        if (err && err.code === 'declined') return;
+        $('img-msg').textContent = 'Não foi possível salvar o arquivo. Use o botão direito (ou segure o dedo) sobre a imagem.';
+      });
+    });
+  });
+  $('img-copy').addEventListener('click', function () {
+    var btn = this;
+    canvasBlob(function (blob) {
+      try { navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () { flash(btn, 'Copiado'); }, function () { $('img-msg').textContent = 'Copiar não é permitido aqui. Salve o PNG ou use o botão direito sobre a imagem.'; }); }
+      catch (e) { $('img-msg').textContent = 'Copiar não é permitido aqui. Salve o PNG ou use o botão direito sobre a imagem.'; }
+    });
+  });
+
+  /* ---------- painel de mercado ---------- */
+  function sl(k) { var s = MKT.src[k]; return s ? '<a href="' + s.u + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>' : ''; }
+  function srcLine(keys) { var seen = {}, out = []; keys.forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; out.push(sl(k)); } }); return 'Fonte: ' + out.join(' · '); }
+  function vr(d, suf) { if (d === null || d === undefined || isNaN(d)) return ''; return '<span class="var ' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d > 0 ? '+' : '') + nf(d, 2) + (suf || '%') + '</span>'; }
+  function kv(rows) { return rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join(''); }
+  function n2(v, d) { return nf(v, d === undefined ? 2 : d); }
+  function diChart(v) {
+    var W = 560, H = 210, L = 44, R = 16, T = 14, B = 28, all = [];
+    v.forEach(function (p) { all.push(p[1], p[2]); });
+    var lo = Math.floor(Math.min.apply(null, all) * 4) / 4 - 0.25, hi = Math.ceil(Math.max.apply(null, all) * 4) / 4 + 0.25;
+    function X(i) { return L + i * (W - L - R) / (v.length - 1); }
+    function Y(y) { return T + (1 - (y - lo) / (hi - lo)) * (H - T - B); }
+    var g = '';
+    for (var y = lo; y <= hi + 1e-9; y += 0.5) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" stroke="#e3e5e7"/><text x="' + (L - 6) + '" y="' + (Y(y) + 4) + '" text-anchor="end" font-size="11" fill="#6a7077">' + nf(y, 1) + '%</text>';
+    v.forEach(function (p, i) { g += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#6a7077">' + p[0] + '</text>'; });
+    g += '<polyline fill="none" stroke="#8d949a" stroke-width="1.6" stroke-dasharray="5 4" points="' + v.map(function (p, i) { return X(i) + ',' + Y(p[2]); }).join(' ') + '"/>';
+    g += '<polyline fill="none" stroke="#d6001c" stroke-width="2.6" stroke-linejoin="round" points="' + v.map(function (p, i) { return X(i) + ',' + Y(p[1]); }).join(' ') + '"/>';
+    v.forEach(function (p, i) { g += '<circle cx="' + X(i) + '" cy="' + Y(p[1]) + '" r="3.5" fill="#d6001c"/>'; });
+    var e = v[v.length - 1];
+    g += '<text x="' + (X(v.length - 1) - 6) + '" y="' + (Y(e[1]) - 8) + '" text-anchor="end" font-size="12" font-weight="600" fill="#15181b">' + nf(e[1], 3) + '%</text>';
+    return '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva de DI futuro, fechamento e dia anterior">' + g + '</svg></div>';
+  }
+  function renderMkt() {
+    var M = MKT, j = M.juros, b = M.bolsa.ibov, c = M.cambio, gl = M.global, co = M.commod;
+    $('mkt-asof').textContent = M.asOfLabel + '. Atualização automática em dias úteis às 8h, 11h, 14h e 18h. Cada bloco cita a fonte do número.';
+    $('mkt-tiles').innerHTML =
+      tile('Selic meta', n2(j.selic.v) + '%', j.selic.nota, 'main') +
+      tile('CDI', n2(j.cdiEst.v) + '%', j.cdiEst.nota) +
+      tile('IPCA 12 meses', n2(j.ipca12.v) + '%', 'outubro; antes ' + n2(j.ipca12.ant) + '%') +
+      tile('Ibovespa', nf(b.v, 0), vr(b.d) + ' no dia') +
+      tile('Dólar', 'R$ ' + nf(c.usd.v, 4), vr(c.usd.d) + ' no dia') +
+      tile('IFIX', nf(M.fiis.ifix.v, 0), vr(M.fiis.ifix.d) + ' no dia');
+    $('mkt-jur').innerHTML = kv([
+      ['Selic meta', n2(j.selic.v) + '% a.a.'], ['CDI (estimado)', n2(j.cdiEst.v) + '% a.a.'],
+      ['IPCA de outubro', n2(j.ipcaMes.v) + '%'], ['IPCA em 12 meses', n2(j.ipca12.v) + '% <span class="var">(set.: ' + n2(j.ipca12.ant) + '%)</span>'], ['IPCA no ano', n2(j.ipcaAno.v) + '%'],
+      ['Teto da meta', '4,50%']]);
+    $('focus-data').textContent = M.focus.data;
+    function fv(x, ant, u) { if (x === null) return '—'; var s = (u === 'R$' ? 'R$ ' + n2(x) : n2(x) + '%'); if (ant !== null && ant !== undefined && ant !== x) s += ' <span class="var">(era ' + (u === 'R$' ? 'R$ ' : '') + n2(ant) + (u === 'R$' ? '' : '%') + ')</span>'; return s; }
+    $('mkt-focus').innerHTML = '<thead><tr><th>Mediana</th><th>2026</th><th>2027</th></tr></thead><tbody>' + M.focus.linhas.map(function (l) { return '<tr><td>' + l.k + '</td><td class="num">' + fv(l.a26, l.a26ant, l.u) + '</td><td class="num">' + fv(l.a27, l.a27ant, l.u) + '</td></tr>'; }).join('') + '</tbody>';
+    $('focus-src').innerHTML = srcLine(['focus', 'focus2', 'copom', 'ipca', 'ipcaAno']);
+    $('di-hint').textContent = 'fechamento de ' + M.di.fech + ' vs. ' + M.di.ant;
+    $('mkt-di').innerHTML = themed(diChart(M.di.v));
+    $('mkt-di-t').innerHTML = '<thead><tr><th>Vencimento</th><th>Anterior (' + M.di.ant.replace('ajuste de ', '') + ')</th><th>Fechamento (' + M.di.fech + ')</th><th>Variação (p.p.)</th></tr></thead><tbody>' + M.di.v.map(function (p) { var bp = Math.round((p[1] - p[2]) * 1000) / 1000; return '<tr><td>DI ' + p[0] + '</td><td class="num">' + nf(p[2], 3) + '%</td><td class="num">' + nf(p[1], 3) + '%</td><td class="num"><span class="pill ' + (bp > 0 ? 'up' : bp < 0 ? 'dn' : '') + '">' + (bp > 0 ? '+' : '') + nf(bp, 3) + '%</span></td></tr>'; }).join('') + '</tbody>';
+    $('di-src').innerHTML = srcLine([M.di.s]);
+    $('mkt-bol').innerHTML = kv([
+      ['Ibovespa', nf(b.v, 2) + ' pts' + vr(b.d)], ['Variação em pontos', '<span class="' + (b.pts > 0 ? 'up' : b.pts < 0 ? 'dn' : '') + '">' + (b.pts > 0 ? '+' : '') + nf(b.pts, 2) + '</span>'], ['Máxima / mínima do dia', nf(b.max, 0) + ' / ' + nf(b.min, 0)],
+      ['No mês / no ano', vr(b.mes) + ' / ' + vr(b.ano)], ['Volume', 'R$ ' + nf(b.vol, 1) + ' bi']]);
+    function mv(list) { return '<tbody>' + list.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="num"><span class="pill ' + (r[1] > 0 ? 'up' : 'dn') + '">' + (r[1] > 0 ? '+' : '') + nf(r[1], 2) + '%</span></td></tr>'; }).join('') + '</tbody>'; }
+    $('mkt-up').innerHTML = mv(M.bolsa.altas.v); $('mkt-dn').innerHTML = mv(M.bolsa.baixas.v);
+    $('bol-src').innerHTML = srcLine(['exame', 'canal']);
+    var F = M.fiis, fx = F.ifix;
+    $('mkt-fii').innerHTML = kv([
+      ['IFIX', nf(fx.v, 2) + ' pts' + vr(fx.d)], ['Variação em pontos', '<span class="' + (fx.pts > 0 ? 'up' : fx.pts < 0 ? 'dn' : '') + '">' + (fx.pts > 0 ? '+' : '') + nf(fx.pts, 2) + '</span>'],
+      ['Máxima / mínima do dia', nf(fx.max, 2) + ' / ' + nf(fx.min, 2)], ['Faixa de 52 semanas', nf(fx.s52min, 2) + ' a ' + nf(fx.s52max, 2)]]);
+    $('fii-up').innerHTML = mv(F.altas); $('fii-dn').innerHTML = mv(F.baixas);
+    $('fii-src').innerHTML = srcLine(['fii', 'fii2']);
+    var eur = c.usd.v * c.eurusd.v, btcBrl = c.btc.v * c.usd.v;
+    $('mkt-cam').innerHTML = kv([
+      ['Dólar comercial', 'R$ ' + nf(c.usd.v, 4) + vr(c.usd.d)], ['PTAX (venda)', 'R$ ' + nf(c.ptax.v, 4)],
+      ['Euro (calculado)', 'R$ ' + nf(eur, 4) + ' <span class="var">dólar × EUR/USD</span>'], ['EUR/USD', nf(c.eurusd.v, 5) + vr(c.eurusd.d)], ['DXY (índice do dólar)', n2(c.dxy.v) + vr(c.dxy.d)],
+      ['Bitcoin', 'US$ ' + nf(c.btc.v, 0) + vr(c.btc.d)], ['Bitcoin em reais (calculado)', 'R$ ' + nf(btcBrl, 0)]]) + '<dt></dt><dd class="small" style="text-align:left">' + esc(c.usd.nota) + '</dd>';
+    $('cam-src').innerHTML = srcLine(['exame', 'ptax', 'ny']);
+    $('mkt-glo').innerHTML = kv([
+      [gl.spx.n, nf(gl.spx.v, 2) + vr(gl.spx.d)], [gl.ndq.n, nf(gl.ndq.v, 2) + vr(gl.ndq.d)], [gl.dji.n, nf(gl.dji.v, 2) + vr(gl.dji.d)],
+      [gl.vix.n, n2(gl.vix.v) + vr(gl.vix.dp, ' pts')], [gl.t10.n, nf(gl.t10.v, 3) + '%' + vr(gl.t10.bp / 100, '%')], [gl.t2.n, nf(gl.t2.v, 3) + '%' + vr(gl.t2.bp / 100, '%')]]);
+    $('glo-src').innerHTML = srcLine(['ny']);
+    $('mkt-com').innerHTML = kv(['brent', 'wti', 'ouro', 'minerio'].map(function (k) { var x = co[k]; return [x.n, (x.v !== null ? 'US$ ' + n2(x.v) + ' <span class="var">' + x.u.replace('US$', '') + '</span>' : '<span class="var">' + x.u + '</span>') + vr(x.d)]; }));
+    $('com-src').innerHTML = srcLine(['exame', 'ny']);
+    $('td-hint').textContent = 'taxas de compra de ' + M.tesouro.data + ', uma seleção';
+    $('mkt-td').innerHTML = '<thead><tr><th>Título</th><th>Taxa</th><th>Preço unitário</th><th>Vencimento</th></tr></thead><tbody>' + M.tesouro.v.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="num">' + brl(r[2]) + '</td><td class="num">' + r[3] + '</td></tr>'; }).join('') + '</tbody>';
+    $('td-src').innerHTML = srcLine(['tesouro']);
+  }
+  function route() {
+    var m = location.hash === '#mercado';
+    $('v-rf').classList.toggle('hidden', m); $('v-mkt').classList.toggle('hidden', !m);
+    $('tab-rf').setAttribute('aria-selected', !m); $('tab-mkt').setAttribute('aria-selected', m);
+  }
+  $('tab-rf').addEventListener('click', function () { location.hash = 'renda-fixa'; });
+  $('tab-mkt').addEventListener('click', function () { location.hash = 'mercado'; });
+  window.addEventListener('hashchange', route);
+  function setThemeLabel() { $('theme-btn').textContent = document.documentElement.dataset.mode === 'dark' ? 'Tela clara' : 'Tela escura'; }
+  $('theme-btn').addEventListener('click', function () {
+    var m = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.mode = m; try { localStorage.setItem('mesa-tema', m); } catch (e) {}
+    setThemeLabel(); renderMkt(); run();
+  });
+  setThemeLabel();
+  footUpd();
+  function footUpd() { $('foot-upd').innerHTML = 'Dados de mercado atualizados em <b>' + esc(MKT.updatedAt) + '</b> · ' + esc(MKT.asOfLabel); }
+  if (window.MKT_FILE) setInterval(function () {
+    fetch(window.MKT_FILE + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (txt) {
+      if (!txt) return;
+      var novo = new Function(txt + '\nreturn MKT;')();
+      if (novo && novo.updatedAt && novo.updatedAt !== MKT.updatedAt) { window.MKT = novo; MKT = novo; renderMkt(); footUpd(); }
+    }).catch(function () {});
+  }, 5 * 60 * 1000);
+  renderMkt(); route();
+
+  /* ---------- início ---------- */
+  function mktDefaults() { $('cdi').value = nf(MKT.juros.cdiEst.v, 2); $('ipca').value = nf(MKT.juros.ipca12.v, 2); save(); run(); }
+  $('prem-mkt').addEventListener('click', mktDefaults);
+  $('prem-ref').textContent = 'Painel (' + MKT.asOfLabel.toLowerCase() + '): Selic ' + nf(MKT.juros.selic.v, 2) + '%, CDI estimado ' + nf(MKT.juros.cdiEst.v, 2) + '% e IPCA 12 meses ' + nf(MKT.juros.ipca12.v, 2) + '%. Focus: IPCA 2026 ' + nf(MKT.focus.linhas[0].a26, 2) + '%, 2027 ' + nf(MKT.focus.linhas[0].a27, 2) + '%.';
+  $('cdi').value = store.cdi || nf(MKT.juros.cdiEst.v, 2); $('ipca').value = store.ipca || nf(MKT.juros.ipca12.v, 2); $('assessor').value = store.assessor || '';
+  $('valor').value = nf(50000, 2); qtdHint();
+  setDefaultDates();
+  prodSel.value = 'cdb'; fillInds('cdb', false); fillCupom('cdb'); indSel.value = 'POS'; labels(); $('rate').value = nf(110, 1); $('mkt').value = $('rate').value;
+  run();
+})();
+</script>
+</body>
+</html>
