@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-11-27',
-  updatedAt: '30/11/2026 às 08:12',
-  asOfLabel: 'Fechamento de sexta-feira, 27/11/2026 (Ibovespa, dólar, IFIX e DIs; Dow Jones, S&P 500 e Nasdaq no fechamento de Nova York, em sessão reduzida; Brent e WTI por volta das 17h; Focus de 23/11, o de 30/11 sai às 8h25). VIX, Treasuries, ouro, minério, euro, DXY, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11, e as listas de maiores altas e baixas de FIIs não foram atualizadas por falta de fonte confiável',
+  asOf: '2026-11-30',
+  updatedAt: '30/11/2026 às 11:06',
+  asOfLabel: 'Parcial de segunda-feira, 30/11/2026, por volta das 11h: dólar (cerca de 10h20), DIs (9h29), Brent, WTI, minério (8h11) e DXY (9h17) em parcial, e Focus de 30/11. Ibovespa, maiores altas e baixas e IFIX seguem com o fechamento de 27/11 (sem cotação parcial confiável do índice); S&P 500, Nasdaq e Dow Jones com o fechamento de NY de 27/11; VIX, Treasuries, ouro, euro, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11, e as listas de FIIs não foram atualizadas',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -10,8 +10,10 @@ var MKT = {
     infomoney17: { n: 'InfoMoney (ao vivo 17/11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17112026/' },
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
     ptax: { n: 'Piranot (PTAX BCB, 17/11)', u: 'https://www.piranot.com.br/2026/11/17/noticias/economia/dolar-ptax-fecha-em-r-57851-nesta-terca-feira-17-11-2026-veja-a/' },
-    focus: { n: 'InfoMoney (Focus, 23/11)', u: 'https://www.infomoney.com.br/mercados/boletim-focus-projecoes-23112026/' },
-    focus2: { n: 'Central do Varejo (Focus, 23/11)', u: 'https://centraldovarejo.com.br/boletim-focus-eleva-inflacao-para-515-em-2026-e-512-em-2027/' },
+    focus: { n: 'Istoé Dinheiro (Focus, 30/11)', u: 'https://istoedinheiro.com.br/boletim-focus-30-11-2026-inflacao-selic-pib-dolar' },
+    focus2: { n: 'CNN Brasil (Focus, 30/11)', u: 'https://www.cnnbrasil.com.br/economia/money/macroeconomia/boletim-focus-30-novembro-2026/' },
+    infomoney30: { n: 'InfoMoney (ao vivo 30/11, 8h a 9h37)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-30112026/' },
+    metro: { n: 'Metrópoles (Ibovespa hoje, 30/11, 10h56)', u: 'https://www.metropoles.com/brasil/ibovespa-hoje-30-11' },
     ipca: { n: 'Atlas Público (IBGE)', u: 'https://atlaspublico.com.br/bcb/noticias/ipca-de-outubro-sobe-0-14pct-e-inflacao-em-12-meses-chega-a-101308' },
     ipcaAno: { n: 'Acerto de Contas (IBGE)', u: 'https://acertodecontas.blog.br/ipca-outubro-2026-impacto-no-bolso/' },
     copom: { n: 'Metrópoles (Copom)', u: 'https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano' },
@@ -28,15 +30,15 @@ var MKT = {
     ipca12: { v: 4.63, ant: 4.58, nota: 'acumulado em 12 meses', s: 'ipca' },
     ipcaAno: { v: 4.10, nota: 'acumulado em 2026', s: 'ipcaAno' }
   },
-  focus: { s: 'focus', s2: 'focus2', data: 'divulgado em 23/11',
+  focus: { s: 'focus', s2: 'focus2', data: 'divulgado em 30/11',
     linhas: [
-      { k: 'IPCA', a26: 5.15, a26ant: 5.11, a27: 5.12, a27ant: 5.00, u: '%' },
-      { k: 'Selic (fim do ano)', a26: 13.75, a26ant: 13.75, a27: 13.00, a27ant: 12.75, u: '%' },
-      { k: 'Dólar (fim do ano)', a26: 5.55, a26ant: 5.40, a27: 5.50, a27ant: 5.45, u: 'R$' },
-      { k: 'PIB', a26: 1.70, a26ant: 1.72, a27: null, a27ant: null, u: '%' }
+      { k: 'IPCA', a26: 5.17, a26ant: 5.15, a27: 5.19, a27ant: 5.12, u: '%' },
+      { k: 'Selic (fim do ano)', a26: 13.75, a26ant: 13.75, a27: 13.00, a27ant: 13.00, u: '%' },
+      { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
+      { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
     ] },
-  di: { s: 'infomoney', fech: '27/11 às 18h05, fechamento', ant: 'ajuste anterior (26/11)',
-    v: [ ['jan/28', 13.700, 14.050], ['jan/29', 13.705, 14.200], ['jan/31', 13.930, 14.335], ['jan/33', 14.110, 14.490], ['jan/35', 14.170, 14.505] ] },
+  di: { s: 'infomoney30', fech: '30/11 às 9h29, parcial', ant: 'fechamento anterior (27/11)',
+    v: [ ['jan/28', 13.650, 13.700], ['jan/29', 13.615, 13.705], ['jan/31', 13.820, 13.930], ['jan/33', 14.015, 14.110], ['jan/35', 14.080, 14.170] ] },
   tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
@@ -61,10 +63,10 @@ var MKT = {
     baixas: []
   },
   cambio: {
-    usd: { v: 5.515, d: -4.00, nota: 'fechamento de 27/11 (InfoMoney, 17h03), no dia da confirmação de Luiz Carlos Trabuco na Fazenda; outras fontes registram R$ 5,5156 (−3,97%). PTAX de venda segue a de 17/11 (boletim das 13h07)', s: 'exame' },
+    usd: { v: 5.56, d: 0.86, nota: 'parcial de 30/11 por volta das 10h20 (Metrópoles); às 9h32 estava em R$ 5,526 (InfoMoney). Fechamento de 27/11: R$ 5,515. PTAX de venda segue a de 17/11 (boletim das 13h07)', s: 'metro' },
     ptax: { v: 5.7851, nota: 'venda, boletim de fechamento de 17/11 (13h07)', s: 'ptax' },
     eurusd: { v: 1.10093, d: -0.1, s: 'ny' },
-    dxy: { v: 103.605, d: 0.05, s: 'bdm' },
+    dxy: { v: 104.26, d: 0.24, s: 'infomoney30' },
     btc: { v: 64879, d: -0.67, s: 'ny' }
   },
   global: {
@@ -76,9 +78,9 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 95.44, d: -1.17, u: 'US$/barril', s: 'exame' },
-    wti: { n: 'Petróleo WTI', v: 83.08, d: -0.72, u: 'US$/barril', s: 'exame' },
+    brent: { n: 'Petróleo Brent', v: 96.06, d: 0.65, u: 'US$/barril', s: 'infomoney30' },
+    wti: { n: 'Petróleo WTI', v: 83.79, d: 0.85, u: 'US$/barril', s: 'infomoney30' },
     ouro: { n: 'Ouro', v: 3851.80, d: -0.89, u: 'US$/onça', s: 'ny' },
-    minerio: { n: 'Minério de ferro', v: 96.14, d: -2.44, u: 'US$/t em Dalian (640,50 iuanes), às 8h14 de 17/11', s: 'infomoney17' }
+    minerio: { n: 'Minério de ferro', v: 99.86, d: 1.53, u: 'US$/t em Dalian (665,50 iuanes), às 8h11 de 30/11', s: 'infomoney30' }
   }
 };
