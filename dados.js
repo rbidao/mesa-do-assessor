@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-11-27',
-  updatedAt: '29/11/2026 às 14:27',
-  asOfLabel: 'Fechamento de sexta-feira, 27/11/2026 (Ibovespa, dólar, IFIX e DIs no fechamento; Brent e WTI por volta das 17h; Focus de 23/11). Bolsas de Nova York, Treasuries, ouro, minério, euro, DXY, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11, e as listas de maiores altas e baixas de FIIs não foram atualizadas por falta de fonte confiável',
+  updatedAt: '30/11/2026 às 08:12',
+  asOfLabel: 'Fechamento de sexta-feira, 27/11/2026 (Ibovespa, dólar, IFIX e DIs; Dow Jones, S&P 500 e Nasdaq no fechamento de Nova York, em sessão reduzida; Brent e WTI por volta das 17h; Focus de 23/11, o de 30/11 sai às 8h25). VIX, Treasuries, ouro, minério, euro, DXY, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11, e as listas de maiores altas e baixas de FIIs não foram atualizadas por falta de fonte confiável',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -18,7 +18,8 @@ var MKT = {
     tesouro: { n: 'InvestNews (Tesouro Nacional, 17/11)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-queda-17112026/' },
     fii: { n: 'FIIs.com.br (27/11)', u: 'https://fiis.com.br/noticias/ifix-fechamento-alta-semana-271126/' },
     fii2: { n: 'Status Invest (25/11, para a mínima de 52 semanas)', u: 'https://statusinvest.com.br/noticias/ifix-avanca-212-fundos-imobiliarios-b3/' },
-    ny: { n: 'The Weekend Spread', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
+    nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
+    ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 4/11', s: 'copom' },
@@ -67,9 +68,9 @@ var MKT = {
     btc: { v: 64879, d: -0.67, s: 'ny' }
   },
   global: {
-    spx: { n: 'S&P 500', v: 7416.60, d: -1.92, s: 'ny' },
-    ndq: { n: 'Nasdaq', v: 24509.76, d: -2.49, s: 'ny' },
-    dji: { n: 'Dow Jones', v: 51608.35, d: -1.41, s: 'ny' },
+    spx: { n: 'S&P 500', v: 7297.49, d: 1.60, s: 'nyf' },
+    ndq: { n: 'Nasdaq', v: 24129.50, d: 2.31, s: 'nyf' },
+    dji: { n: 'Dow Jones', v: 50775.35, d: 1.18, s: 'nyf' },
     vix: { n: 'VIX', v: 23.72, dp: 4.42, s: 'ny' },
     t10: { n: 'Treasury 10 anos', v: 5.115, bp: -4, s: 'ny' },
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
