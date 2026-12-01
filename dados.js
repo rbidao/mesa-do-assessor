@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-11-30',
-  updatedAt: '30/11/2026 às 14:15',
-  asOfLabel: 'Parcial de segunda-feira, 30/11/2026, por volta das 13h: Ibovespa (13h) e dólar (13h10) em parcial; DIs (9h29), DXY (cerca de 10h30), Brent, WTI e minério (8h11) em parcial da manhã, e Focus de 30/11. Máxima, mínima, volume, variação no mês e no ano do Ibovespa e as listas de altas e baixas seguem com o fechamento de 27/11; IFIX com o fechamento de 27/11 (listas de FIIs sem atualização); S&P 500, Nasdaq e Dow Jones com o fechamento de NY de 27/11; VIX, Treasuries, ouro, euro, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11',
+  updatedAt: '01/12/2026 às 14:20',
+  asOfLabel: 'Fechamento de segunda-feira, 30/11/2026, para Ibovespa, dólar, S&P 500, Nasdaq, Dow Jones, Brent, WTI e DXY (DXY intradiário). Nesta terça (01/12), por volta das 14h, a bolsa operava em queda de cerca de 1%, na faixa dos 176 mil pontos, e o dólar em torno de R$ 5,56, mas sem número oficial confirmado, então não entraram no painel. DIs seguem com a parcial de 30/11 às 9h29; Focus de 30/11; IFIX e listas de FIIs com o fechamento de 27/11; VIX, Treasuries, ouro, euro, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11; minério com 30/11 às 8h11',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -23,6 +23,8 @@ var MKT = {
     nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
     mixvale: { n: 'Mix Vale (30/11, 13h17)', u: 'https://www.mixvale.com.br/2026/11/30/ibovespa-hoje-supera-178-mil-pontos-com-efeito-luiz-carlos-trabuco-na-fazenda-e-foco-no-boletim-focus/' },
     portalagro: { n: 'Portal do Agronegócio (30/11, 11h05)', u: 'https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/dolar-hoje-sobe-a-r-5-56-apos-cair-7-na-semana-e-ibovespa-supera-177-mil-pontos' },
+    exame30: { n: 'Exame (fechamento 30/11, atualizado às 18h45)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-30-11-2026/' },
+    reporter: { n: 'O Repórter (fechamento 30/11, 18h41)', u: 'https://oreporter.com/economia/fechamento-dolar-ibovespa-30-novembro-2026' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -55,9 +57,9 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,51%', 4006.61, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 178847.75, d: 1.29, pts: 2274.41, ant: 176573.34, max: 183625.66, min: 175898.80, mes: 5.15, ano: 9.59, vol: 55.1, s: 'mixvale', s2: 'canal' },
-    altas: { s: 'canal', v: [['TEND3', 13.02], ['MRVE3', 11.07], ['HAPV3', 10.00], ['MGLU3', 9.74], ['VIVA3', 7.68]] },
-    baixas: { s: 'canal', v: [['NATU3', -6.54], ['SUZB3', -5.27], ['TIMS3', -4.48], ['EMBJ3', -3.88], ['USIM5', -3.69]] }
+    ibov: { v: 178348.24, d: 1.01, pts: 1774.90, ant: 176573.34, max: 178847.75, min: 176621.48, mes: 6.2, ano: 10.69, vol: 41.83, s: 'exame30', s2: 'reporter' },
+    altas: { s: 'exame30', v: [['MGLU3', 14.83], ['USIM5', 5.04], ['EMBJ3', 4.99], ['PSSA3', 4.24], ['MBRF3', 3.98]] },
+    baixas: { s: 'exame30', v: [['YDUQ3', -3.55], ['NATU3', -2.88], ['BRAV3', -2.67], ['TEND3', -2.41], ['CURY3', -2.30]] }
   },
   fiis: {
     ifix: { v: 3664.06, d: 2.38, pts: 85.08, ant: 3578.98, abre: 3581.43, max: 3670.18, min: 3581.22, s52min: 3467.64, s52max: 3997.00, s: 'fii', s2: 'fii2' },
@@ -65,23 +67,23 @@ var MKT = {
     baixas: []
   },
   cambio: {
-    usd: { v: 5.5555, d: 0.72, nota: 'parcial de 30/11 às 13h10 (Mix Vale); máxima de R$ 5,5885 às 11h05. Fechamento de 27/11: R$ 5,516. PTAX de venda segue a de 17/11 (boletim das 13h07)', s: 'mixvale' },
+    usd: { v: 5.5680, d: 0.97, nota: 'fechamento de 30/11 (máxima R$ 5,5910, mínima R$ 5,5020). PTAX de venda segue a de 17/11 (boletim das 13h07)', s: 'exame30' },
     ptax: { v: 5.7851, nota: 'venda, boletim de fechamento de 17/11 (13h07)', s: 'ptax' },
     eurusd: { v: 1.10093, d: -0.1, s: 'ny' },
-    dxy: { v: 104.32, d: 0.30, s: 'portalagro' },
+    dxy: { v: 104.41, d: 0.38, s: 'exame30' },
     btc: { v: 64879, d: -0.67, s: 'ny' }
   },
   global: {
-    spx: { n: 'S&P 500', v: 7297.49, d: 1.60, s: 'nyf' },
-    ndq: { n: 'Nasdaq', v: 24129.50, d: 2.31, s: 'nyf' },
-    dji: { n: 'Dow Jones', v: 50775.35, d: 1.18, s: 'nyf' },
+    spx: { n: 'S&P 500', v: 7344.73, d: 0.65, s: 'exame30' },
+    ndq: { n: 'Nasdaq', v: 24479.21, d: 1.45, s: 'exame30' },
+    dji: { n: 'Dow Jones', v: 50823.73, d: 0.10, s: 'exame30' },
     vix: { n: 'VIX', v: 23.72, dp: 4.42, s: 'ny' },
     t10: { n: 'Treasury 10 anos', v: 5.115, bp: -4, s: 'ny' },
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 96.06, d: 0.65, u: 'US$/barril', s: 'infomoney30' },
-    wti: { n: 'Petróleo WTI', v: 83.79, d: 0.85, u: 'US$/barril', s: 'infomoney30' },
+    brent: { n: 'Petróleo Brent', v: 90.44, d: -0.44, u: 'US$/barril, contrato fevereiro, fechamento 30/11', s: 'exame30' },
+    wti: { n: 'Petróleo WTI', v: 82.40, d: -0.82, u: 'US$/barril, contrato janeiro, fechamento 30/11', s: 'exame30' },
     ouro: { n: 'Ouro', v: 3851.80, d: -0.89, u: 'US$/onça', s: 'ny' },
     minerio: { n: 'Minério de ferro', v: 99.86, d: 1.53, u: 'US$/t em Dalian (665,50 iuanes), às 8h11 de 30/11', s: 'infomoney30' }
   }
