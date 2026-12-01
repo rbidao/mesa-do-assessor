@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-11-30',
-  updatedAt: '01/12/2026 às 14:20',
-  asOfLabel: 'Fechamento de segunda-feira, 30/11/2026, para Ibovespa, dólar, S&P 500, Nasdaq, Dow Jones, Brent, WTI e DXY (DXY intradiário). Nesta terça (01/12), por volta das 14h, a bolsa operava em queda de cerca de 1%, na faixa dos 176 mil pontos, e o dólar em torno de R$ 5,56, mas sem número oficial confirmado, então não entraram no painel. DIs seguem com a parcial de 30/11 às 9h29; Focus de 30/11; IFIX e listas de FIIs com o fechamento de 27/11; VIX, Treasuries, ouro, euro, bitcoin, PTAX e Tesouro Direto seguem com dados de 16 e 17/11; minério com 30/11 às 8h11',
+  updatedAt: '01/12/2026 às 18:08',
+  asOfLabel: 'Números oficiais do fechamento de terça-feira (01/12/2026) ainda não confirmados; os blocos seguem com o fechamento de segunda-feira, 30/11/2026 (Ibovespa, dólar, S&P 500, Nasdaq, Dow Jones, Brent, WTI, DXY). Em 01/12 a imprensa relata o Ibovespa em queda de cerca de 1,9%, perto de 175 mil pontos, e o dólar perto de R$ 5,58 (valores aproximados, fora do painel). DIs seguem com a parcial de 30/11 às 9h29; Focus de 30/11; IFIX e FIIs com o fechamento de 27/11; VIX, Treasuries, ouro, euro, bitcoin, PTAX e Tesouro Direto com dados de 16 e 17/11; minério com 30/11 às 8h11',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
