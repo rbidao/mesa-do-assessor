@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-01',
-  updatedAt: '02/12/2026 às 08:15',
-  asOfLabel: 'Fechamento de terça-feira, 01/12/2026 (Ibovespa, IFIX, dólar, PTAX, DIs jan/28, jan/29 e jan/31, Nova York, petróleo, ouro, euro e bitcoin). Seguem com data anterior: DIs jan/33 e jan/35 (retirados da tabela por falta de fechamento), Focus (30/11), Tesouro Direto (17/11), VIX e Treasury de 2 anos (16/11), minério de ferro (30/11) e índices IPCA/Selic (últimos divulgados). Treasury de 10 anos pode ser leitura intradiária; ouro, euro e bitcoin pelo fechamento diário do dia 01/12 (fuso GMT+3).',
+  asOf: '2026-12-02',
+  updatedAt: '02/12/2026 às 11:11',
+  asOfLabel: 'Parcial de quarta-feira, 02/12/2026, por volta das 11h: dólar (9h13), DIs (9h11) e minério de ferro (8h12) em leitura parcial do dia. Ibovespa, IFIX, bolsas de Nova York, commodities (exceto minério), euro, bitcoin e PTAX seguem com o fechamento de 01/12 (o Ibovespa operava perto de 174,1 mil pontos, −0,26%, por volta das 11h, segundo a Metrópoles, sem valores exatos para atualizar o bloco). Seguem com data anterior: Focus (30/11), Tesouro Direto (17/11), VIX e Treasury de 2 anos (16/11) e índices IPCA/Selic (últimos divulgados). Treasury de 10 anos pode ser leitura intradiária.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -33,6 +33,8 @@ var MKT = {
     di01b: { n: 'O Povo (DIs, ajuste anterior de 30/11)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/01/taxas-de-juros-rondam-estabilidade-com-dolar-em-baixa-e-taxa-de-treasuries-nas-maximas.html' },
     fii01: { n: 'FIIs.com.br (IFIX, 01/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-011226-vrtm11-brcr11/' },
     fx01: { n: 'FXNX (fechamento diário 01/12/2026)', u: 'https://fxnx.com/en/analysis/archive/2026-12-01' },
+    info02: { n: 'InfoMoney (ao vivo 02/12, DIs às 9h11, minério às 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-02122026/' },
+    cnn02: { n: 'CNN Brasil (dólar às 9h13, 02/12/2026)', u: 'https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-2-dezembro-2026/' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -49,8 +51,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
     ] },
-  di: { s: 'di01', fech: '01/12, fechamento', ant: 'ajuste de 30/11',
-    v: [ ['jan/28', 13.620, 13.561], ['jan/29', 13.605, 13.553], ['jan/31', 13.890, 13.822] ] },
+  di: { s: 'info02', fech: '02/12, parcial às 9h11', ant: 'leitura anterior (7h52, igual ao fechamento de 01/12)',
+    v: [ ['jan/28', 13.605, 13.620], ['jan/29', 13.585, 13.605], ['jan/31', 13.850, 13.890], ['jan/33', 14.045, 14.085], ['jan/35', 14.110, 14.145] ] },
   tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
@@ -75,7 +77,7 @@ var MKT = {
     baixas: [['VRTM11', -13.09], ['BRCR11', -8.38]]
   },
   cambio: {
-    usd: { v: 5.5870, d: 0.33, nota: 'fechamento de 01/12 (máxima R$ 5,5910, mínima R$ 5,5390)', s: 'exame01' },
+    usd: { v: 5.5687, d: -0.32, nota: 'parcial às 9h13 de 02/12 (fechamento de 01/12: R$ 5,5865)', s: 'cnn02' },
     ptax: { v: 5.5686, nota: 'venda, boletim de fechamento de 01/12 (13h08)', s: 'ptax01' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 104.71, d: 0.27, s: 'exame01' },
@@ -93,6 +95,6 @@ var MKT = {
     brent: { n: 'Petróleo Brent', v: 94.79, d: 4.81, u: 'US$/barril, contrato fevereiro, fechamento 01/12', s: 'exame01' },
     wti: { n: 'Petróleo WTI', v: 86.41, d: 4.87, u: 'US$/barril, contrato janeiro, fechamento 01/12', s: 'exame01' },
     ouro: { n: 'Ouro', v: 3610.11, d: -0.43, u: 'US$/onça, fechamento diário de 01/12', s: 'fx01' },
-    minerio: { n: 'Minério de ferro', v: 99.86, d: 1.53, u: 'US$/t em Dalian (665,50 iuanes), às 8h11 de 30/11', s: 'infomoney30' }
+    minerio: { n: 'Minério de ferro', v: 98.07, d: 1.71, u: 'US$/t em Dalian (653,50 iuanes), às 8h12 de 02/12', s: 'info02' }
   }
 };
