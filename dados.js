@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-02',
-  updatedAt: '02/12/2026 às 11:11',
-  asOfLabel: 'Parcial de quarta-feira, 02/12/2026, por volta das 11h: dólar (9h13), DIs (9h11) e minério de ferro (8h12) em leitura parcial do dia. Ibovespa, IFIX, bolsas de Nova York, commodities (exceto minério), euro, bitcoin e PTAX seguem com o fechamento de 01/12 (o Ibovespa operava perto de 174,1 mil pontos, −0,26%, por volta das 11h, segundo a Metrópoles, sem valores exatos para atualizar o bloco). Seguem com data anterior: Focus (30/11), Tesouro Direto (17/11), VIX e Treasury de 2 anos (16/11) e índices IPCA/Selic (últimos divulgados). Treasury de 10 anos pode ser leitura intradiária.',
+  updatedAt: '02/12/2026 às 14:12',
+  asOfLabel: 'Parcial de quarta-feira, 02/12/2026, por volta das 14h: PTAX (13h03), dólar (9h13), DIs (9h11) e minério de ferro (8h12) em leitura de 02/12. Ibovespa, IFIX, bolsas de Nova York, commodities (exceto minério), euro e bitcoin seguem com o fechamento de 01/12 (o Ibovespa operava perto de 174,1 mil pontos, −0,26%, por volta das 11h, segundo a Metrópoles, sem valores exatos para atualizar o bloco). Seguem com data anterior: Focus (30/11), Tesouro Direto (17/11), VIX e Treasury de 2 anos (16/11) e índices IPCA/Selic (últimos divulgados). Treasury de 10 anos pode ser leitura intradiária.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -28,6 +28,7 @@ var MKT = {
     exame01: { n: 'Exame (fechamento 01/12/2026)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-01-12-2026/' },
     bora01: { n: 'Bora Investir/B3 (fechamento 01/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-recua-208-de-olho-em-medidas-fiscais-dolar-vai-a-r-558/' },
     rep01: { n: 'O Repórter (fechamento 01/12/2026)', u: 'https://oreporter.com/economia/dolar-sobe-ibovespa-cai-2-08-por-cento-1-dezembro-2026' },
+    ptax02: { n: 'Piranot (PTAX BCB, 02/12/2026, 13h03)', u: 'https://www.piranot.com.br/2026/12/02/noticias/economia/dolar-ptax-fecha-em-r-55912-nesta-quarta-feira-02-12-2026-veja-a/' },
     ptax01: { n: 'Piranot (PTAX BCB, 01/12/2026)', u: 'https://www.piranot.com.br/2026/12/01/noticias/economia/dolar-ptax-fecha-em-r-55686-nesta-terca-feira-01-12-2026-veja-a/' },
     di01: { n: 'Brasil em Folhas (DIs, fechamento 01/12/2026)', u: 'https://brasilemfolhas.com.br/2026/12/juros-futuros-sobem-apos-seis-quedas-consecutivas/' },
     di01b: { n: 'O Povo (DIs, ajuste anterior de 30/11)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/01/taxas-de-juros-rondam-estabilidade-com-dolar-em-baixa-e-taxa-de-treasuries-nas-maximas.html' },
@@ -78,7 +79,7 @@ var MKT = {
   },
   cambio: {
     usd: { v: 5.5687, d: -0.32, nota: 'parcial às 9h13 de 02/12 (fechamento de 01/12: R$ 5,5865)', s: 'cnn02' },
-    ptax: { v: 5.5686, nota: 'venda, boletim de fechamento de 01/12 (13h08)', s: 'ptax01' },
+    ptax: { v: 5.5912, nota: 'venda, boletim das 13h de 02/12 (divulgado às 13h03)', s: 'ptax02' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 104.71, d: 0.27, s: 'exame01' },
     btc: { v: 60451.70, d: 3.67, s: 'fx01' }
