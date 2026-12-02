@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-02',
-  updatedAt: '02/12/2026 às 14:12',
-  asOfLabel: 'Parcial de quarta-feira, 02/12/2026, por volta das 14h: PTAX (13h03), dólar (9h13), DIs (9h11) e minério de ferro (8h12) em leitura de 02/12. Ibovespa, IFIX, bolsas de Nova York, commodities (exceto minério), euro e bitcoin seguem com o fechamento de 01/12 (o Ibovespa operava perto de 174,1 mil pontos, −0,26%, por volta das 11h, segundo a Metrópoles, sem valores exatos para atualizar o bloco). Seguem com data anterior: Focus (30/11), Tesouro Direto (17/11), VIX e Treasury de 2 anos (16/11) e índices IPCA/Selic (últimos divulgados). Treasury de 10 anos pode ser leitura intradiária.',
+  updatedAt: '02/12/2026 às 18:20',
+  asOfLabel: 'Fechamento de quarta-feira, 02/12/2026, para Ibovespa (173.069 pontos, valor arredondado pela fonte), dólar, DIs jan/28 e jan/35 e Treasury de 10 anos (16h40). Máxima, mínima, volume e listas de altas e baixas do Ibovespa ainda são de 01/12; DIs jan/29, jan/31 e jan/33 seguem com a leitura das 9h11 de 02/12. IFIX, Nova York, euro, DXY, bitcoin, commodities, Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -36,6 +36,8 @@ var MKT = {
     fx01: { n: 'FXNX (fechamento diário 01/12/2026)', u: 'https://fxnx.com/en/analysis/archive/2026-12-01' },
     info02: { n: 'InfoMoney (ao vivo 02/12, DIs às 9h11, minério às 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-02122026/' },
     cnn02: { n: 'CNN Brasil (dólar às 9h13, 02/12/2026)', u: 'https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-2-dezembro-2026/' },
+    mb02: { n: 'Misto Brasil (fechamento 02/12/2026)', u: 'https://mistobrasil.com/2026/12/02/ibovespa-cai-089-com-queda-do-pib-e-dolar-fecha-a-r-558/' },
+    di02: { n: 'InfoMoney/Reuters (DIs, fechamento 02/12/2026, 17h07)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-fecham-em-baixa-apos-pib-negativo-e-inicio-da-transicao-na-fazenda/' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -52,8 +54,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
     ] },
-  di: { s: 'info02', fech: '02/12, parcial às 9h11', ant: 'leitura anterior (7h52, igual ao fechamento de 01/12)',
-    v: [ ['jan/28', 13.605, 13.620], ['jan/29', 13.585, 13.605], ['jan/31', 13.850, 13.890], ['jan/33', 14.045, 14.085], ['jan/35', 14.110, 14.145] ] },
+  di: { s: 'di02', fech: '02/12 (jan/28 e jan/35 no fechamento; demais, parcial às 9h11)', ant: 'ajuste anterior (jan/28 e jan/35) ou leitura anterior das 7h52 (demais)',
+    v: [ ['jan/28', 13.605, 13.638], ['jan/29', 13.585, 13.605], ['jan/31', 13.850, 13.890], ['jan/33', 14.045, 14.085], ['jan/35', 14.075, 14.180] ] },
   tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
@@ -68,7 +70,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,51%', 4006.61, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 174631.18, d: -2.08, pts: -3717.06, ant: 178348.24, max: 178968.67, min: 174616.41, mes: -2.08, ano: 8.38, vol: 31.50, s: 'bora01', s2: 'rep01' },
+    ibov: { v: 173069, d: -0.89, pts: -1562.18, ant: 174631.18, max: 178968.67, min: 174616.41, mes: -2.96, ano: 7.41, vol: 31.50, s: 'mb02', s2: 'bora01' },
     altas: { s: 'bora01', v: [['BBAS3', 2.82], ['PRIO3', 1.49], ['BRAV3', 1.15], ['SANB11', 0.73], ['PETR3', 0.43]] },
     baixas: { s: 'bora01', v: [['RENT3', -9.38], ['VIVA3', -7.20], ['NATU3', -6.57], ['CEAB3', -6.11], ['AZZA3', -5.90]] }
   },
@@ -78,7 +80,7 @@ var MKT = {
     baixas: [['VRTM11', -13.09], ['BRCR11', -8.38]]
   },
   cambio: {
-    usd: { v: 5.5687, d: -0.32, nota: 'parcial às 9h13 de 02/12 (fechamento de 01/12: R$ 5,5865)', s: 'cnn02' },
+    usd: { v: 5.5873, d: 0.01, nota: 'fechamento de 02/12 (01/12: R$ 5,5865)', s: 'mb02' },
     ptax: { v: 5.5912, nota: 'venda, boletim das 13h de 02/12 (divulgado às 13h03)', s: 'ptax02' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 104.71, d: 0.27, s: 'exame01' },
@@ -89,7 +91,7 @@ var MKT = {
     ndq: { n: 'Nasdaq', v: 24800.05, d: 1.31, s: 'exame01' },
     dji: { n: 'Dow Jones', v: 50935.33, d: 0.22, s: 'exame01' },
     vix: { n: 'VIX', v: 23.72, dp: 4.42, s: 'ny' },
-    t10: { n: 'Treasury 10 anos', v: 5.054, bp: 13, s: 'rep01' },
+    t10: { n: 'Treasury 10 anos', v: 5.076, bp: 2, s: 'di02' },
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
   },
   commod: {
