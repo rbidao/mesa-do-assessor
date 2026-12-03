@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-03',
-  updatedAt: '03/12/2026 às 11:12',
-  asOfLabel: 'Parcial de quinta-feira, 03/12/2026, por volta das 9h (DIs, dólar, Brent e minério). Ibovespa abriu em queda de cerca de 0,5% (171.712 pontos às 10h40, com atraso de 15 min); o bloco da Bolsa, IFIX, Nova York, PTAX, euro, DXY, bitcoin e ouro seguem com o fechamento de 02/12 ou data anterior. Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
+  updatedAt: '03/12/2026 às 14:11',
+  asOfLabel: 'Parcial de quinta-feira, 03/12/2026, por volta das 13h (PTAX de 03/12, dólar e Ibovespa às 11h10, DIs às 9h, Brent e minério às 8h). Ibovespa recuava 0,25% às 11h10 (172.187 pontos, queda de 2,24% na semana); o bloco da Bolsa, IFIX, Nova York, euro, DXY e ouro seguem com o fechamento de 02/12 ou data anterior. Bitcoin em forte queda (mais de 13%). Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -43,6 +43,8 @@ var MKT = {
     fii02: { n: 'FIIs.com.br (IFIX, 02/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-021226-rztr11-blmg11/' },
     ny02: { n: 'Diário do Grande ABC (bolsas de NY, 02/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372062/bolsas-de-ny-fecham-sem-coesao-pressionadas-por-tecnologia-berkshire-sobe' },
     exame02: { n: 'Exame (fechamento 02/12/2026)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-02-12-2026/' },
+    ptax03: { n: 'Piranot (PTAX BCB, 03/12/2026, 13h07)', u: 'https://www.piranot.com.br/2026/12/03/noticias/economia/dolar-ptax-fecha-em-r-56065-nesta-quinta-feira-03-12-2026-veja-a/' },
+    sp03: { n: 'Diário de São Paulo (dólar e Ibovespa às 11h10, bitcoin, 03/12/2026)', u: 'https://spdiario.com.br/noticias/economia/dolar-sobe-e-ibovespa-recua-com-transicao-na-fazenda-e-alerta-sobre-ia-no-radar.html' },
     info03: { n: 'InfoMoney (ao vivo 03/12: dólar 9h04, DIs 9h11, Brent e minério 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-03122026/' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
@@ -86,11 +88,11 @@ var MKT = {
     baixas: [['BLMG11', -4.72], ['BPML11', -3.76]]
   },
   cambio: {
-    usd: { v: 5.609, d: 0.36, nota: 'parcial às 9h04 de 03/12 (fechamento de 02/12: R$ 5,5873)', s: 'info03' },
-    ptax: { v: 5.5912, nota: 'venda, boletim das 13h de 02/12 (divulgado às 13h03)', s: 'ptax02' },
+    usd: { v: 5.607, d: 0.35, nota: 'parcial às 11h10 de 03/12 (fechamento de 02/12: R$ 5,5873)', s: 'sp03' },
+    ptax: { v: 5.6065, nota: 'venda, boletim das 13h de 03/12 (divulgado às 13h07)', s: 'ptax03' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 104.71, d: 0.27, s: 'exame01' },
-    btc: { v: 60451.70, d: 3.67, s: 'fx01' }
+    btc: { v: 50862, d: -13.0, s: 'sp03' }
   },
   global: {
     spx: { n: 'S&P 500', v: 7401.26, d: -0.04, s: 'ny02' },
