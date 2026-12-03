@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-02',
-  updatedAt: '03/12/2026 às 08:16',
-  asOfLabel: 'Fechamento de quarta-feira, 02/12/2026, para Ibovespa, IFIX, dólar, PTAX, Nova York, Brent e WTI. DIs jan/28 e jan/35 no fechamento; jan/29, jan/31 e jan/33 seguem com a leitura das 9h11 de 02/12. Euro, DXY, bitcoin, ouro, minério, Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
+  asOf: '2026-12-03',
+  updatedAt: '03/12/2026 às 11:12',
+  asOfLabel: 'Parcial de quinta-feira, 03/12/2026, por volta das 9h (DIs, dólar, Brent e minério). Ibovespa abriu em queda de cerca de 0,5% (171.712 pontos às 10h40, com atraso de 15 min); o bloco da Bolsa, IFIX, Nova York, PTAX, euro, DXY, bitcoin e ouro seguem com o fechamento de 02/12 ou data anterior. Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -43,6 +43,7 @@ var MKT = {
     fii02: { n: 'FIIs.com.br (IFIX, 02/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-021226-rztr11-blmg11/' },
     ny02: { n: 'Diário do Grande ABC (bolsas de NY, 02/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372062/bolsas-de-ny-fecham-sem-coesao-pressionadas-por-tecnologia-berkshire-sobe' },
     exame02: { n: 'Exame (fechamento 02/12/2026)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-02-12-2026/' },
+    info03: { n: 'InfoMoney (ao vivo 03/12: dólar 9h04, DIs 9h11, Brent e minério 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-03122026/' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -59,8 +60,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
     ] },
-  di: { s: 'di02', fech: '02/12 (jan/28 e jan/35 no fechamento; demais, parcial às 9h11)', ant: 'ajuste anterior (jan/28 e jan/35) ou leitura anterior das 7h52 (demais)',
-    v: [ ['jan/28', 13.605, 13.638], ['jan/29', 13.585, 13.605], ['jan/31', 13.850, 13.890], ['jan/33', 14.045, 14.085], ['jan/35', 14.075, 14.180] ] },
+  di: { s: 'info03', fech: '03/12 (parcial às 9h11)', ant: 'leitura anterior das 7h52',
+    v: [ ['jan/28', 13.640, 13.645], ['jan/29', 13.675, 13.655], ['jan/31', 13.975, 13.885], ['jan/33', 14.150, 14.050], ['jan/35', 14.200, 14.100] ] },
   tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
@@ -85,7 +86,7 @@ var MKT = {
     baixas: [['BLMG11', -4.72], ['BPML11', -3.76]]
   },
   cambio: {
-    usd: { v: 5.5873, d: 0.01, nota: 'fechamento de 02/12 (01/12: R$ 5,5865)', s: 'bora02' },
+    usd: { v: 5.609, d: 0.36, nota: 'parcial às 9h04 de 03/12 (fechamento de 02/12: R$ 5,5873)', s: 'info03' },
     ptax: { v: 5.5912, nota: 'venda, boletim das 13h de 02/12 (divulgado às 13h03)', s: 'ptax02' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 104.71, d: 0.27, s: 'exame01' },
@@ -100,9 +101,9 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 95.33, d: 0.57, u: 'US$/barril, contrato fevereiro, fechamento 02/12', s: 'exame02' },
+    brent: { n: 'Petróleo Brent', v: 93.87, d: -1.53, u: 'US$/barril, parcial às 8h12 de 03/12', s: 'info03' },
     wti: { n: 'Petróleo WTI', v: 86.99, d: 0.67, u: 'US$/barril, contrato janeiro, fechamento 02/12', s: 'exame02' },
     ouro: { n: 'Ouro', v: 3610.11, d: -0.43, u: 'US$/onça, fechamento diário de 01/12', s: 'fx01' },
-    minerio: { n: 'Minério de ferro', v: 98.07, d: 1.71, u: 'US$/t em Dalian (653,50 iuanes), às 8h12 de 02/12', s: 'info02' }
+    minerio: { n: 'Minério de ferro', v: 98.33, d: 0.61, u: 'US$/t em Dalian (655,00 iuanes), às 8h12 de 03/12', s: 'info03' }
   }
 };
