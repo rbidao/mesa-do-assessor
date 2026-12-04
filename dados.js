@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-03',
-  updatedAt: '04/12/2026 às 08:20',
-  asOfLabel: 'Fechamento de quinta-feira, 03/12/2026 (Ibovespa, IFIX, dólar, Nova York, Brent e WTI). DIs jan/28, jan/29 e jan/31 no fechamento; jan/33 e jan/35 seguem com a parcial de 03/12 às 9h11. Listas de maiores altas e baixas do Ibovespa seguem com o fechamento de 02/12, e os FIIs em destaque são os que a fonte publicou. Ouro (01/12), minério (03/12 às 8h12), euro e DXY (01/12), Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
+  asOf: '2026-12-04',
+  updatedAt: '04/12/2026 às 11:12',
+  asOfLabel: 'Parcial de sexta-feira, 04/12/2026, por volta das 10h: DIs (9h43), dólar (9h47), Brent, WTI, minério e DXY (9h04 a 9h47) já refletem o pregão de hoje; o Ibovespa operava às 10h28 em 170.563 pontos (−0,08%), mas o bloco segue com o fechamento de 03/12, assim como IFIX, FIIs em destaque, Nova York (futuros de hoje em queda, sem fechamento) e PTAX. Ouro (01/12), euro (01/12), Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -54,6 +54,9 @@ var MKT = {
     est03: { n: 'Estadão via Paiquerê FM (DIs, fechamento 03/12/2026)', u: 'https://paiquerefm.com.br/estadao/taxas-de-juros-tem-firme-alta-com-recuo-de-lula-sobre-conteudo-de-pec-fiscal/' },
     yahoo03: { n: 'Yahoo Finance (índices dos EUA, 03/12/2026)', u: 'https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html' },
     wk03: { n: 'The Weekend Spread (The Close, 03/12/2026)', u: 'https://theweekendspread.substack.com/p/the-close-thursday-december-3-2026' },
+    info04: { n: 'InfoMoney (ao vivo 04/12, atualizado às 9h43: DIs, Brent, WTI, minério, DXY e maiores altas e baixas do Ibovespa de 03/12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-04122026/' },
+    pagro04: { n: 'Portal do Agronegócio (04/12, 11h05: dólar às 9h47)', u: 'https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/dolar-hoje-sobe-a-r-5-695-com-emprego-nos-eua-e-pacote-fiscal-no-radar' },
+    ipb04: { n: 'Infopebas (04/12, Ibovespa às 10h28)', u: 'https://www.infopebas.com/destaque/bolsa-abre-estavel-pacote-fiscal-juros-eua/' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -70,8 +73,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
     ] },
-  di: { s: 'est03', fech: '03/12 (fechamento: jan/28, jan/29 e jan/31; jan/33 e jan/35 parcial às 9h11)', ant: 'ajuste de 02/12 (jan/28, 29 e 31); leitura anterior das 7h52 (jan/33 e 35)',
-    v: [ ['jan/28', 13.790, 13.601], ['jan/29', 13.900, 13.604], ['jan/31', 14.245, 13.860], ['jan/33', 14.150, 14.050], ['jan/35', 14.200, 14.100] ] },
+  di: { s: 'info04', fech: '04/12 (parcial às 9h43)', ant: 'fechamento de 03/12',
+    v: [ ['jan/28', 13.850, 13.790], ['jan/29', 13.985, 13.900], ['jan/31', 14.300, 14.245], ['jan/33', 14.475, 14.420], ['jan/35', 14.520, 14.485] ] },
   tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
@@ -87,8 +90,8 @@ var MKT = {
     ] },
   bolsa: {
     ibov: { v: 170703.08, d: -1.11, pts: -1922.23, ant: 172625.31, max: 173117.00, min: 169998.00, mes: -4.29, ano: 5.94, vol: 18.60, s: 'exame03', s2: 'tm03' },
-    altas: { s: 'bora02', v: [['EMBJ3', 3.47], ['HAPV3', 2.24], ['VIVT3', 2.03], ['BPAC11', 1.11], ['CSMG3', 1.10]] },
-    baixas: { s: 'bora02', v: [['MGLU3', -11.13], ['CSNA3', -8.14], ['TEND3', -7.39], ['RENT3', -6.93], ['VAMO3', -6.77]] }
+    altas: { s: 'info04', v: [['SUZB3', 1.80], ['VAMO3', 1.32], ['EMBJ3', 1.07], ['VALE3', 0.87], ['WEGE3', 0.66]] },
+    baixas: { s: 'info04', v: [['AZZA3', -7.53], ['MGLU3', -7.29], ['BRAV3', -6.05], ['DIRR3', -5.62], ['VIVA3', -4.57]] }
   },
   fiis: {
     ifix: { v: 3583.26, d: -0.95, pts: -34.47, ant: 3617.73, abre: 3618.76, max: 3623.14, min: 3580.03, s52min: 3425.73, s52max: 3997.00, s: 'fii03' },
@@ -96,10 +99,10 @@ var MKT = {
     baixas: [['PCIP11', -5.34], ['HSAF11', -4.54]]
   },
   cambio: {
-    usd: { v: 5.6864, d: 1.77, nota: 'fechamento de 03/12 (fechamento de 02/12: R$ 5,5873)', s: 'dgabc03' },
+    usd: { v: 5.695, d: 0.25, nota: 'parcial às 9h47 de 04/12 (fechamento de 03/12: R$ 5,6864)', s: 'pagro04' },
     ptax: { v: 5.6065, nota: 'venda, boletim das 13h de 03/12 (divulgado às 13h07)', s: 'ptax03' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
-    dxy: { v: 104.71, d: 0.27, s: 'exame01' },
+    dxy: { v: 105.18, d: 0.13, s: 'info04' },
     btc: { v: 52145, d: -12.31, s: 'wk03' }
   },
   global: {
@@ -111,9 +114,9 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.819, bp: -5, s: 'ny' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 92.94, d: -2.51, u: 'US$/barril, fechamento 03/12', s: 'exame03' },
-    wti: { n: 'Petróleo WTI', v: 84.36, d: -3.02, u: 'US$/barril, fechamento 03/12', s: 'exame03' },
+    brent: { n: 'Petróleo Brent', v: 90.80, d: -2.30, u: 'US$/barril, parcial às 9h43 de 04/12', s: 'info04' },
+    wti: { n: 'Petróleo WTI', v: 82.66, d: -2.02, u: 'US$/barril, parcial às 9h43 de 04/12', s: 'info04' },
     ouro: { n: 'Ouro', v: 3610.11, d: -0.43, u: 'US$/onça, fechamento diário de 01/12', s: 'fx01' },
-    minerio: { n: 'Minério de ferro', v: 98.33, d: 0.61, u: 'US$/t em Dalian (655,00 iuanes), às 8h12 de 03/12', s: 'info03' }
+    minerio: { n: 'Minério de ferro', v: 98.27, d: 0.08, u: 'US$/t em Dalian (654,50 iuanes), parcial de 04/12', s: 'info04' }
   }
 };
