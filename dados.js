@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-04',
-  updatedAt: '04/12/2026 às 11:12',
-  asOfLabel: 'Parcial de sexta-feira, 04/12/2026, por volta das 10h: DIs (9h43), dólar (9h47), Brent, WTI, minério e DXY (9h04 a 9h47) já refletem o pregão de hoje; o Ibovespa operava às 10h28 em 170.563 pontos (−0,08%), mas o bloco segue com o fechamento de 03/12, assim como IFIX, FIIs em destaque, Nova York (futuros de hoje em queda, sem fechamento) e PTAX. Ouro (01/12), euro (01/12), Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
+  updatedAt: '04/12/2026 às 18:10',
+  asOfLabel: 'Sexta-feira, 04/12/2026, após o fechamento: o fechamento oficial de hoje ainda não estava disponível nas fontes consultadas. Apenas a PTAX de hoje (13h09) foi atualizada; Ibovespa, IFIX e FIIs em destaque seguem com o fechamento de 03/12; DIs, dólar, Brent, WTI, minério e DXY seguem como parcial da manhã de 04/12 (9h a 10h); Nova York com o fechamento de 03/12. Ouro (01/12), euro (01/12), Tesouro Direto (17/11), Focus (30/11), VIX e Treasury de 2 anos (16/11) seguem com data anterior.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -54,6 +54,7 @@ var MKT = {
     est03: { n: 'Estadão via Paiquerê FM (DIs, fechamento 03/12/2026)', u: 'https://paiquerefm.com.br/estadao/taxas-de-juros-tem-firme-alta-com-recuo-de-lula-sobre-conteudo-de-pec-fiscal/' },
     yahoo03: { n: 'Yahoo Finance (índices dos EUA, 03/12/2026)', u: 'https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html' },
     wk03: { n: 'The Weekend Spread (The Close, 03/12/2026)', u: 'https://theweekendspread.substack.com/p/the-close-thursday-december-3-2026' },
+    ptax04: { n: 'Piranot (PTAX BCB, 04/12/2026, 13h09)', u: 'https://piranot.com.br/2026/12/04/noticias/economia/dolar-ptax-fecha-em-r-56934-nesta-sexta-feira-04-12-2026-veja-a' },
     info04: { n: 'InfoMoney (ao vivo 04/12, atualizado às 9h43: DIs, Brent, WTI, minério, DXY e maiores altas e baixas do Ibovespa de 03/12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-04122026/' },
     pagro04: { n: 'Portal do Agronegócio (04/12, 11h05: dólar às 9h47)', u: 'https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/dolar-hoje-sobe-a-r-5-695-com-emprego-nos-eua-e-pacote-fiscal-no-radar' },
     ipb04: { n: 'Infopebas (04/12, Ibovespa às 10h28)', u: 'https://www.infopebas.com/destaque/bolsa-abre-estavel-pacote-fiscal-juros-eua/' },
@@ -100,7 +101,7 @@ var MKT = {
   },
   cambio: {
     usd: { v: 5.695, d: 0.25, nota: 'parcial às 9h47 de 04/12 (fechamento de 03/12: R$ 5,6864)', s: 'pagro04' },
-    ptax: { v: 5.6065, nota: 'venda, boletim das 13h de 03/12 (divulgado às 13h07)', s: 'ptax03' },
+    ptax: { v: 5.6934, nota: 'venda, boletim das 13h de 04/12 (divulgado às 13h09)', s: 'ptax04' },
     eurusd: { v: 1.08587, d: -0.23, s: 'fx01' },
     dxy: { v: 105.18, d: 0.13, s: 'info04' },
     btc: { v: 52145, d: -12.31, s: 'wk03' }
