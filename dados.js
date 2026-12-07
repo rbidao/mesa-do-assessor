@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-04',
-  updatedAt: '07/12/2026 às 11:20',
-  asOfLabel: 'Segunda-feira, 07/12/2026, durante o pregão (por volta das 11h): Focus já atualizado com o boletim de hoje. Os demais blocos seguem com o fechamento de sexta-feira, 04/12, pois as fontes de hoje só trazem parciais soltas. Seguem com data anterior: minério de ferro (parcial de 04/12), Tesouro Direto (17/11, sem preços unitários do dia nas fontes), IPCA (outubro) e Selic.',
+  asOf: '2026-12-07',
+  updatedAt: '07/12/2026 às 14:06',
+  asOfLabel: 'Parcial de segunda-feira, 07/12/2026, publicada por volta das 14h: PTAX, Tesouro Direto (manhã), bolsas de NY (11h50), petróleo, DXY, bitcoin e minério são de hoje. Ibovespa (às 11h40 marcava 171.789 pontos, +0,97%), maiores altas e baixas, IFIX, DIs, dólar comercial, euro, VIX, Treasuries e ouro seguem com o fechamento de 04/12',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -18,7 +18,7 @@ var MKT = {
     ipca: { n: 'Atlas Público (IBGE)', u: 'https://atlaspublico.com.br/bcb/noticias/ipca-de-outubro-sobe-0-14pct-e-inflacao-em-12-meses-chega-a-101308' },
     ipcaAno: { n: 'Acerto de Contas (IBGE)', u: 'https://acertodecontas.blog.br/ipca-outubro-2026-impacto-no-bolso/' },
     copom: { n: 'Metrópoles (Copom)', u: 'https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano' },
-    tesouro: { n: 'InvestNews (Tesouro Nacional, 17/11)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-queda-17112026/' },
+    tesouro: { n: 'InvestNews (Tesouro Direto, 07/12/2026, 10h01)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-pacote-fiscal-07122026/' },
     fii: { n: 'FIIs.com.br (27/11)', u: 'https://fiis.com.br/noticias/ifix-fechamento-alta-semana-271126/' },
     fii2: { n: 'Status Invest (25/11, para a mínima de 52 semanas)', u: 'https://statusinvest.com.br/noticias/ifix-avanca-212-fundos-imobiliarios-b3/' },
     nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
@@ -67,6 +67,13 @@ var MKT = {
     ouro04: { n: 'Estadão via DGABC (ouro, fechamento 04/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372484/ouro-fecha-em-alta-com-rendimentos-dos-treasuries-e-dolar-em-queda-apos-payroll' },
     lan04: { n: 'La Nación/AP (índices dos EUA, fechamento 04/12/2026)', u: 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/' },
     wk04: { n: 'The Weekend Spread (The Close, 04/12/2026: VIX, Treasuries, DXY, euro)', u: 'https://theweekendspread.substack.com/p/the-close-friday-december-4-2026' },
+    td07: { n: 'InvestNews (Tesouro Direto, 07/12/2026, 10h01)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-pacote-fiscal-07122026/' },
+    ptax07: { n: 'Piranot (PTAX BCB, 07/12/2026, 13h08)', u: 'https://www.piranot.com.br/2026/12/07/noticias/economia/dolar-ptax-fecha-em-r-56706-nesta-segunda-feira-07-12-2026-veja-a/' },
+    info07: { n: 'InfoMoney (ao vivo 07/12: Brent e WTI 8h13, DXY 9h04)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-07122026' },
+    ibov07: { n: 'InfoMoney (Ibovespa às 11h40, 07/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-07122026-mercado-atento-medidas-novo-pacote-fiscal/' },
+    ny07: { n: 'Money Times (Wall Street, 07/12/2026, 11h50)', u: 'https://moneytimes.com.br/wall-street-abertura-7-12-26-lils' },
+    btc07: { n: 'Fortune (bitcoin, 07/12/2026, 10h15 de Brasília; variação em 24h)', u: 'https://fortune.com/article/price-of-bitcoin-12-07-2026/' },
+    fe07: { n: 'AVNews (minério em Dalian, 07/12/2026)', u: 'https://www.ativovirtual.com.br/avnews/artigos/minerio-de-ferro-recua-107-na-bolsa-de-dalian' },
     ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
   },
   juros: {
@@ -85,18 +92,18 @@ var MKT = {
     ] },
   di: { s: 'info04f', s2: 'di04', fech: '04/12 (fechamento)', ant: 'fechamento de 03/12',
     v: [ ['jan/28', 13.755, 13.790], ['jan/29', 13.815, 13.900], ['jan/31', 14.160, 14.245], ['jan/33', 14.325, 14.420], ['jan/35', 14.375, 14.485] ] },
-  tesouro: { s: 'tesouro', data: '17/11/2026 (manhã)',
+  tesouro: { s: 'tesouro', data: '07/12/2026 (manhã)',
     v: [
-      ['Tesouro Selic 2031', 'Selic + 0,1083%', 20231.37, '01/03/2031'],
-      ['Tesouro Prefixado 2029', '14,98%', 746.00, '01/01/2029'],
-      ['Tesouro Prefixado 2032', '15,35%', 483.61, '01/01/2032'],
-      ['Tesouro Prefixado c/ juros semestrais 2037', '15,29%', 783.20, '01/01/2037'],
-      ['Tesouro IPCA+ 2032', 'IPCA + 7,78%', 3113.73, '15/08/2032'],
-      ['Tesouro IPCA+ 2040', 'IPCA + 7,49%', 1779.85, '15/08/2040'],
-      ['Tesouro IPCA+ 2050', 'IPCA + 7,49%', 868.84, '15/08/2050'],
-      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,67%', 4241.89, '15/05/2037'],
-      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,52%', 4095.98, '15/05/2045'],
-      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,51%', 4006.61, '15/08/2060']
+      ['Tesouro Selic 2031', 'Selic + 0,121%', 20355.65, '01/03/2031'],
+      ['Tesouro Prefixado 2029', '13,95%', 765.36, '01/01/2029'],
+      ['Tesouro Prefixado 2032', '14,47%', 506.34, '01/01/2032'],
+      ['Tesouro Prefixado c/ juros semestrais 2037', '14,57%', 817.80, '01/01/2037'],
+      ['Tesouro IPCA+ 2032', 'IPCA + 7,53%', 3174.15, '15/08/2032'],
+      ['Tesouro IPCA+ 2040', 'IPCA + 7,23%', 1850.47, '15/08/2040'],
+      ['Tesouro IPCA+ 2050', 'IPCA + 7,20%', 931.41, '15/08/2050'],
+      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,36%', 4363.23, '15/05/2037'],
+      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,25%', 4234.00, '15/05/2045'],
+      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,26%', 4155.28, '15/08/2060']
     ] },
   bolsa: {
     ibov: { v: 170284.48, d: -0.25, pts: -418.60, ant: 170703.08, max: 171915.71, min: 170157.79, mes: -4.52, ano: 5.68, vol: 24.80, s: 'info04f', s2: 'mt04' },
@@ -110,23 +117,23 @@ var MKT = {
   },
   cambio: {
     usd: { v: 5.7084, d: 0.39, nota: 'fechamento de 04/12', s: 'bb04' },
-    ptax: { v: 5.6934, nota: 'venda, boletim das 13h de 04/12 (divulgado às 13h09)', s: 'ptax04' },
+    ptax: { v: 5.6706, nota: 'venda, boletim das 13h de 07/12 (divulgado às 13h08)', s: 'ptax07' },
     eurusd: { v: 1.0834, d: 0.16, s: 'wk04' },
-    dxy: { v: 104.86, d: -0.22, s: 'wk04' },
-    btc: { v: 49126, d: -4.30, s: 'bb04' }
+    dxy: { v: 104.60, d: -0.29, s: 'info07' },
+    btc: { v: 46478, d: 0.01, s: 'btc07' }
   },
   global: {
-    spx: { n: 'S&P 500', v: 7297.07, d: -1.47, s: 'lan04' },
-    ndq: { n: 'Nasdaq', v: 24186.78, d: -2.37, s: 'lan04' },
-    dji: { n: 'Dow Jones', v: 50760.79, d: -0.77, s: 'lan04' },
+    spx: { n: 'S&P 500', v: 7250.03, d: -0.67, s: 'ny07' },
+    ndq: { n: 'Nasdaq', v: 23905.59, d: -1.21, s: 'ny07' },
+    dji: { n: 'Dow Jones', v: 50785.35, d: 0.05, s: 'ny07' },
     vix: { n: 'VIX', v: 21.77, dp: 18.32, s: 'wk04' },
     t10: { n: 'Treasury 10 anos', v: 5.012, bp: -6.4, s: 'wk04' },
     t2: { n: 'Treasury 2 anos', v: 4.788, bp: -7.5, s: 'wk04' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 91.63, d: -1.41, u: 'US$/barril, fechamento de 04/12', s: 'info04f' },
-    wti: { n: 'Petróleo WTI', v: 83.15, d: -1.43, u: 'US$/barril, fechamento de 04/12', s: 'info04f' },
+    brent: { n: 'Petróleo Brent', v: 92.28, d: 0.71, u: 'US$/barril, parcial de 07/12 às 8h13', s: 'info07' },
+    wti: { n: 'Petróleo WTI', v: 83.62, d: 0.57, u: 'US$/barril, parcial de 07/12 às 8h13', s: 'info07' },
     ouro: { n: 'Ouro', v: 3783.30, d: 0.33, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 04/12', s: 'ouro04' },
-    minerio: { n: 'Minério de ferro', v: 98.27, d: 0.08, u: 'US$/t em Dalian (654,50 iuanes), parcial de 04/12', s: 'info04' }
+    minerio: { n: 'Minério de ferro', v: 97.53, d: -1.07, u: 'US$/t em Dalian (649 iuanes), fechamento de 07/12', s: 'fe07' }
   }
 };
