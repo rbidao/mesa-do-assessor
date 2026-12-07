@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-04',
-  updatedAt: '07/12/2026 às 08:06',
-  asOfLabel: 'Segunda-feira, 07/12/2026, antes da abertura da B3: dados do fechamento de sexta-feira, 04/12. Seguem com data anterior: Focus (30/11, o novo boletim sai hoje), minério de ferro (parcial de 04/12), Tesouro Direto (17/11, sem preços unitários do dia nas fontes), IPCA (outubro) e Selic.',
+  updatedAt: '07/12/2026 às 11:20',
+  asOfLabel: 'Segunda-feira, 07/12/2026, durante o pregão (por volta das 11h): Focus já atualizado com o boletim de hoje. Os demais blocos seguem com o fechamento de sexta-feira, 04/12, pois as fontes de hoje só trazem parciais soltas. Seguem com data anterior: minério de ferro (parcial de 04/12), Tesouro Direto (17/11, sem preços unitários do dia nas fontes), IPCA (outubro) e Selic.',
   src: {
     exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
@@ -11,6 +11,7 @@ var MKT = {
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
     ptax: { n: 'Piranot (PTAX BCB, 17/11)', u: 'https://www.piranot.com.br/2026/11/17/noticias/economia/dolar-ptax-fecha-em-r-57851-nesta-terca-feira-17-11-2026-veja-a/' },
     focus: { n: 'Istoé Dinheiro (Focus, 30/11)', u: 'https://istoedinheiro.com.br/boletim-focus-30-11-2026-inflacao-selic-pib-dolar' },
+    focus3: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus2: { n: 'CNN Brasil (Focus, 30/11)', u: 'https://www.cnnbrasil.com.br/economia/money/macroeconomia/boletim-focus-30-novembro-2026/' },
     infomoney30: { n: 'InfoMoney (ao vivo 30/11, 8h a 9h37)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-30112026/' },
     metro: { n: 'Metrópoles (Ibovespa hoje, 30/11, 10h56)', u: 'https://www.metropoles.com/brasil/ibovespa-hoje-30-11' },
@@ -75,12 +76,12 @@ var MKT = {
     ipca12: { v: 4.63, ant: 4.58, nota: 'acumulado em 12 meses', s: 'ipca' },
     ipcaAno: { v: 4.10, nota: 'acumulado em 2026', s: 'ipcaAno' }
   },
-  focus: { s: 'focus', s2: 'focus2', data: 'divulgado em 30/11',
+  focus: { s: 'focus3', data: 'divulgado em 07/12',
     linhas: [
-      { k: 'IPCA', a26: 5.17, a26ant: 5.15, a27: 5.19, a27ant: 5.12, u: '%' },
+      { k: 'IPCA', a26: 5.18, a26ant: 5.17, a27: 5.32, a27ant: 5.19, u: '%' },
       { k: 'Selic (fim do ano)', a26: 13.75, a26ant: 13.75, a27: 13.00, a27ant: 13.00, u: '%' },
-      { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.55, a27: 5.50, a27ant: 5.50, u: 'R$' },
-      { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.90, a27ant: 1.00, u: '%' }
+      { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
+      { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.71, a27ant: 0.90, u: '%' }
     ] },
   di: { s: 'info04f', s2: 'di04', fech: '04/12 (fechamento)', ant: 'fechamento de 03/12',
     v: [ ['jan/28', 13.755, 13.790], ['jan/29', 13.815, 13.900], ['jan/31', 14.160, 14.245], ['jan/33', 14.325, 14.420], ['jan/35', 14.375, 14.485] ] },
