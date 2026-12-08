@@ -1,9 +1,18 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-08',
-  updatedAt: '08/12/2026 às 14:11',
-  asOfLabel: 'Parcial de terça-feira, 08/12/2026 (Ibovespa e NY no fim da manhã, dólar às 10h41, DIs às 9h13, Tesouro Direto pela manhã, PTAX das 13h). Seguem em 07/12: volume, mês e ano do Ibovespa, IFIX e FIIs, VIX, Treasuries e ouro',
+  updatedAt: '08/12/2026 às 18:38',
+  asOfLabel: 'Fechamento de terça-feira, 08/12/2026, para Ibovespa, dólar, NY, petróleo e ouro (altas e baixas e bolsas após o pregão; VIX parcial da tarde). Ainda com dado anterior: DIs da tabela às 9h13 (no fim da tarde, jan/28 a 13,78% e jan/35 a 14,505%), Tesouro Direto da manhã, e IFIX, FIIs, volume, mês e ano do Ibovespa de 07/12',
   src: {
+    ib08f: { n: 'SpaceMoney (Ibovespa, altas e baixas, fechamento 08/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-08-12-2026' },
+    usd08f: { n: 'Antena 1/Reuters (dólar no fechamento e DXY às 17h06, 08/12/2026)', u: 'https://www.antena1.com.br/noticias/dolar-sobe-para-r57245-em-meio-a-criticas-do-mercado-ao-pacote-fiscal' },
+    btc08f: { n: 'Jovem Pan (bitcoin às 18h, 08/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-08-12-2026' },
+    ny08f: { n: 'ChainCatcher (fechamento de NY, 08/12/2026)', u: 'https://www.chaincatcher.com/en/article/2311360' },
+    tsy08f: { n: 'WPTF/AP (Treasuries, fechamento 08/12/2026)', u: 'https://www.wptf.com/2026/12/08/the-closing-bell-technology-stocks-rebound-pushing-the-sp-500-dow-and-nasdaq-higher/' },
+    vix08: { n: 'Yahoo Finance (VIX às 16h38 de Brasília, 08/12/2026)', u: 'https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html' },
+    oil08f: { n: 'Jornal do Comércio (petróleo, fechamento 08/12/2026)', u: 'https://www.jornaldocomercio.com/economia/2026/12/1273316-petroleo-fecha-em-alta-com-tensoes-no-oriente-medio-e-recuperacao-das-importacoes-chinesas.html' },
+    ouro08f: { n: 'O Povo/Estadão (ouro, fechamento 08/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/08/ouro-fecha-em-alta-com-expectativas-para-futuras-acoes-do-fed-sobre-juros.html' },
+    di08f: { n: 'InfoMoney/Reuters (DIs jan/28 e jan/35 no fim da tarde de 08/12/2026)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-fecham-em-alta-com-desconfianca-do-mercado-sobre-pacote-fiscal/' },
     ib08: { n: 'Tribuna do Sertão/Estadão (Ibovespa às 11h05, 08/12/2026)', u: 'https://www.tribunadosertao.com.br/geral/2026/12/08/1039634-ibovespa-cai-mais-de-1-com-repercussao-do-pacote-fiscal-e-aguarda-decisao-do-copom' },
     tm08: { n: 'TradeMap (altas e baixas por volta das 10h13, 08/12/2026)', u: 'https://trademap.com.br/noticias/news-8688601' },
     live08: { n: 'InfoMoney (ao vivo 08/12: DIs 9h13, DXY 9h05, minério 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-08122026/' },
@@ -123,9 +132,9 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,31%', 4131.42, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166744.76, d: -1.26, pts: -2122.02, ant: 168866.78, max: 168823.88, min: 166411.32, mes: -5.31, ano: 4.80, vol: 26.30, s: 'ib08', s2: 'ibov7f' },
-    altas: { s: 'tm08', v: [['BBAS3', 1.20], ['DIRR3', 0.91], ['PRIO3', 0.88]] },
-    baixas: { s: 'tm08', v: [['ENGI11', -2.66], ['NATU3', -2.58], ['CSAN3', -2.43]] }
+    ibov: { v: 167852, d: -0.60, pts: -1014.78, ant: 168866.78, max: 168824, min: 166411, mes: -5.31, ano: 4.80, vol: 26.30, s: 'ib08f', s2: 'ibov7f' },
+    altas: { s: 'ib08f', v: [['BBAS3', 7.31], ['PRIO3', 3.03], ['AZZA3', 2.88], ['NATU3', 2.34], ['EMBJ3', 1.87]] },
+    baixas: { s: 'ib08f', v: [['TEND3', -6.06], ['MRVE3', -5.57], ['CURY3', -4.94], ['CYRE3', -4.92], ['ASAI3', -4.76]] }
   },
   fiis: {
     ifix: { v: 3584.52, d: -0.19, pts: -6.78, ant: 3591.30, abre: 3592.08, max: 3603.59, min: 3576.43, s52min: 3425.73, s52max: 3997.00, s: 'fii07' },
@@ -133,24 +142,24 @@ var MKT = {
     baixas: [['CACR11', -5.87], ['KORE11', -2.77]]
   },
   cambio: {
-    usd: { v: 5.783, d: 1.61, nota: 'parcial de 08/12, 10h41', s: 'usd08' },
+    usd: { v: 5.7245, d: 0.53, nota: 'fechamento de 08/12', s: 'usd08f' },
     ptax: { v: 5.7726, nota: 'venda, boletim das 13h de 08/12 (divulgado às 13h05)', s: 'ptax' },
     eurusd: { v: 1.0874, d: null, s: 'eur08' },
-    dxy: { v: 104.91, d: 0.25, s: 'live08' },
-    btc: { v: 47535, d: 0.28, s: 'btc08' }
+    dxy: { v: 104.73, d: 0.08, s: 'usd08f' },
+    btc: { v: 47438, d: 0.08, s: 'btc08f' }
   },
   global: {
-    spx: { n: 'S&P 500', v: 7254.44, d: 0.44, s: 'ny' },
-    ndq: { n: 'Nasdaq', v: 23982.06, d: 0.67, s: 'ny' },
-    dji: { n: 'Dow Jones', v: 50571.43, d: 0.30, s: 'ny' },
-    vix: { n: 'VIX', v: 23.26, dp: 1.59, s: 'vix07' },
-    t10: { n: 'Treasury 10 anos', v: 5.004, bp: -1.2, s: 'tsy7f' },
-    t2: { n: 'Treasury 2 anos', v: 4.800, bp: -0.6, s: 'tsy7f' }
+    spx: { n: 'S&P 500', v: 7256.97, d: 0.48, s: 'ny08f' },
+    ndq: { n: 'Nasdaq', v: 24026.10, d: 0.84, s: 'ny08f' },
+    dji: { n: 'Dow Jones', v: 50738.62, d: 0.63, s: 'ny08f' },
+    vix: { n: 'VIX', v: 21.50, dp: -1.76, s: 'vix08' },
+    t10: { n: 'Treasury 10 anos', v: 5.01, bp: 0, s: 'tsy08f' },
+    t2: { n: 'Treasury 2 anos', v: 4.83, bp: 4, s: 'tsy08f' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.28, d: 0.42, u: 'US$/barril, contrato de fevereiro, parcial da manhã de 08/12', s: 'oil08' },
-    wti: { n: 'Petróleo WTI', v: 82.09, d: 0.61, u: 'US$/barril, contrato de janeiro, parcial da manhã de 08/12', s: 'oil08' },
-    ouro: { n: 'Ouro', v: 3784.80, d: 0.04, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 07/12', s: 'ouro7f' },
+    brent: { n: 'Petróleo Brent', v: 90.75, d: 0.96, u: 'US$/barril, contrato de fevereiro, fechamento de 08/12', s: 'oil08f' },
+    wti: { n: 'Petróleo WTI', v: 82.29, d: 0.86, u: 'US$/barril, contrato de janeiro, fechamento de 08/12', s: 'oil08f' },
+    ouro: { n: 'Ouro', v: 3797.10, d: 0.32, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 08/12', s: 'ouro08f' },
     minerio: { n: 'Minério de ferro', v: 96.45, d: -1.15, u: 'US$/t em Dalian (643 iuanes), 08/12', s: 'live08' }
   }
 };
