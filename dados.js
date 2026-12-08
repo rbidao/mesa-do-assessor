@@ -1,9 +1,12 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-07',
-  updatedAt: '07/12/2026 às 18:31',
-  asOfLabel: 'Fechamento de segunda-feira, 07/12/2026: Ibovespa (mês e ano calculados sobre o fechamento de 04/12), câmbio, NY, Treasuries, petróleo, ouro e minério; euro, bitcoin e Tesouro Direto são parciais do dia. Seguem em 04/12: IFIX e FIIs, VIX e a tabela de DIs (hoje só saíram jan/28 a 13,805% e jan/35 a 14,47%)',
+  updatedAt: '08/12/2026 às 08:05',
+  asOfLabel: 'Fechamento de segunda-feira, 07/12/2026, agora com IFIX e FIIs; bitcoin é da manhã de 08/12, euro e Tesouro Direto são parciais de 07/12. VIX e a tabela de DIs seguem em 04/12 (em 07/12, o DI jan/29 fechou a 13,805% segundo o Estadão)',
   src: {
+    fii07: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
+    di07: { n: 'Estadão via DGABC (DI jan/29 citado no aviso, 07/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372950/taxas-de-juros-fecham-em-leve-baixa-digerindo-anuncio-do-pacote-fiscal' },
+    btc08: { n: 'InfoMoney (bitcoin, manhã de 08/12/2026; variação em 24h)', u: 'https://www.infomoney.com.br/mercados/futuros-de-nova-york-sobem-com-recuperacao-das-acoes-de-tecnologia-antes-do-fed/' },
     ibov7f: { n: 'BPMoney (Ibovespa, fechamento 07/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-083-168-mil-pontos-pacote-fiscal/' },
     usd7f: { n: 'Money Times (dólar no fechamento e DXY às 17h, 07/12/2026)', u: 'https://moneytimes.com.br/dolar-7-12-26-lils' },
     ny7f: { n: 'Business Upturn (fechamento de NY, 07/12/2026)', u: 'https://businessupturn.com/usa/money/us-markets/us-stocks-retreat-on-monday-as-tech-sells-off/' },
@@ -11,12 +14,12 @@ var MKT = {
     oil7f: { n: 'Tribuna do Sertão/Estadão (petróleo, fechamento 07/12/2026)', u: 'https://www.tribunadosertao.com.br/geral/2026/12/07/1039148-petroleo-fecha-em-queda-com-sinais-de-negociacoes-eua-ira' },
     ouro7f: { n: 'Jornal de Brasília/Estadão (ouro, fechamento 07/12/2026)', u: 'https://jornaldebrasilia.com.br/noticias/mundo/ouro-fecha-perto-da-estabilidade-com-expectativas-para-decisao-de-juros-pelo-fed/' },
     eur7: { n: 'Euronext/Reuters (euro, parcial da tarde de 07/12/2026)', u: 'https://live.euronext.com/en/financial-news/stocks-drop-tesla-nvidia-yields-and-dollar-ease-ahead-fed' },
-    exame: { n: 'InfoMoney (27/11, ao vivo e fechamento)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
-    canal: { n: 'TradeMap (27/11, 18h24)', u: 'https://trademap.com.br/noticias/news-8655344' },
+    exame: { n: 'Estadão via DGABC (fechamento do mercado, 07/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372945/fechamento-do-mercado-financeiro' },
+    canal: { n: 'BPMoney (Ibovespa, fechamento 07/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-083-168-mil-pontos-pacote-fiscal/' },
     infomoney: { n: 'InfoMoney (27/11, DIs às 18h05)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     infomoney17: { n: 'InfoMoney (ao vivo 17/11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17112026/' },
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
-    ptax: { n: 'Piranot (PTAX BCB, 17/11)', u: 'https://www.piranot.com.br/2026/11/17/noticias/economia/dolar-ptax-fecha-em-r-57851-nesta-terca-feira-17-11-2026-veja-a/' },
+    ptax: { n: 'Piranot (PTAX BCB, 07/12/2026, 13h08)', u: 'https://www.piranot.com.br/2026/12/07/noticias/economia/dolar-ptax-fecha-em-r-56706-nesta-segunda-feira-07-12-2026-veja-a/' },
     focus: { n: 'Istoé Dinheiro (Focus, 30/11)', u: 'https://istoedinheiro.com.br/boletim-focus-30-11-2026-inflacao-selic-pib-dolar' },
     focus3: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus2: { n: 'CNN Brasil (Focus, 30/11)', u: 'https://www.cnnbrasil.com.br/economia/money/macroeconomia/boletim-focus-30-novembro-2026/' },
@@ -26,7 +29,7 @@ var MKT = {
     ipcaAno: { n: 'Acerto de Contas (IBGE)', u: 'https://acertodecontas.blog.br/ipca-outubro-2026-impacto-no-bolso/' },
     copom: { n: 'Metrópoles (Copom)', u: 'https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano' },
     tesouro: { n: 'InvestNews (Tesouro Direto, 07/12/2026, 10h01)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-pacote-fiscal-07122026/' },
-    fii: { n: 'FIIs.com.br (27/11)', u: 'https://fiis.com.br/noticias/ifix-fechamento-alta-semana-271126/' },
+    fii: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
     fii2: { n: 'Status Invest (25/11, para a mínima de 52 semanas)', u: 'https://statusinvest.com.br/noticias/ifix-avanca-212-fundos-imobiliarios-b3/' },
     nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
     mixvale: { n: 'Mix Vale (30/11, 13h17)', u: 'https://www.mixvale.com.br/2026/11/30/ibovespa-hoje-supera-178-mil-pontos-com-efeito-luiz-carlos-trabuco-na-fazenda-e-foco-no-boletim-focus/' },
@@ -81,7 +84,7 @@ var MKT = {
     ny07: { n: 'Money Times (Wall Street, 07/12/2026, 11h50)', u: 'https://moneytimes.com.br/wall-street-abertura-7-12-26-lils' },
     btc07: { n: 'Fortune (bitcoin, 07/12/2026, 10h15 de Brasília; variação em 24h)', u: 'https://fortune.com/article/price-of-bitcoin-12-07-2026/' },
     fe07: { n: 'AVNews (minério em Dalian, 07/12/2026)', u: 'https://www.ativovirtual.com.br/avnews/artigos/minerio-de-ferro-recua-107-na-bolsa-de-dalian' },
-    ny: { n: 'The Weekend Spread (16/11)', u: 'https://theweekendspread.substack.com/p/the-close-monday-november-16-2026' }
+    ny: { n: 'Business Upturn (fechamento de NY, 07/12/2026)', u: 'https://businessupturn.com/usa/money/us-markets/us-stocks-retreat-on-monday-as-tech-sells-off/' },
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 4/11', s: 'copom' },
@@ -118,16 +121,16 @@ var MKT = {
     baixas: { s: 'ibov7f', v: [['MGLU3', -11.60], ['RAIL3', -3.97], ['PRIO3', -3.59], ['CSMG3', -3.44], ['TEND3', -3.39]] }
   },
   fiis: {
-    ifix: { v: 3591.30, d: 0.22, pts: 8.04, ant: 3583.26, abre: 3583.73, max: 3597.17, min: 3583.73, s52min: 3425.73, s52max: 3997.00, s: 'fii04' },
-    altas: [['CCME11', 3.79], ['KORE11', 2.95]],
-    baixas: [['CACR11', -2.48], ['TGAR11', -2.01]]
+    ifix: { v: 3584.52, d: -0.19, pts: -6.78, ant: 3591.30, abre: 3592.08, max: 3603.59, min: 3576.43, s52min: 3425.73, s52max: 3997.00, s: 'fii07' },
+    altas: [['BPML11', 4.09], ['WHGR11', 2.78]],
+    baixas: [['CACR11', -5.87], ['KORE11', -2.77]]
   },
   cambio: {
     usd: { v: 5.6914, d: -0.30, nota: 'fechamento de 07/12', s: 'usd7f' },
     ptax: { v: 5.6706, nota: 'venda, boletim das 13h de 07/12 (divulgado às 13h08)', s: 'ptax07' },
     eurusd: { v: 1.0867, d: 0.38, s: 'eur7' },
     dxy: { v: 104.64, d: -0.25, s: 'usd7f' },
-    btc: { v: 46478, d: 0.01, s: 'btc07' }
+    btc: { v: 47450, d: -0.30, s: 'btc08' }
   },
   global: {
     spx: { n: 'S&P 500', v: 7217.07, d: -1.10, s: 'ny7f' },
