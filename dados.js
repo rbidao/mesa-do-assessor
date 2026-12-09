@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-08',
-  updatedAt: '08/12/2026 às 18:38',
-  asOfLabel: 'Fechamento de terça-feira, 08/12/2026, para Ibovespa, dólar, NY, petróleo e ouro (altas e baixas e bolsas após o pregão; VIX parcial da tarde). Ainda com dado anterior: DIs da tabela às 9h13 (no fim da tarde, jan/28 a 13,78% e jan/35 a 14,505%), Tesouro Direto da manhã, e IFIX, FIIs, volume, mês e ano do Ibovespa de 07/12',
+  updatedAt: '09/12/2026 às 08:11',
+  asOfLabel: 'Fechamento de terça-feira, 08/12/2026, antes da abertura da B3 de quarta (09/12). Ibovespa, dólar, IFIX, NY, petróleo e ouro no fechamento; DIs jan/28 e jan/35 no fim da tarde de 08/12. Ainda com dado anterior: DIs jan/29, jan/31 e jan/33 (parcial de 08/12, 9h13), minério (08/12), Tesouro Direto (manhã de 08/12), altas e baixas de FIIs (07/12), e volume, mês e ano do Ibovespa (07/12)',
   src: {
     ib08f: { n: 'SpaceMoney (Ibovespa, altas e baixas, fechamento 08/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-08-12-2026' },
     usd08f: { n: 'Antena 1/Reuters (dólar no fechamento e DXY às 17h06, 08/12/2026)', u: 'https://www.antena1.com.br/noticias/dolar-sobe-para-r57245-em-meio-a-criticas-do-mercado-ao-pacote-fiscal' },
@@ -21,8 +21,8 @@ var MKT = {
     btc08: { n: 'SpaceMoney (bitcoin às 7h37, 08/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-08-12-2026' },
     eur08: { n: 'ANC Stock Investments (euro às 3h de Brasília, 08/12/2026)', u: 'https://ancstockinvestments.com/blog/2026/12/08/gold-eurusd-bitcoin-analysis-today-8-december-2026-daily-market-outlook/' },
     vix07: { n: 'Ad-hoc News (VIX, fechamento 07/12/2026)', u: 'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-monday-at-23-26-up-7-34-prozent-on-ai-stress/70657262' },
-    exame: { n: 'InfoMoney (ao vivo 08/12: DIs 9h13, DXY 9h05, minério 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-08122026/' },
-    canal: { n: 'TradeMap (altas e baixas por volta das 10h13, 08/12/2026)', u: 'https://trademap.com.br/noticias/news-8688601' },
+    exame: { n: 'Money Times (Ibovespa e dólar, fechamento 08/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/' },
+    canal: { n: 'Jovem Pan (Ibovespa, altas e baixas, fechamento 08/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-08-12-2026/' },
     fii07: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
     di07: { n: 'Estadão via DGABC (DI jan/29 citado no aviso, 07/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372950/taxas-de-juros-fecham-em-leve-baixa-digerindo-anuncio-do-pacote-fiscal' },
     ibov7f: { n: 'BPMoney (Ibovespa, fechamento 07/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-083-168-mil-pontos-pacote-fiscal/' },
@@ -45,8 +45,10 @@ var MKT = {
     ipcaAno: { n: 'Acerto de Contas (IBGE)', u: 'https://acertodecontas.blog.br/ipca-outubro-2026-impacto-no-bolso/' },
     copom: { n: 'Metrópoles (Copom)', u: 'https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano' },
     tesouro: { n: 'InvestNews (Tesouro Direto, 08/12/2026, manhã)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-14-08122026/' },
-    fii: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
-    fii2: { n: 'Status Invest (25/11, para a mínima de 52 semanas)', u: 'https://statusinvest.com.br/noticias/ifix-avanca-212-fundos-imobiliarios-b3/' },
+    fii: { n: 'Suno (IFIX, fechamento 08/12/2026)', u: 'https://www.suno.com.br/noticias/ifix-queda-pregao-fiis-terca/' },
+    fii2: { n: 'FIIs.com.br (altas e baixas de FIIs, 07/12/2026; faixa de 52 semanas: Status Invest, 25/11)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
+    usd08m: { n: 'Money Times (dólar no fechamento, 08/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/' },
+    di08g: { n: 'Terra/Estadão (DIs jan/28 e jan/35, fechamento 08/12/2026)', u: 'https://www.terra.com.br/economia/taxas-dos-dis-fecham-em-alta-com-desconfianca-do-mercado-sobre-pacote-fiscal,df9f3ba718af351050faf8d230ad8a39m0lksz37.html' },
     nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
     mixvale: { n: 'Mix Vale (30/11, 13h17)', u: 'https://www.mixvale.com.br/2026/11/30/ibovespa-hoje-supera-178-mil-pontos-com-efeito-luiz-carlos-trabuco-na-fazenda-e-foco-no-boletim-focus/' },
     portalagro: { n: 'Portal do Agronegócio (30/11, 11h05)', u: 'https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/dolar-hoje-sobe-a-r-5-56-apos-cair-7-na-semana-e-ibovespa-supera-177-mil-pontos' },
@@ -100,7 +102,7 @@ var MKT = {
     ny07: { n: 'Money Times (Wall Street, 07/12/2026, 11h50)', u: 'https://moneytimes.com.br/wall-street-abertura-7-12-26-lils' },
     btc07: { n: 'Fortune (bitcoin, 07/12/2026, 10h15 de Brasília; variação em 24h)', u: 'https://fortune.com/article/price-of-bitcoin-12-07-2026/' },
     fe07: { n: 'AVNews (minério em Dalian, 07/12/2026)', u: 'https://www.ativovirtual.com.br/avnews/artigos/minerio-de-ferro-recua-107-na-bolsa-de-dalian' },
-    ny: { n: 'Money Times (Wall Street por volta das 11h40, 08/12/2026)', u: 'https://www.moneytimes.com.br/wall-street-abertura-8-12-26-lils/' },
+    ny: { n: 'ChainCatcher (fechamento de NY, 08/12/2026); petróleo e ouro: Jornal do Comércio e O Povo/Estadão, 08/12', u: 'https://www.chaincatcher.com/en/article/2311360' },
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 4/11', s: 'copom' },
@@ -116,8 +118,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.71, a27ant: 0.90, u: '%' }
     ] },
-  di: { s: 'live08', s2: 'di07', fech: '08/12 (parcial, 9h13)', ant: 'fechamento de 07/12',
-    v: [ ['jan/28', 13.865, 13.715], ['jan/29', 14.000, 13.805], ['jan/31', 14.340, 14.165], ['jan/33', 14.510, 14.345], ['jan/35', 14.550, 14.395] ] },
+  di: { s: 'di08g', s2: 'live08', fech: '08/12 (jan/28 e jan/35 no fim da tarde; demais, parcial das 9h13)', ant: 'ajuste/fechamento anterior',
+    v: [ ['jan/28', 13.780, 13.761], ['jan/29', 14.000, 13.805], ['jan/31', 14.340, 14.165], ['jan/33', 14.510, 14.345], ['jan/35', 14.505, 14.391] ] },
   tesouro: { s: 'tesouro', data: '08/12/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,121%', 20366.01, '01/03/2031'],
@@ -132,17 +134,17 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,31%', 4131.42, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 167852, d: -0.60, pts: -1014.78, ant: 168866.78, max: 168824, min: 166411, mes: -5.31, ano: 4.80, vol: 26.30, s: 'ib08f', s2: 'ibov7f' },
-    altas: { s: 'ib08f', v: [['BBAS3', 7.31], ['PRIO3', 3.03], ['AZZA3', 2.88], ['NATU3', 2.34], ['EMBJ3', 1.87]] },
-    baixas: { s: 'ib08f', v: [['TEND3', -6.06], ['MRVE3', -5.57], ['CURY3', -4.94], ['CYRE3', -4.92], ['ASAI3', -4.76]] }
+    ibov: { v: 167726.17, d: -0.68, pts: -1140.61, ant: 168866.78, max: 168824, min: 166411, mes: -5.31, ano: 4.80, vol: 26.30, s: 'exame', s2: 'ibov7f' },
+    altas: { s: 'canal', v: [['BBAS3', 7.45], ['AZZA3', 3.16], ['PRIO3', 2.58], ['NATU3', 2.11], ['EMBJ3', 1.79]] },
+    baixas: { s: 'canal', v: [['TEND3', -6.12], ['MRVE3', -5.38], ['CURY3', -4.94], ['CYRE3', -4.92], ['ASAI3', -4.85]] }
   },
   fiis: {
-    ifix: { v: 3584.52, d: -0.19, pts: -6.78, ant: 3591.30, abre: 3592.08, max: 3603.59, min: 3576.43, s52min: 3425.73, s52max: 3997.00, s: 'fii07' },
+    ifix: { v: 3569.49, d: -0.42, pts: -15.03, ant: 3584.52, abre: null, max: 3584.54, min: 3554.77, s52min: 3425.73, s52max: 3997.00, s: 'fii' },
     altas: [['BPML11', 4.09], ['WHGR11', 2.78]],
     baixas: [['CACR11', -5.87], ['KORE11', -2.77]]
   },
   cambio: {
-    usd: { v: 5.7245, d: 0.53, nota: 'fechamento de 08/12', s: 'usd08f' },
+    usd: { v: 5.7246, d: 0.58, nota: 'fechamento de 08/12', s: 'usd08m' },
     ptax: { v: 5.7726, nota: 'venda, boletim das 13h de 08/12 (divulgado às 13h05)', s: 'ptax' },
     eurusd: { v: 1.0874, d: null, s: 'eur08' },
     dxy: { v: 104.73, d: 0.08, s: 'usd08f' },
