@@ -1,9 +1,13 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-08',
-  updatedAt: '09/12/2026 às 08:11',
-  asOfLabel: 'Fechamento de terça-feira, 08/12/2026, antes da abertura da B3 de quarta (09/12). Ibovespa, dólar, IFIX, NY, petróleo e ouro no fechamento; DIs jan/28 e jan/35 no fim da tarde de 08/12. Ainda com dado anterior: DIs jan/29, jan/31 e jan/33 (parcial de 08/12, 9h13), minério (08/12), Tesouro Direto (manhã de 08/12), altas e baixas de FIIs (07/12), e volume, mês e ano do Ibovespa (07/12)',
+  asOf: '2026-12-09',
+  updatedAt: '09/12/2026 às 11:16',
+  asOfLabel: 'Parcial de quarta-feira, 09/12/2026, por volta das 10h (superquarta: Copom e Fed ainda hoje). Ibovespa, dólar e DXY parciais das 10h; DIs jan/28, jan/29 e jan/31 parciais das 9h24; Brent e WTI das 4h48. Ainda com dado anterior: DIs jan/33 e jan/35, IFIX e altas e baixas de FIIs, altas e baixas do Ibovespa, bitcoin, EUR/USD, ouro, minério, Treasuries, VIX e NY (fechamento de 08/12), Tesouro Direto (manhã de 08/12), e volume, mês e ano do Ibovespa (07/12)',
   src: {
+    tb09: { n: 'Times Brasil (Ibovespa às 10h16, PTAX parcial e DIs às 9h24, 09/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-juros-futuros-dolar-copom-fed/' },
+    mt09: { n: 'Money Times (Ibovespa, dólar e DXY às 10h10, 09/12/2026)', u: 'https://moneytimes.com.br/ibovespa-5-coisas-9-12-26-lils' },
+    mtr09: { n: 'Money Times (Brent e WTI às 4h48, 09/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-09-12-26-lils-davs/' },
+    bp09: { n: 'BPMoney (Ibovespa às 10h16, 09/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-sobe-com-expectativa-pelo-copom-e-ajuste-fiscal-dolar-cai-a-r-568/' },
     ib08f: { n: 'SpaceMoney (Ibovespa, altas e baixas, fechamento 08/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-08-12-2026' },
     usd08f: { n: 'Antena 1/Reuters (dólar no fechamento e DXY às 17h06, 08/12/2026)', u: 'https://www.antena1.com.br/noticias/dolar-sobe-para-r57245-em-meio-a-criticas-do-mercado-ao-pacote-fiscal' },
     btc08f: { n: 'Jovem Pan (bitcoin às 18h, 08/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-08-12-2026' },
@@ -118,8 +122,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.71, a27ant: 0.90, u: '%' }
     ] },
-  di: { s: 'di08g', s2: 'live08', fech: '08/12 (jan/28 e jan/35 no fim da tarde; demais, parcial das 9h13)', ant: 'ajuste/fechamento anterior',
-    v: [ ['jan/28', 13.780, 13.761], ['jan/29', 14.000, 13.805], ['jan/31', 14.340, 14.165], ['jan/33', 14.510, 14.345], ['jan/35', 14.505, 14.391] ] },
+  di: { s: 'tb09', s2: 'di08g', fech: '09/12, parcial das 9h24 (jan/33 e jan/35 seguem com dado de 08/12)', ant: 'ajuste de 08/12',
+    v: [ ['jan/28', 13.735, 13.788], ['jan/29', 13.880, 13.957], ['jan/31', 14.200, 14.300], ['jan/33', 14.510, 14.345], ['jan/35', 14.505, 14.391] ] },
   tesouro: { s: 'tesouro', data: '08/12/2026 (manhã)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,121%', 20366.01, '01/03/2031'],
@@ -134,7 +138,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,31%', 4131.42, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 167726.17, d: -0.68, pts: -1140.61, ant: 168866.78, max: 168824, min: 166411, mes: -5.31, ano: 4.80, vol: 26.30, s: 'exame', s2: 'ibov7f' },
+    ibov: { v: 168090.93, d: 0.22, pts: 364.76, ant: 167726.17, max: 168091, min: 167742, mes: -5.31, ano: 4.80, vol: 26.30, s: 'tb09', s2: 'bp09' },
     altas: { s: 'canal', v: [['BBAS3', 7.45], ['AZZA3', 3.16], ['PRIO3', 2.58], ['NATU3', 2.11], ['EMBJ3', 1.79]] },
     baixas: { s: 'canal', v: [['TEND3', -6.12], ['MRVE3', -5.38], ['CURY3', -4.94], ['CYRE3', -4.92], ['ASAI3', -4.85]] }
   },
@@ -144,10 +148,10 @@ var MKT = {
     baixas: [['CACR11', -5.87], ['KORE11', -2.77]]
   },
   cambio: {
-    usd: { v: 5.7246, d: 0.58, nota: 'fechamento de 08/12', s: 'usd08m' },
+    usd: { v: 5.6890, d: -0.62, nota: 'parcial de 09/12, por volta das 10h10', s: 'mt09' },
     ptax: { v: 5.7726, nota: 'venda, boletim das 13h de 08/12 (divulgado às 13h05)', s: 'ptax' },
     eurusd: { v: 1.0874, d: null, s: 'eur08' },
-    dxy: { v: 104.73, d: 0.08, s: 'usd08f' },
+    dxy: { v: 104.62, d: -0.12, s: 'mt09' },
     btc: { v: 47438, d: 0.08, s: 'btc08f' }
   },
   global: {
@@ -159,8 +163,8 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.83, bp: 4, s: 'tsy08f' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.75, d: 0.96, u: 'US$/barril, contrato de fevereiro, fechamento de 08/12', s: 'oil08f' },
-    wti: { n: 'Petróleo WTI', v: 82.29, d: 0.86, u: 'US$/barril, contrato de janeiro, fechamento de 08/12', s: 'oil08f' },
+    brent: { n: 'Petróleo Brent', v: 91.03, d: 0.31, u: 'US$/barril, contrato de fevereiro, 4h48 de 09/12', s: 'mtr09' },
+    wti: { n: 'Petróleo WTI', v: 82.59, d: 0.36, u: 'US$/barril, contrato de janeiro, 4h48 de 09/12', s: 'mtr09' },
     ouro: { n: 'Ouro', v: 3797.10, d: 0.32, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 08/12', s: 'ouro08f' },
     minerio: { n: 'Minério de ferro', v: 96.45, d: -1.15, u: 'US$/t em Dalian (643 iuanes), 08/12', s: 'live08' }
   }
