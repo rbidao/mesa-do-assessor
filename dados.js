@@ -1,10 +1,17 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-09',
-  updatedAt: '09/12/2026 às 14:20',
-  asOfLabel: 'Parcial de quarta-feira, 09/12/2026, por volta das 14h (superquarta: Fed às 16h e Copom no início da noite). Ibovespa das 13h45 e dólar das 14h05; DIs das 9h16 e 9h24; altas e baixas do Ibovespa das 12h09; Brent, WTI e minério das 8h12; DXY das 10h10. Ainda com dado anterior: PTAX (08/12), IFIX e altas e baixas de FIIs (08/12), bitcoin, EUR/USD, ouro, Treasuries, VIX e NY (fechamento de 08/12), Tesouro Direto (manhã de 08/12), e volume, mês e ano do Ibovespa (07/12)',
+  updatedAt: '09/12/2026 às 18:38',
+  asOfLabel: 'Fechamento de quarta-feira, 09/12/2026 (Copom ainda não incorporado); VIX, Treasuries e EUR/USD são parciais da tarde, DI jan/29, 31 e 33, Tesouro e minério são da manhã. Seguem com data anterior: IFIX, altas e baixas de FIIs e volume, mês e ano do Ibovespa (08/12)',
   src: {
-    im09: { n: 'InfoMoney (ao vivo 09/12: Ibovespa 13h45, dólar 14h05, DIs 9h16, altas e baixas 12h09, Brent, WTI e minério 8h12)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-09122026' },
+    eur09: { n: 'Kitco/Reuters (euro antes da decisão do Fed, 09/12/2026)', u: 'https://www.kitco.com/news/off-the-wire/2026-12-09/dollar-holds-firm-ahead-expected-fed-hike-rate-outlook-takes-centre' },
+    btc09: { n: 'Jovem Pan (bitcoin às 18h, 09/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-09-12-2026' },
+    ouro09: { n: 'Money Times (ouro, fechamento 09/12/2026)', u: 'https://www.moneytimes.com.br/ouro-9-12-26-lils/' },
+    vix09: { n: 'Yahoo Finance (VIX, parcial da tarde de 09/12/2026)', u: 'https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html' },
+    tsy09: { n: 'InfoMoney/Reuters (Treasuries às 16h34, 09/12/2026)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-fecham-em-baixa-apos-fed-subir-juros-e-antes-de-decisao-do-copom/' },
+    di09m: { n: 'Tribuna do Sertão/Estadão (DIs jan/29 e jan/31 às 9h24, 09/12/2026)', u: 'https://www.tribunadosertao.com.br/geral/2026/12/09/1040459-taxas-de-juros-recuam-com-dolar-e-curva-de-treasuries-a-espera-de-fed-e-copom' },
+    di09f: { n: 'InfoMoney/Reuters (DIs jan/28 e jan/35 no fechamento de 09/12); jan/29 e 31: Tribuna do Sertão/Estadão às 9h24; jan/33: InfoMoney às 9h16', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-fecham-em-baixa-apos-fed-subir-juros-e-antes-de-decisao-do-copom/' },
+    im09: { n: 'InfoMoney (ao vivo 09/12: volume, mês e ano do Ibovespa de 08/12; minério 8h12; DI jan/33 às 9h16)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-09122026' },
     tb09: { n: 'Times Brasil (Ibovespa às 10h16, PTAX parcial e DIs às 9h24, 09/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-juros-futuros-dolar-copom-fed/' },
     mt09: { n: 'Money Times (Ibovespa, dólar e DXY às 10h10, 09/12/2026)', u: 'https://moneytimes.com.br/ibovespa-5-coisas-9-12-26-lils' },
     mtr09: { n: 'Money Times (Brent e WTI às 4h48, 09/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-09-12-26-lils-davs/' },
@@ -26,8 +33,8 @@ var MKT = {
     btc08: { n: 'SpaceMoney (bitcoin às 7h37, 08/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-08-12-2026' },
     eur08: { n: 'ANC Stock Investments (euro às 3h de Brasília, 08/12/2026)', u: 'https://ancstockinvestments.com/blog/2026/12/08/gold-eurusd-bitcoin-analysis-today-8-december-2026-daily-market-outlook/' },
     vix07: { n: 'Ad-hoc News (VIX, fechamento 07/12/2026)', u: 'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-monday-at-23-26-up-7-34-prozent-on-ai-stress/70657262' },
-    exame: { n: 'Money Times (Ibovespa e dólar, fechamento 08/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/' },
-    canal: { n: 'Jovem Pan (Ibovespa, altas e baixas, fechamento 08/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-08-12-2026/' },
+    exame: { n: 'BPMoney (Ibovespa, altas e baixas, dólar, DXY, Brent e WTI, fechamento 09/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-alivio-fiscal-dolar-cai-5-68/' },
+    canal: { n: 'SpaceMoney (máxima e mínima do Ibovespa, 09/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje/ibovespa-fecha-em-alta-interrompe-seis-quedas-apos-fed' },
     fii07: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
     di07: { n: 'Estadão via DGABC (DI jan/29 citado no aviso, 07/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372950/taxas-de-juros-fecham-em-leve-baixa-digerindo-anuncio-do-pacote-fiscal' },
     ibov7f: { n: 'BPMoney (Ibovespa, fechamento 07/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-083-168-mil-pontos-pacote-fiscal/' },
@@ -40,7 +47,7 @@ var MKT = {
     infomoney: { n: 'InfoMoney (27/11, DIs às 18h05)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     infomoney17: { n: 'InfoMoney (ao vivo 17/11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17112026/' },
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
-    ptax: { n: 'Piranot (PTAX BCB, 08/12/2026, 13h05)', u: 'https://piranot.com.br/2026/12/08/noticias/economia/dolar-ptax-fecha-em-r-57726-nesta-terca-feira-08-12-2026-veja-a' },
+    ptax: { n: 'Piranot (PTAX BCB, 09/12/2026)', u: 'https://www.piranot.com.br/2026/12/09/noticias/economia/dolar-ptax-fecha-em-r-56853-nesta-quarta-feira-09-12-2026-veja-a/' },
     focus: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus3: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus2: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
@@ -49,9 +56,9 @@ var MKT = {
     ipca: { n: 'Atlas Público (IBGE)', u: 'https://atlaspublico.com.br/bcb/noticias/ipca-de-outubro-sobe-0-14pct-e-inflacao-em-12-meses-chega-a-101308' },
     ipcaAno: { n: 'Acerto de Contas (IBGE)', u: 'https://acertodecontas.blog.br/ipca-outubro-2026-impacto-no-bolso/' },
     copom: { n: 'Metrópoles (Copom)', u: 'https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano' },
-    tesouro: { n: 'InvestNews (Tesouro Direto, 08/12/2026, manhã)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-14-08122026/' },
-    fii: { n: 'Suno (IFIX, fechamento 08/12/2026)', u: 'https://www.suno.com.br/noticias/ifix-queda-pregao-fiis-terca/' },
-    fii2: { n: 'FIIs.com.br (altas e baixas de FIIs, 07/12/2026; faixa de 52 semanas: Status Invest, 25/11)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
+    tesouro: { n: 'InvestNews (Tesouro Direto, 09/12/2026, manhã)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-prefixados-abaixo-14-09122026/' },
+    fii: { n: 'Funds Explorer (IFIX e destaques, fechamento 08/12/2026)', u: 'https://www.fundsexplorer.com.br/noticias/ifix-cai-desempenho-fundos-imobiliarios' },
+    fii2: { n: 'SpaceMoney (IFIX máxima e mínima, 08/12/2026; faixa de 52 semanas: Status Invest, 25/11)', u: 'https://www.spacemoney.com.br/investimentos/fundos-imobiliarios/ifix-recua-042-na-terca-8' },
     usd08m: { n: 'Money Times (dólar no fechamento, 08/12/2026)', u: 'https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/' },
     di08g: { n: 'Terra/Estadão (DIs jan/28 e jan/35, fechamento 08/12/2026)', u: 'https://www.terra.com.br/economia/taxas-dos-dis-fecham-em-alta-com-desconfianca-do-mercado-sobre-pacote-fiscal,df9f3ba718af351050faf8d230ad8a39m0lksz37.html' },
     nyf: { n: 'BPMoney (fechamento de NY, 27/11)', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-nova-york-fecham-alta-setor-tecnologia-chips/' },
@@ -107,7 +114,7 @@ var MKT = {
     ny07: { n: 'Money Times (Wall Street, 07/12/2026, 11h50)', u: 'https://moneytimes.com.br/wall-street-abertura-7-12-26-lils' },
     btc07: { n: 'Fortune (bitcoin, 07/12/2026, 10h15 de Brasília; variação em 24h)', u: 'https://fortune.com/article/price-of-bitcoin-12-07-2026/' },
     fe07: { n: 'AVNews (minério em Dalian, 07/12/2026)', u: 'https://www.ativovirtual.com.br/avnews/artigos/minerio-de-ferro-recua-107-na-bolsa-de-dalian' },
-    ny: { n: 'ChainCatcher (fechamento de NY, 08/12/2026); petróleo e ouro: Jornal do Comércio e O Povo/Estadão, 08/12', u: 'https://www.chaincatcher.com/en/article/2311360' },
+    ny: { n: 'O Povo (bolsas de NY, fechamento 09/12). Treasuries: InfoMoney 16h34; VIX: Yahoo Finance, parcial; ouro: Money Times; bitcoin: Jovem Pan 18h; EUR/USD: Reuters/Kitco, antes do Fed', u: 'https://www.opovo.com.br/noticias/economia/2026/12/09/bolsas-de-ny-atenuam-perdas-apos-queda-com-sinal-de-altas-adicionais-nos-juros-pelo-fed-em-2027.html' },
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 4/11', s: 'copom' },
@@ -123,50 +130,50 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.71, a27ant: 0.90, u: '%' }
     ] },
-  di: { s: 'tb09', s2: 'im09', fech: '09/12, parcial das 9h16 a 9h24', ant: 'ajuste de 08/12',
-    v: [ ['jan/28', 13.735, 13.788], ['jan/29', 13.880, 13.957], ['jan/31', 14.200, 14.300], ['jan/33', 14.395, 14.510], ['jan/35', 14.435, 14.505] ] },
-  tesouro: { s: 'tesouro', data: '08/12/2026 (manhã)',
+  di: { s: 'di09f', s2: 'di09m', fech: '09/12 (jan/29 a 33: manhã)', ant: 'ajuste de 08/12',
+    v: [ ['jan/28', 13.740, 13.787], ['jan/29', 13.880, 13.957], ['jan/31', 14.200, 14.300], ['jan/33', 14.395, 14.510], ['jan/35', 14.405, 14.535] ] },
+  tesouro: { s: 'tesouro', data: '09/12/2026 (manhã)',
     v: [
-      ['Tesouro Selic 2031', 'Selic + 0,121%', 20366.01, '01/03/2031'],
-      ['Tesouro Prefixado 2029', '14,12%', 763.43, '01/01/2029'],
-      ['Tesouro Prefixado 2032', '14,61%', 503.50, '01/01/2032'],
-      ['Tesouro Prefixado c/ juros semestrais 2037', '14,68%', 813.73, '01/01/2037'],
-      ['Tesouro IPCA+ 2032', 'IPCA + 7,63%', 3158.80, '15/08/2032'],
-      ['Tesouro IPCA+ 2040', 'IPCA + 7,30%', 1834.83, '15/08/2040'],
-      ['Tesouro IPCA+ 2050', 'IPCA + 7,26%', 919.59, '15/08/2050'],
-      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,42%', 4346.22, '15/05/2037'],
-      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,30%', 4214.29, '15/05/2045'],
-      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,31%', 4131.42, '15/08/2060']
+      ['Tesouro Selic 2031', 'Selic + 0,119%', 20378.08, '01/03/2031'],
+      ['Tesouro Prefixado 2029', '13,97%', 765.88, '01/01/2029'],
+      ['Tesouro Prefixado 2032', '14,45%', 507.33, '01/01/2032'],
+      ['Tesouro Prefixado c/ juros semestrais 2037', '14,50%', 821.57, '01/01/2037'],
+      ['Tesouro IPCA+ 2032', 'IPCA + 7,48%', 3185.06, '15/08/2032'],
+      ['Tesouro IPCA+ 2040', 'IPCA + 7,18%', 1863.70, '15/08/2040'],
+      ['Tesouro IPCA+ 2050', 'IPCA + 7,18%', 936.24, '15/08/2050'],
+      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,31%', 4382.37, '15/05/2037'],
+      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,19%', 4263.16, '15/05/2045'],
+      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,21%', 4184.29, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 169385.14, d: 0.99, pts: 1658.97, ant: 167726.17, max: 169385, min: 167742, mes: -5.31, ano: 4.80, vol: 26.30, s: 'im09', s2: 'tb09' },
-    altas: { s: 'im09', v: [['VBBR3', 3.85], ['CYRE3', 3.67], ['VAMO3', 3.58], ['UGPA3', 2.92], ['MBRF3', 2.84]] },
-    baixas: { s: 'im09', v: [['CSAN3', -4.11], ['POMO4', -3.43], ['CSNA3', -2.12], ['BBAS3', -2.04], ['ABEV3', -1.36]] }
+    ibov: { v: 168112.33, d: 0.23, pts: 386.16, ant: 167726.17, max: 169548, min: 167039, mes: -5.96, ano: 4.10, vol: 28.60, s: 'exame', s2: 'canal' },
+    altas: { s: 'exame', v: [['VBBR3', 5.49], ['MRVE3', 4.51], ['CYRE3', 4.19], ['UGPA3', 3.18], ['BPAC11', 2.36]] },
+    baixas: { s: 'exame', v: [['CSAN3', -4.93], ['POMO4', -4.36], ['CSNA3', -3.33], ['KLBN11', -3.13], ['BBAS3', -2.97]] }
   },
   fiis: {
     ifix: { v: 3569.49, d: -0.42, pts: -15.03, ant: 3584.52, abre: null, max: 3584.54, min: 3554.77, s52min: 3425.73, s52max: 3997.00, s: 'fii' },
-    altas: [['BPML11', 4.09], ['WHGR11', 2.78]],
-    baixas: [['CACR11', -5.87], ['KORE11', -2.77]]
+    altas: [['XPCI11', 1.19]],
+    baixas: [['WHGR11', -2.96]]
   },
   cambio: {
-    usd: { v: 5.6900, d: -0.58, nota: 'parcial de 09/12, às 14h05', s: 'im09' },
-    ptax: { v: 5.7726, nota: 'venda, boletim das 13h de 08/12 (divulgado às 13h05)', s: 'ptax' },
-    eurusd: { v: 1.0874, d: null, s: 'eur08' },
-    dxy: { v: 104.62, d: -0.12, s: 'mt09' },
-    btc: { v: 47438, d: 0.08, s: 'btc08f' }
+    usd: { v: 5.6860, d: -0.66, nota: 'fechamento de 09/12', s: 'exame' },
+    ptax: { v: 5.6853, nota: 'venda, 09/12', s: 'ptax' },
+    eurusd: { v: 1.0872, d: null, s: 'eur09' },
+    dxy: { v: 104.79, d: 0.04, s: 'exame' },
+    btc: { v: 50121, d: 5.98, s: 'btc09' }
   },
   global: {
-    spx: { n: 'S&P 500', v: 7256.97, d: 0.48, s: 'ny08f' },
-    ndq: { n: 'Nasdaq', v: 24026.10, d: 0.84, s: 'ny08f' },
-    dji: { n: 'Dow Jones', v: 50738.62, d: 0.63, s: 'ny08f' },
-    vix: { n: 'VIX', v: 21.50, dp: -1.76, s: 'vix08' },
-    t10: { n: 'Treasury 10 anos', v: 5.01, bp: 0, s: 'tsy08f' },
-    t2: { n: 'Treasury 2 anos', v: 4.83, bp: 4, s: 'tsy08f' }
+    spx: { n: 'S&P 500', v: 7258.07, d: 0.01, s: 'ny' },
+    ndq: { n: 'Nasdaq', v: 24063.38, d: 0.16, s: 'ny' },
+    dji: { n: 'Dow Jones', v: 50735.17, d: -0.01, s: 'ny' },
+    vix: { n: 'VIX', v: 21.46, dp: -0.37, s: 'vix09' },
+    t10: { n: 'Treasury 10 anos', v: 4.961, bp: -5, s: 'tsy09' },
+    t2: { n: 'Treasury 2 anos', v: 4.817, bp: -1, s: 'tsy09' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.15, d: -0.63, u: 'US$/barril, 8h12 de 09/12', s: 'im09' },
-    wti: { n: 'Petróleo WTI', v: 81.94, d: -0.43, u: 'US$/barril, 8h12 de 09/12', s: 'im09' },
-    ouro: { n: 'Ouro', v: 3797.10, d: 0.32, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 08/12', s: 'ouro08f' },
+    brent: { n: 'Petróleo Brent', v: 89.70, d: -1.16, u: 'US$/barril, fechamento de 09/12', s: 'exame' },
+    wti: { n: 'Petróleo WTI', v: 82.01, d: -0.34, u: 'US$/barril, fechamento de 09/12', s: 'exame' },
+    ouro: { n: 'Ouro', v: 3801.80, d: 0.12, u: 'US$/onça, contrato Comex de fevereiro, fechamento de 09/12', s: 'ouro09' },
     minerio: { n: 'Minério de ferro', v: 97.53, d: 1.48, u: 'US$/t em Dalian (651 iuanes), 8h12 de 09/12', s: 'im09' }
   }
 };
