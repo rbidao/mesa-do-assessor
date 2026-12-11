@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-11',
-  updatedAt: '11/12/2026 às 14:07',
-  asOfLabel: 'Parcial de sexta-feira, 11/12/2026, por volta das 14h; dólar, DIs, Tesouro, Brent, DXY, minério e altas e baixas são da manhã, e a máxima e a mínima vão até 11h45. Seguem de 10/12: IFIX e FIIs, Treasury de 2 anos e volume, mês e ano do Ibovespa',
+  updatedAt: '11/12/2026 às 18:10',
+  asOfLabel: 'Sexta-feira, 11/12/2026, após o pregão: dólar, DIs, Brent, WTI e DXY são de fechamento. Seguem com parcial da tarde (por volta das 13h) o Ibovespa (valor, máxima, mínima e altas e baixas) e os índices e ativos de Nova York, ouro, bitcoin e euro; o IFIX e os FIIs seguem do fechamento de 10/12, e o volume, o mês e o ano do Ibovespa também de 10/12',
   src: {
     fe11: { n: 'Investing.com (minério em Dalian, fechamento 11/12/2026)', u: 'https://br.investing.com/news/stock-market-news/ibovespa-e-dolar-hoje-ipca-ajuste-fiscal-e-tombo-do-petroleo-no-radar-2151863' },
     ouro11: { n: 'Upstox (ouro na COMEX às 10h23 de Brasília, 11/12/2026)', u: 'https://upstox.com/news/market-news/commodities/gold-price-tracker-dec-11-mcx-gold-mcx-silver-price-in-focus-comex-gold-silver-rates-fall-after-us-inflation-data-check-gold-jewellery-stocks/liveblog-204862/' },
@@ -76,6 +76,10 @@ var MKT = {
     oil7f: { n: 'Tribuna do Sertão/Estadão (petróleo, fechamento 07/12/2026)', u: 'https://www.tribunadosertao.com.br/geral/2026/12/07/1039148-petroleo-fecha-em-queda-com-sinais-de-negociacoes-eua-ira' },
     ouro7f: { n: 'Jornal de Brasília/Estadão (ouro, fechamento 07/12/2026)', u: 'https://jornaldebrasilia.com.br/noticias/mundo/ouro-fecha-perto-da-estabilidade-com-expectativas-para-decisao-de-juros-pelo-fed/' },
     eur7: { n: 'Euronext/Reuters (euro, parcial da tarde de 07/12/2026)', u: 'https://live.euronext.com/en/financial-news/stocks-drop-tesla-nvidia-yields-and-dollar-ease-ahead-fed' },
+    di11f: { n: 'InfoMoney (DIs, fechamento das 18h05 de 11/12/2026; anterior = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-11122026/' },
+    usd11f: { n: 'InfoMoney (dólar comercial no fechamento, 17h05 de 11/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-11122026/' },
+    dxy11f: { n: 'InfoMoney (DXY às 17h05, 11/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-11122026/' },
+    oil11f: { n: 'InfoMoney (Brent fev/27 às 16h53 e WTI jan/27 às 16h31, fechamento de 11/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-11122026/' },
     infomoney: { n: 'InfoMoney (27/11, DIs às 18h05)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     infomoney17: { n: 'InfoMoney (ao vivo 17/11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17112026/' },
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
@@ -165,8 +169,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.71, a27ant: 0.90, u: '%' }
     ] },
-  di: { s: 'di11', s2: 'di11', fech: '11/12, parcial das 9h14', ant: 'fechamento de 10/12',
-    v: [ ['jan/28', 13.715, 13.740], ['jan/29', 13.795, 13.820], ['jan/31', 14.125, 14.145], ['jan/33', 14.315, 14.350], ['jan/35', 14.385, 14.410] ] },
+  di: { s: 'di11f', s2: 'di11f', fech: '11/12, fechamento das 18h05', ant: 'fechamento de 10/12',
+    v: [ ['jan/28', 13.680, 13.740], ['jan/29', 13.720, 13.820], ['jan/31', 14.030, 14.145], ['jan/33', 14.225, 14.350], ['jan/35', 14.280, 14.410] ] },
   tesouro: { s: 'tesouro', data: '11/12/2026',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1121%', 20405.01, '01/03/2031'],
@@ -191,10 +195,10 @@ var MKT = {
     baixas: [['SPXS11', -3.99], ['RECR11', -3.90]]
   },
   cambio: {
-    usd: { v: 5.7360, d: -0.79, nota: 'parcial das 9h55 de 11/12', s: 'usd11' },
+    usd: { v: 5.7500, d: -0.56, nota: 'fechamento de 11/12', s: 'usd11f' },
     ptax: { v: 5.7407, nota: 'venda, PTAX de 11/12', s: 'ptax' },
     eurusd: { v: 1.0793, d: 0.26, s: 'eur11' },
-    dxy: { v: 105.16, d: -0.49, s: 'dxy11' },
+    dxy: { v: 105.51, d: -0.15, s: 'dxy11f' },
     btc: { v: 46723, d: -1.74, s: 'ny' },
   },
   global: {
@@ -206,8 +210,8 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.774, bp: -4, s: 'tsy10f' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 84.85, d: -5.81, u: 'US$/barril, 8h11 de 11/12', s: 'oil11' },
-    wti: { n: 'Petróleo WTI', v: 76.66, d: -6.41, u: 'US$/barril, por volta das 13h30 de 11/12', s: 'ny' },
+    brent: { n: 'Petróleo Brent', v: 84.77, d: -6.00, u: 'US$/barril, fechamento de 11/12', s: 'oil11f' },
+    wti: { n: 'Petróleo WTI', v: 77.20, d: -5.75, u: 'US$/barril, fechamento de 11/12', s: 'oil11f' },
     ouro: { n: 'Ouro', v: 3737.00, d: -0.23, u: 'US$/onça, por volta das 13h30 de 11/12', s: 'ny' },
     minerio: { n: 'Minério de ferro', v: 94.83, d: -1.86, u: 'US$/t em Dalian, fechamento de 11/12', s: 'fe11' }
   }
