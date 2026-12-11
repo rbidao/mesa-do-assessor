@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-11',
-  updatedAt: '11/12/2026 às 11:07',
-  asOfLabel: 'Parcial de sexta-feira, 11/12/2026, entre 8h e 10h30, com o IPCA de novembro; Nova York é o fechamento de 10/12. Seguem de 10/12: IFIX e FIIs, EUR/USD e máxima, mínima, volume, mês e ano do Ibovespa',
+  updatedAt: '11/12/2026 às 14:07',
+  asOfLabel: 'Parcial de sexta-feira, 11/12/2026, por volta das 14h; dólar, DIs, Tesouro, Brent, DXY, minério e altas e baixas são da manhã, e a máxima e a mínima vão até 11h45. Seguem de 10/12: IFIX e FIIs, Treasury de 2 anos e volume, mês e ano do Ibovespa',
   src: {
     fe11: { n: 'Investing.com (minério em Dalian, fechamento 11/12/2026)', u: 'https://br.investing.com/news/stock-market-news/ibovespa-e-dolar-hoje-ipca-ajuste-fiscal-e-tombo-do-petroleo-no-radar-2151863' },
     ouro11: { n: 'Upstox (ouro na COMEX às 10h23 de Brasília, 11/12/2026)', u: 'https://upstox.com/news/market-news/commodities/gold-price-tracker-dec-11-mcx-gold-mcx-silver-price-in-focus-comex-gold-silver-rates-fall-after-us-inflation-data-check-gold-jewellery-stocks/liveblog-204862/' },
@@ -65,8 +65,8 @@ var MKT = {
     btc08: { n: 'SpaceMoney (bitcoin às 7h37, 08/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-08-12-2026' },
     eur08: { n: 'ANC Stock Investments (euro às 3h de Brasília, 08/12/2026)', u: 'https://ancstockinvestments.com/blog/2026/12/08/gold-eurusd-bitcoin-analysis-today-8-december-2026-daily-market-outlook/' },
     vix07: { n: 'Ad-hoc News (VIX, fechamento 07/12/2026)', u: 'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-monday-at-23-26-up-7-34-prozent-on-ai-stress/70657262' },
-    exame: { n: 'BPMoney (Ibovespa às 10h11, dólar às 9h55, 11/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-sobe-com-ipca-e-avanco-do-ajuste-fiscal-dolar-cai-a-r-572/' },
-    canal: { n: 'TradeMap (altas e baixas às 10h27 de 11/12). Máxima, mínima e volume: BPMoney, 10/12; mês e ano: Diário do Grande ABC, 10/12', u: 'https://trademap.com.br/noticias/news-8702969' },
+    exame: { n: 'Visno Invest (Ibovespa às 13h25 de 11/12; variação calculada sobre o fechamento de 10/12)', u: 'https://visnoinvest.com.br/news/17058/petrobras-cai-41-e-rcsl4-sobe-261-na-bolsa-nesta-sessao' },
+    canal: { n: 'TradeMap (altas e baixas às 10h27 de 11/12). Máxima e mínima: Antena 1, 11h45; volume: BPMoney, 10/12; mês e ano: Diário do Grande ABC, 10/12', u: 'https://trademap.com.br/noticias/news-8702969' },
     fii07: { n: 'FIIs.com.br (IFIX e destaques, fechamento 07/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-071226-cacr11-bpml11/' },
     di07: { n: 'Estadão via DGABC (DI jan/29 citado no aviso, 07/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4372950/taxas-de-juros-fecham-em-leve-baixa-digerindo-anuncio-do-pacote-fiscal' },
     ibov7f: { n: 'BPMoney (Ibovespa, fechamento 07/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-083-168-mil-pontos-pacote-fiscal/' },
@@ -79,7 +79,7 @@ var MKT = {
     infomoney: { n: 'InfoMoney (27/11, DIs às 18h05)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-27112026/' },
     infomoney17: { n: 'InfoMoney (ao vivo 17/11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17112026/' },
     bdm: { n: 'Bom Dia Mercado (abertura 17/11)', u: 'https://www.bomdiamercado.com.br/mercado-financeiro/giro-dos-mercados/abertura-dolar-avanca-e-juros-tem-queda-no-miolo-da-curva-pacote-fiscal-segue-no-radar/' },
-    ptax: { n: 'BPMoney (PTAX parcial às 10h19, 11/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-sobe-com-ipca-e-avanco-do-ajuste-fiscal-dolar-cai-a-r-572/' },
+    ptax: { n: 'Piranot (PTAX BCB de venda, 11/12/2026, 13h09)', u: 'https://www.piranot.com.br/2026/12/11/noticias/economia/dolar-ptax-fecha-em-r-57407-nesta-sexta-feira-11-12-2026-veja-a/' },
     focus: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus3: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
     focus2: { n: 'Sou Brasília (Focus, 07/12/2026)', u: 'https://soubrasilia.com/focus-7-dezembro-2026-ipca-5-18-selic-13-75-pib-2027-0-71/' },
@@ -146,7 +146,10 @@ var MKT = {
     ny07: { n: 'Money Times (Wall Street, 07/12/2026, 11h50)', u: 'https://moneytimes.com.br/wall-street-abertura-7-12-26-lils' },
     btc07: { n: 'Fortune (bitcoin, 07/12/2026, 10h15 de Brasília; variação em 24h)', u: 'https://fortune.com/article/price-of-bitcoin-12-07-2026/' },
     fe07: { n: 'AVNews (minério em Dalian, 07/12/2026)', u: 'https://www.ativovirtual.com.br/avnews/artigos/minerio-de-ferro-recua-107-na-bolsa-de-dalian' },
-    ny: { n: 'PressNET (bolsas de NY, fechamento 10/12). VIX: Ad-hoc News; Treasuries e EUR/USD de 10/12; DXY, Brent, WTI: InfoMoney 11/12; bitcoin: Revista Fórum 11/12; ouro: Upstox 11/12; minério: Investing.com', u: 'https://pressnet.pt/2026/12/10/wall-street-tem-a-pior-sessao-em-tres-semanas-com-receios-sobre-financiamento-da-ia-e-juros/' },
+    ny: { n: 'Yahoo Finance (NY, VIX, Treasury de 10 anos, WTI, ouro e bitcoin, por volta das 13h30 de 11/12). Dólar: BPMoney, 9h55; EUR/USD: Investrade, 12h17; DXY e Brent: InfoMoney, manhã; minério: Investing.com; Treasury de 2 anos: Estadão, 10/12', u: 'https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html' },
+    usd11: { n: 'BPMoney (dólar às 9h55, 11/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-sobe-com-ipca-e-avanco-do-ajuste-fiscal-dolar-cai-a-r-572/' },
+    hl11: { n: 'Antena 1 (Ibovespa, máxima e mínima até 11h45, 11/12/2026)', u: 'https://www.antena1.com.br/noticias/ibovespa-opera-em-alta-com-ambiente-domestico-positivo' },
+    eur11: { n: 'Investrade (EUR/USD às 12h17 de Brasília, 11/12/2026)', u: 'https://investrade.com/mid-morning-look-december-11-2026/' },
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 9/12', s: 'copom' },
@@ -178,7 +181,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,19%', 4199.69, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166483.89, d: 0.55, pts: 917.46, ant: 165566.43, max: 168111, min: 164871, mes: -7.17, ano: 2.76, vol: 26.50, s: 'exame', s2: 'canal' },
+    ibov: { v: 165969.52, d: 0.24, pts: 403.09, ant: 165566.43, max: 166708.99, min: 165613.43, mes: -7.17, ano: 2.76, vol: 26.50, s: 'exame', s2: 'canal' },
     altas: { s: 'canal', v: [['VAMO3', 3.30], ['AXIA3', 2.99], ['CSNA3', 2.42]] },
     baixas: { s: 'canal', v: [['PRIO3', -2.95], ['PETR3', -2.71], ['PETR4', -2.51]] }
   },
@@ -188,24 +191,24 @@ var MKT = {
     baixas: [['SPXS11', -3.99], ['RECR11', -3.90]]
   },
   cambio: {
-    usd: { v: 5.7360, d: -0.79, nota: 'parcial das 9h55 de 11/12', s: 'exame' },
-    ptax: { v: 5.7322, nota: 'venda, parcial das 10h19 de 11/12', s: 'ptax' },
-    eurusd: { v: 1.0758, d: -1.25, s: 'eur10f' },
+    usd: { v: 5.7360, d: -0.79, nota: 'parcial das 9h55 de 11/12', s: 'usd11' },
+    ptax: { v: 5.7407, nota: 'venda, PTAX de 11/12', s: 'ptax' },
+    eurusd: { v: 1.0793, d: 0.26, s: 'eur11' },
     dxy: { v: 105.16, d: -0.49, s: 'dxy11' },
-    btc: { v: 46732, d: -3.48, s: 'btc11' }
+    btc: { v: 46723, d: -1.74, s: 'ny' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7046.57, d: -2.91, s: 'ny10f' },
-    ndq: { n: 'Nasdaq', v: 23334.34, d: -3.03, s: 'ny10f' },
-    dji: { n: 'Dow Jones', v: 49148.59, d: -3.13, s: 'ny10f' },
-    vix: { n: 'VIX', v: 26.23, dp: 5.50, s: 'vix10f' },
-    t10: { n: 'Treasury 10 anos', v: 4.925, bp: -3, s: 'tsy10f' },
+    spx: { n: 'S&P 500', v: 7122.24, d: 1.07, s: 'ny' },
+    ndq: { n: 'Nasdaq', v: 23708.65, d: 1.60, s: 'ny' },
+    dji: { n: 'Dow Jones', v: 49486.07, d: 0.69, s: 'ny' },
+    vix: { n: 'VIX', v: 23.76, dp: -2.47, s: 'ny' },
+    t10: { n: 'Treasury 10 anos', v: 4.867, bp: -6, s: 'ny' },
     t2: { n: 'Treasury 2 anos', v: 4.774, bp: -4, s: 'tsy10f' }
   },
   commod: {
     brent: { n: 'Petróleo Brent', v: 84.85, d: -5.81, u: 'US$/barril, 8h11 de 11/12', s: 'oil11' },
-    wti: { n: 'Petróleo WTI', v: 77.06, d: -5.92, u: 'US$/barril, 8h11 de 11/12', s: 'oil11' },
-    ouro: { n: 'Ouro', v: 3741.00, d: -0.13, u: 'US$/onça, contrato futuro na Comex, 10h23 de 11/12', s: 'ouro11' },
+    wti: { n: 'Petróleo WTI', v: 76.66, d: -6.41, u: 'US$/barril, por volta das 13h30 de 11/12', s: 'ny' },
+    ouro: { n: 'Ouro', v: 3737.00, d: -0.23, u: 'US$/onça, por volta das 13h30 de 11/12', s: 'ny' },
     minerio: { n: 'Minério de ferro', v: 94.83, d: -1.86, u: 'US$/t em Dalian, fechamento de 11/12', s: 'fe11' }
   }
 };
