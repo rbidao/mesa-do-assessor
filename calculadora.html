@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculadora de bolso</title>
+<style>
+:root{--ink:#eceef1;--muted:#98a0aa;--paper:#0c0e11;--card:#14171c;--line:#2a3039;--control:#0f1216;--red:#e5303f;--good:#34d27f;--top:#08090b;color-scheme:dark}
+:root[data-mode=light]{--ink:#15181b;--muted:#5d646b;--paper:#eceeef;--card:#fff;--line:#d8dbde;--control:#fff;--red:#d6001c;--good:#0c7a43;--top:#15181b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+header{background:var(--top);color:#fff;border-bottom:4px solid var(--red)}
+.in{max-width:1100px;margin:0 auto;padding:0 16px}
+header .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:56px}
+header b{font-size:18px}header a{color:#c4c8cc;margin-left:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+header button{background:transparent;color:#fff;border-color:#444}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;min-width:0}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:10px}
+input,select{width:100%;background:var(--control);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:3px}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:0}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}
+td input,td select{margin:0;min-width:105px}td:first-child input{min-width:150px}
+.msg{border-left:3px solid var(--red);padding:10px 12px;margin:14px 0 8px}
+.note,footer{color:var(--muted);font-size:13px}.err,.warn{color:var(--red);font-weight:600}
+footer{padding:8px 16px 32px}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Calculadora de bolso</b><a href="index.html">Mesa do Assessor</a><button id="tema" type="button">Tema</button><button id="limpar" type="button">Limpar meus dados</button></div></header>
+<main class="in">
+<nav id="tabs" aria-label="Calculadoras"></nav>
+<div id="view"></div>
+</main>
+<footer class="in">Simulações de apoio, não são recomendação de investimento. Confira na plataforma da instituição antes de enviar ao cliente. O que você digita fica salvo só neste navegador e não é enviado a nenhum servidor. Não use nomes reais de clientes.</footer>
+<script src="dados.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
+var mode=ls('calc-tema')||'dark';document.documentElement.dataset.mode=mode;
+
+/* datas e dias úteis: números de dia em UTC */
+function dn(s){var p=String(s).split('-');return p.length===3?Date.UTC(+p[0],p[1]-1,+p[2])/864e5:NaN}
+function parts(n){var d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()}}
+function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
+function br(n){return iso(n).split('-').reverse().join('/')}
+var T0=new Date(),HOJE=Date.UTC(T0.getFullYear(),T0.getMonth(),T0.getDate())/864e5;
+function pascoa(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+19*l)/433),n=Math.floor((h+l-7*m+90)/25),p=(h+l-7*m+33*n+19)%32;return Date.UTC(y,n-1,p)/864e5}
+var INI=dn('2000-01-01'),FIM=dn('2079-12-31'),FER={},CUM=[0];
+for(var y=2000;y<2080;y++){var P=pascoa(y);[P-48,P-47,P-2,P+60].forEach(function(x){FER[x]=1});['01-01','04-21','05-01','09-07','10-12','11-02','11-15','12-25'].concat(y>=2024?['11-20']:[]).forEach(function(x){FER[dn(y+'-'+x)]=1})}
+for(var x=INI;x<=FIM;x++){var w=new Date(x*864e5).getUTCDay();CUM.push(CUM[CUM.length-1]+(w&&w<6&&!FER[x]?1:0))}
+function du(a,b){return CUM[b-INI]-CUM[a-INI]}
+function okDate(n){return n>=INI&&n<=FIM}
+function edate(n,k){var p=parts(n),t=p.y*12+p.m-1+k,y=Math.floor(t/12),m=t-y*12,last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(p.d,last))/864e5}
+function ym(n){var p=parts(n);return p.y*12+p.m}
+
+/* impostos e formatos */
+function ir(d){return d<=180?.225:d<=360?.2:d<=720?.175:.15}
+function iof(d){return d<30?Math.floor((30-d)*100/30)/100:0}
+function imp(d){return 1-(1-iof(d))*(1-ir(d))}
+function num(s){s=String(s).trim().replace(/[R$%\s]/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s)}
+function nf(v,c){c=c===undefined?2:c;return isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}):'—'}
+function R(v){return isFinite(v)?(v<0?'-':'')+'R$ '+nf(Math.abs(v)):'—'}
+function P_(v,c){return isFinite(v)?nf(v*100,c)+'%':'—'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dl(rows){return'<dl>'+rows.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>'}
+function table(h,rows){return'<div class="scroll"><table><thead><tr>'+h.map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function msg(t){return'<div class="msg">'+esc(t)+'</div><button type="button" class="copy" data-t="'+esc(t)+'">Copiar texto</button>'}
+function note(t){return'<p class="note">'+t+'</p>'}
+function need(cond,t){if(!cond)throw new Error(t)}
+function daily(cdi){return Math.pow(1+cdi,1/252)-1}
+function annual(ind,taxa,cdi,ipca){return ind==='% do CDI'?Math.pow(1+daily(cdi)*taxa,252)-1:ind==='CDI +'?(1+cdi)*(1+taxa)-1:ind==='IPCA +'?(1+ipca)*(1+taxa)-1:taxa}
+
+var J=(typeof MKT!=='undefined'&&MKT.juros)||{};
+var CDI=J.cdiEst?nf(J.cdiEst.v):'14,00',IPCA=J.ipca12?nf(J.ipca12.v):'4,50';
+var INDS=['% do CDI','CDI +','IPCA +','Prefixado'],PAG=['No vencimento','Mensal','Trimestral','Semestral','Anual'],MESES={'No vencimento':0,'Mensal':1,'Trimestral':3,'Semestral':6,'Anual':12},SN=['Não','Sim'];
+var ANOVENC=parts(HOJE).y;
+
+/* definição dos campos: [chave, rótulo, padrão, tipo] ; tipo: lista = select, 'date', 'text' */
+var F={
+ cl:[['v','Valor aplicado (R$)','10.000'],['d','Prazo (dias corridos)','365'],['cdi','CDI (% ao ano)',CDI],['lci','LCI/LCA (% do CDI)','90'],['cdb','CDB (% do CDI)','110']],
+ ix:[['v','Valor aplicado (R$)','10.000'],['d','Prazo (dias corridos)','720'],['cdi','CDI (% ao ano)',CDI],['ipca','IPCA (% ao ano)',IPCA],['t1','Taxa: % do CDI','110'],['t2','Taxa: CDI + (%)','1,5'],['t3','Taxa: IPCA + (%)','7'],['t4','Taxa: prefixado (%)','13,5']],
+ cc:[['v','Valor aplicado (R$)','100.000'],['r','Rentabilidade do fundo (% ao ano)','13'],['n','Prazo (semestres)','10'],['tipo','Tipo de fundo','Longo prazo',['Longo prazo','Curto prazo']]],
+ mc:[['ind','Indexador','Prefixado',['Prefixado','IPCA+']],['vna','Valor nominal na compra (VNA)','1.000'],['c','Taxa de emissão/cupom (% ao ano)','12'],['emis','Data de emissão',(ANOVENC-1)+'-12-15','date'],['venc','Data de vencimento',(ANOVENC+3)+'-12-15','date'],['pag','Pagamento de juros','Semestral',PAG],['q','Quantidade de papéis','10'],['isento','Isento de IR?','Não',SN],['compra','Data da compra',(ANOVENC-1)+'-12-15','date'],['mc','Na compra, vou informar','Taxa',['Taxa','PU']],['tc','Taxa de compra (%)','12'],['puc','PU de compra','1.000'],['saida','Data da saída',iso(HOJE),'date'],['ms','Na saída, vou informar','PU',['PU','Taxa']],['pus','PU de saída','1.035'],['ts','Taxa de saída (%)','13'],['ipac','IPCA acumulado desde a compra (%, só IPCA+)','0']],
+ tr:[['n','Taxa do novo papel (% ao ano)','14'],['is','Novo papel é isento de IR?','Não',SN]],
+ me:[['meta','Meta (R$)','500.000'],['tem','Já tenho (R$)','20.000'],['anos','Prazo (anos)','10'],['r','Rentabilidade líquida (% ao ano)','10'],['renda','Renda mensal desejada (R$)','10.000'],['rr','Rentabilidade líquida acima da inflação (% ao ano)','5']],
+ pg:[['renda','Renda tributável no ano (R$)','200.000'],['ja','Já aportado em PGBL no ano (R$)','6.000'],['al','Alíquota marginal de IR (%)','27,5']],
+ cv:[['cdi','CDI (% ao ano)',CDI],['ipca','IPCA (% ao ano)',IPCA],['aa','Taxa ao ano (%)','12'],['am','Taxa ao mês (%)','1'],['pre','Prefixado (% ao ano)','13'],['pc','% do CDI','110'],['cm','CDI + (%)','1,5'],['im','IPCA + (%)','7']],
+ ct:[['cli','Cliente (apelido ou código)','Cliente Exemplo','text'],['cdi','CDI (% ao ano)',CDI],['ipca','IPCA (% ao ano)',IPCA]]
+};
+var saved=ls('calc-dados')||{};
+function val(m,f){var k=m+'.'+f[0];return saved[k]!==undefined?saved[k]:f[2]}
+function V(m){var o={};F[m].forEach(function(f){var s=val(m,f);o[f[0]]=f[3]==='date'?dn(s):(f[3]?s:num(s))});return o}
+function fields(m){return F[m].map(function(f){var k=m+'.'+f[0],v=val(m,f),t=f[3],h;
+ if(Array.isArray(t))h='<select data-k="'+k+'">'+t.map(function(o){return'<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>';
+ else h='<input data-k="'+k+'" type="'+(t==='date'?'date':'text')+'"'+(t?'':' inputmode="decimal"')+' value="'+esc(v)+'" autocomplete="off">';
+ return'<label>'+f[1]+h+'</label>'}).join('')}
+
+/* mercado x curva */
+function papel(){
+ var v=V('mc'),m=MESES[v.pag],c=v.c/100,q=v.q;
+ need([v.emis,v.venc,v.compra,v.saida].every(okDate),'Preencha as datas (entre 2000 e 2079).');
+ need(v.venc>v.compra&&v.venc>v.saida&&v.saida>=v.compra&&v.emis<=v.compra,'Confira a ordem das datas: emissão, compra, saída e vencimento.');
+ need(v.vna>0&&q>0&&isFinite(c),'Preencha VNA, taxa de emissão e quantidade.');
+ var datas=[];if(!m)datas=[v.venc];else for(var k=0;k<360;k++){var d=edate(v.venc,-k*m);if(d<=v.compra)break;datas.unshift(d)}
+ var fl=datas.map(function(d,i){var last=i===datas.length-1,cf=m?v.vna*(Math.pow(1+c,m/12)-1)+(last?v.vna:0):v.vna*Math.pow(1+c,du(v.emis,v.venc)/252);return{d:d,cf:cf,last:last}});
+ var rest=fl.filter(function(f){return f.d>v.saida}),fat=v.ind==='IPCA+'?1+(v.ipac||0)/100:1;
+ function pv(r,from,list,k){return list.reduce(function(s,f){return s+f.cf*k/Math.pow(1+r,du(from,f.d)/252)},0)}
+ function solve(price,from,list,k){var lo=-.9,hi=10;need(price>0&&price<=pv(lo,from,list,k)&&price>=pv(hi,from,list,k),'Não há taxa possível para esse PU. Confira o valor.');for(var i=0;i<100;i++){var md=(lo+hi)/2;if(pv(md,from,list,k)>price)lo=md;else hi=md}return(lo+hi)/2}
+ var yc,puc,ym_,pum;
+ if(v.mc==='Taxa'){yc=v.tc/100;puc=pv(yc,v.compra,fl,1)}else{puc=v.puc;yc=solve(puc,v.compra,fl,1)}
+ if(v.ms==='Taxa'){ym_=v.ts/100;pum=pv(ym_,v.saida,rest,fat)}else{pum=v.pus;ym_=solve(pum,v.saida,rest,fat)}
+ need(isFinite(yc)&&isFinite(ym_),'Preencha a taxa ou o PU.');
+ var pucur=pv(yc,v.saida,rest,fat),rec=fl.filter(function(f){return f.d<=v.saida}).reduce(function(s,f){return s+f.cf*q},0),dias=v.saida-v.compra,isento=v.isento==='Sim';
+ var liq=pum*q-(isento?0:Math.max(0,pum-puc)*q*imp(dias));
+ var mac=rest.reduce(function(s,f){return s+du(v.saida,f.d)/252*f.cf*fat/Math.pow(1+ym_,du(v.saida,f.d)/252)},0)/pv(ym_,v.saida,rest,fat);
+ return{v:v,fl:fl,rest:rest,fat:fat,pv:pv,yc:yc,puc:puc,ym:ym_,pum:pum,pucur:pucur,rec:rec,liq:liq,mac:mac,mod:mac/(1+ym_),q:q,isento:isento}
+}
+
+var MOD={
+ 'CDB x LCI':['cl',function(){var v=V('cl');need(v.v>0&&v.d>0&&v.d<9000,'Preencha valor e prazo.');var cdi=v.cdi/100,n=du(HOJE,HOJE+Math.round(v.d));need(n>0,'O prazo não tem dia útil.');
+  var lci=v.v*(Math.pow(1+daily(cdi)*v.lci/100,n)-1),br_=v.v*(Math.pow(1+daily(cdi)*v.cdb/100,n)-1),fI=br_*iof(v.d),I=(br_-fI)*ir(v.d),cdb=br_-fI-I;
+  var eq=(Math.pow(1+lci/v.v/((1-iof(v.d))*(1-ir(v.d))),1/n)-1)/daily(cdi);
+  return dl([['Dias úteis no prazo',n],['LCI/LCA líquido',R(lci)],['CDB bruto',R(br_)],['IOF do CDB',R(fI)],['IR do CDB',R(I)],['CDB líquido',R(cdb)],['Melhor opção',lci>cdb?'LCI/LCA':'CDB'],['Para empatar, o CDB precisa pagar',P_(eq)+' do CDI']])+msg('Em '+v.d+' dias, com '+R(v.v)+' aplicados: LCI/LCA a '+nf(v.lci,0)+'% do CDI rende '+R(lci)+' líquidos e CDB a '+nf(v.cdb,0)+'% do CDI rende '+R(cdb)+'. Simulação; as taxas podem mudar.')}],
+ 'Indexadores':['ix',function(){var v=V('ix');need(v.v>0&&v.d>0&&v.d<9000,'Preencha valor e prazo.');var n=du(HOJE,HOJE+Math.round(v.d));need(n>0,'O prazo não tem dia útil.');
+  var rows=INDS.map(function(ind,i){var t=[v.t1,v.t2,v.t3,v.t4][i]/100,a=annual(ind,t,v.cdi/100,v.ipca/100),g=v.v*(Math.pow(1+a,n/252)-1),I=g*imp(v.d),l=v.v+g-I;return{n:ind,a:a,i:I,l:l,la:Math.pow(l/v.v,252/n)-1}});
+  var best=rows.reduce(function(a,b){return b.l>a.l?b:a});
+  return table(['Indexador','Bruta ao ano','IR e IOF','Líquido','Líquida ao ano'],rows.map(function(r){return[r.n,P_(r.a),R(r.i),R(r.l),P_(r.la)]}))+msg('Melhor líquido: '+best.n+', com '+R(best.l)+' no vencimento, em cenário constante.')+note('Produtos com IR. '+n+' dias úteis no prazo.')}],
+ 'Come-cotas':['cc',function(){var v=V('cc'),r=v.r/100,n=v.n;need(v.v>0&&n>0&&r>-1,'Preencha valor, rentabilidade e prazo.');var curto=v.tipo==='Curto prazo',cc=curto?.2:.15,d=n*182.5,fin=d<=180?.225:curto?.2:ir(d);
+  var g=v.v*(Math.pow(1+(Math.sqrt(1+r)-1)*(1-cc),n)-1)/(1-cc),liq=v.v+g*(1-fin),sem=v.v+v.v*(Math.pow(1+r,n/2)-1)*(1-fin);
+  return dl([['Alíquota do come-cotas',P_(cc,1)],['Alíquota final',P_(fin,1)],['Rendimento bruto acumulado',R(g)],['IR antecipado',R(g*cc)],['IR complementar no resgate',R(g*(fin-cc))],['Líquido no resgate',R(liq)],['Sem come-cotas',R(sem)],['Custo do come-cotas',R(sem-liq)]])+msg('Em '+n+' semestres, '+R(v.v)+' viram cerca de '+R(liq)+' líquidos. Sem come-cotas, seriam '+R(sem)+'. Simulação com rentabilidade constante.')+note('Rentabilidade constante e semestres cheios.')}],
+ 'Mercado x Curva':['mc',function(){var p=papel(),v=p.v,q=p.q;
+  var cen=[-2,-1,0,1,2].map(function(s){var t=p.ym+s/100,pu=p.pv(t,v.saida,p.rest,p.fat);return[(s>0?'+':'')+s+' p.p.',P_(t),R(pu),R(pu*q),R((pu-p.pum)*q)]});
+  var fluxo=p.fl.map(function(f){var br_=f.cf*q,I=p.isento?0:Math.max(0,br_-(f.last?q*p.puc:0))*ir(f.d-v.compra);return[br(f.d),f.d<=v.saida?'Recebido':'A receber',R(br_),R(I),R(br_-I)]});
+  return dl([['Taxa de compra (curva)',P_(p.yc)],['PU de compra',R(p.puc)],['Taxa de saída (mercado)',P_(p.ym)],['PU a mercado',R(p.pum)],['PU na curva',R(p.pucur)],['Mercado menos curva (posição)',R((p.pum-p.pucur)*q)],['Juros já recebidos (bruto)',R(p.rec)],['Rentabilidade na curva',P_((p.pucur*q+p.rec)/(p.puc*q)-1)],['Rentabilidade a mercado',P_((p.pum*q+p.rec)/(p.puc*q)-1)],['Líquido se vender na saída',R(p.liq)],['Duration de Macaulay (anos)',nf(p.mac)],['Duration modificada',nf(p.mod)]])
+  +msg('Seu papel vale '+R(p.pum*q)+' a mercado e '+R(p.pucur*q)+' na curva (brutos). A taxa de saída é de '+P_(p.ym)+' ao ano. Vendendo, o líquido estimado é '+R(p.liq)+'.')
+  +'<h3>Cenários de taxa</h3>'+table(['Choque','Taxa','PU','Posição','Variação'],cen)+'<h3>Fluxo de pagamentos</h3>'+table(['Data','Situação','Bruto','IR','Líquido'],fluxo)
+  +note('Informe o PU cheio, com os juros acumulados. Dias úteis/252. Cupom fixo por período; sem amortização.')}],
+ 'Troca de ativos':['tr',function(){var p=papel(),v=p.v,t=V('tr'),n=t.n/100,T=du(v.saida,v.venc)/252,S=p.liq,q=p.q;need(T>0&&isFinite(n),'Preencha a taxa do novo papel.');
+  var kv=p.pum*q*Math.pow(1+p.ym,T),keep=kv-(p.isento?0:Math.max(0,kv-p.puc*q)*ir(v.venc-v.compra)),a=t.is==='Sim'?0:ir(v.venc-v.saida),sv=S*Math.pow(1+n,T),sw=sv-(sv-S)*a,min=Math.pow((keep-a*S)/(1-a)/S,1/T)-1;
+  var rec=n>p.ym?Math.log(p.pum*q/S)/Math.log((1+n)/(1+p.ym)):NaN,recT=n<=p.ym?'Não recupera':rec>T?'Após o vencimento':nf(rec)+' anos';
+  return dl([['Líquido obtido vendendo hoje',R(S)],['Taxa de mercado do papel atual',P_(p.ym)],['Anos até o vencimento',nf(T)],['Manter: líquido no vencimento',R(keep)],['Trocar: líquido na mesma data',R(sw)],['Trocar menos manter',R(sw-keep)],['Conclusão',sw>keep?'Trocar rende mais':'Manter rende mais'],['Taxa mínima para empatar',P_(min)],['Tempo para recuperar o custo da venda',recT]])
+  +msg('Mantendo o papel, o líquido estimado no vencimento é '+R(keep)+'. Trocando para '+P_(n)+' ao ano, '+R(sw)+'. Vale considerar também o risco do novo emissor.')+note('Usa o papel da aba Mercado x Curva. Compare o mesmo indexador; os juros são reinvestidos à taxa de cada cenário.')}],
+ 'Metas':['me',function(){var v=V('me'),r=v.r/100,n=v.anos,i=Math.pow(1+r,1/12)-1;need(n>0,'Preencha o prazo.');var ap=r>0?Math.max(0,(v.meta-v.tem*Math.pow(1+r,n))*i/(Math.pow(1+r,n)-1)):Math.max(0,(v.meta-v.tem)/(n*12)),cap=v.renda/(Math.pow(1+v.rr/100,1/12)-1);
+  return'<h3>Quanto aportar</h3>'+dl([['Aporte mensal necessário',R(ap)]])+msg('Para chegar a '+R(v.meta)+' em '+n+' anos, o aporte estimado é de '+R(ap)+' por mês.')+'<h3>Renda mensal</h3>'+dl([['Capital necessário',R(cap)]])+msg('Para uma renda de '+R(v.renda)+' por mês sem consumir o principal, o capital estimado é '+R(cap)+'.')}],
+ 'PGBL':['pg',function(){var v=V('pg'),lim=v.renda*.12,f=Math.max(0,lim-v.ja),b=f*v.al/100;return dl([['Limite dedutível (12%)',R(lim)],['Falta aportar',R(f)],['Benefício estimado com o que falta',R(b)]])+msg('Aportando mais '+R(f)+' em PGBL até o fim do ano, o benefício estimado no IR é de '+R(b)+'. O imposto é adiado e cobrado no resgate.')+note('Só para declaração completa e contribuinte da previdência oficial.')}],
+ 'Conversor':['cv',function(){var v=V('cv'),c=v.cdi/100,d=daily(c);return dl([['Ao ano → ao mês',P_(Math.pow(1+v.aa/100,1/12)-1,4)],['Ao ano → ao semestre',P_(Math.sqrt(1+v.aa/100)-1)],['Ao ano → ao dia útil',P_(Math.pow(1+v.aa/100,1/252)-1,4)],['Ao mês → ao ano',P_(Math.pow(1+v.am/100,12)-1)],['Prefixado → % do CDI',P_((Math.pow(1+v.pre/100,1/252)-1)/d)],['% do CDI → ao ano',P_(Math.pow(1+d*v.pc/100,252)-1)],['CDI + → % do CDI',P_((Math.pow((1+c)*(1+v.cm/100),1/252)-1)/d)],['IPCA + → nominal ao ano',P_((1+v.ipca/100)*(1+v.im/100)-1)]])}]
+};
+
+/* carteira, calendário, FGC e resumo */
+var PROD=['CDB','LC','LCI','LCA','CRI','CRA','Debênture','Debênture incentivada','Tesouro'];
+var EX=[['Banco Exemplo A','CDB','% do CDI','110','200.000','2025-12-10','2027-12-10','No vencimento'],['Banco Exemplo A','LCI','% do CDI','92','90.000','2026-03-16','2027-03-16','No vencimento'],['Banco Exemplo B','CDB','Prefixado','13,5','100.000','2026-06-15','2029-06-15','Semestral'],['Securitizadora C','CRI','IPCA +','7','80.000','2026-02-18','2031-02-18','Mensal'],['Tesouro Nacional','Tesouro','Prefixado','13','50.000','2026-01-05','2029-01-01','No vencimento']];
+var pos=ls('calc-carteira')||EX.map(function(r){return r.slice()});
+function carteiraForm(){var H=['Emissor','Produto','Indexador','Taxa','Valor','Aplicação','Vencimento','Juros',''];
+ return table(H,pos.map(function(r,i){return r.map(function(c,j){var o=j===1?PROD:j===2?INDS:j===7?PAG:null,a='data-p="'+i+'.'+j+'" aria-label="'+H[j]+'"';
+  return o?'<select '+a+'>'+o.map(function(x){return'<option'+(x===c?' selected':'')+'>'+x+'</option>'}).join('')+'</select>':'<input '+a+' type="'+(j===5||j===6?'date':'text')+'" value="'+esc(c)+'">'}).concat('<button type="button" data-del="'+i+'">Excluir</button>')}))+'<p><button type="button" id="add">Adicionar posição</button> <button type="button" id="zerar">Esvaziar carteira</button></p>'}
+function carteiraCalc(){
+ var g=V('ct'),cdi=g.cdi/100,ipca=g.ipca/100,ruins=0;
+ var L=pos.map(function(r){var E=num(r[4]),t=num(r[3])/100,b=dn(r[5]),m=dn(r[6]);if(!(E>0&&isFinite(t)&&okDate(b)&&okDate(m)&&m>b)){ruins++;return null}
+  var i=annual(r[2],t,cdi,ipca),K=MESES[r[7]],trib=['LCI','LCA','CRI','CRA','Debênture incentivada'].indexOf(r[1])<0,br_=K?E:E*Math.pow(1+i,du(b,m)/252);
+  return{em:r[0].trim()||'Sem nome',prod:r[1],ind:r[2],E:E,b:b,m:m,K:K,trib:trib,fgc:['CDB','LC','LCI','LCA'].indexOf(r[1])>=0,hoje:m<=HOJE?0:K?E:E*Math.pow(1+i,du(b,Math.max(b,HOJE))/252),cup:K?E*(Math.pow(1+i,K/12)-1):0,bruto:br_,fim:K?E:br_-(trib?(br_-E)*ir(m-b):0)}}).filter(Boolean);
+ var ativos=L.filter(function(p){return p.hoje>0}),h=parts(HOJE),cal=[],r12=0;
+ for(var k=0;k<60;k++){var d0=Date.UTC(h.y,h.m-1+k,1)/864e5,mm=ym(d0),j=0,pr=0;L.forEach(function(p){var dif=ym(p.m)-mm;if(p.K&&dif>=0&&dif%p.K===0&&mm>ym(p.b))j+=p.cup*(1-(p.trib?ir(d0-p.b):0));if(dif===0)pr+=p.fim});if(k<12)r12+=j+pr;if(j+pr>0){var q=parts(d0);cal.push([('0'+q.m).slice(-2)+'/'+q.y,R(j),R(pr),R(j+pr)])}}
+ var tot=ativos.reduce(function(s,p){return s+p.hoje},0),apl=ativos.reduce(function(s,p){return s+p.E},0),em={},cob=0;
+ ativos.forEach(function(p){if(!p.fgc)return;var k=p.em.toLowerCase();em[k]=em[k]||{n:p.em,h:0,v:0};em[k].h+=p.hoje;em[k].v+=p.bruto;cob+=p.hoje});
+ var alerta=false,fgc=Object.keys(em).map(function(k){var e=em[k],s=e.h>250000?'Acima do limite':e.v>250000?'Vai passar até o vencimento':'Dentro';if(s!=='Dentro')alerta=true;return[esc(e.n),R(e.h),R(e.v),R(Math.max(0,e.h-250000)),s==='Dentro'?s:'<span class="warn">'+s+'</span>']});
+ var prox=ativos.slice().sort(function(a,b){return a.m-b.m})[0];
+ var dist=INDS.map(function(n){var s=ativos.filter(function(p){return p.ind===n}).reduce(function(s,p){return s+p.hoje},0);return[n,R(s),P_(tot?s/tot:0,1)]});
+ var aviso=alerta?'Há emissor acima (ou que vai passar) do limite do FGC.':cob>1e6?'Total coberto acima do teto global do FGC.':'Produtos cobertos dentro dos limites.';
+ return(ruins?'<p class="err">'+ruins+' posição(ões) incompleta(s) ficaram fora do cálculo.</p>':'')+'<h2>Resumo: '+esc(g.cli)+'</h2>'+dl([['Aplicado em posições ativas',R(apl)],['Valor estimado hoje',R(tot)],['Posições ativas',ativos.length],['A receber em 12 meses (líquido)',R(r12)],['Próximo vencimento',prox?br(prox.m)+' ('+esc(prox.em)+')':'—']])
+  +msg('Olá! Sua carteira de renda fixa está estimada em '+R(tot)+'. Nos próximos 12 meses, a previsão é receber '+R(r12)+' líquidos entre juros e vencimentos.'+(prox?' O próximo vencimento é em '+br(prox.m)+' ('+prox.em+').':''))
+  +'<h3>Distribuição</h3>'+table(['Indexador','Valor hoje','Peso'],dist)
+  +'<h3>Alerta de FGC</h3><p'+(alerta||cob>1e6?' class="warn"':'')+'>'+aviso+'</p>'+table(['Emissor','Hoje','No vencimento','Excede hoje','Situação'],fgc)
+  +note('R$ 250 mil por conglomerado e R$ 1 milhão a cada 4 anos. Cobre CDB, LC, LCI e LCA. Use o mesmo nome para o mesmo conglomerado.')
+  +'<h3>Calendário (60 meses)</h3>'+table(['Mês','Juros','Principal','Total'],cal)+note('Líquido estimado. Em papéis com cupom, o valor de hoje não soma juros acumulados e o IPCA entra junto nos juros.')}
+
+var tabs=Object.keys(MOD);tabs.splice(5,0,'Carteira');
+var atual=ls('calc-aba');if(tabs.indexOf(atual)<0)atual=tabs[0];
+function result(){var el=$('out');try{el.innerHTML=atual==='Carteira'?carteiraCalc():'<h2>Resultado</h2>'+MOD[atual][1]()}catch(e){el.innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+function render(){
+ $('tabs').innerHTML=tabs.map(function(t){return'<button type="button" data-tab="'+t+'" aria-selected="'+(t===atual)+'">'+t+'</button>'}).join('');
+ $('view').innerHTML=atual==='Carteira'?'<section class="card"><h2>Carteira</h2>'+fields('ct')+carteiraForm()+'</section><section class="card" id="out" aria-live="polite"></section>'
+  :'<div class="grid"><section class="card"><h2>'+atual+'</h2>'+fields(MOD[atual][0])+'</section><section class="card" id="out" aria-live="polite"></section></div>';
+ result()}
+function input(e){var t=e.target;if(t.dataset.k){saved[t.dataset.k]=t.value;ls('calc-dados',saved)}else if(t.dataset.p){var a=t.dataset.p.split('.');pos[a[0]][a[1]]=t.value;ls('calc-carteira',pos)}else return;result()}
+document.addEventListener('input',input);document.addEventListener('change',input);
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){atual=t.dataset.tab;ls('calc-aba',atual);render()}
+ else if(t.classList.contains('copy')){var ok=function(){t.textContent='Copiado'};if(navigator.clipboard)navigator.clipboard.writeText(t.dataset.t).then(ok,function(){t.textContent='Selecione e copie o texto acima'})}
+ else if(t.id==='add'){pos.push(['','CDB','% do CDI','100','',iso(HOJE),iso(edate(HOJE,12)),'No vencimento']);ls('calc-carteira',pos);render()}
+ else if(t.dataset.del){pos.splice(+t.dataset.del,1);ls('calc-carteira',pos);render()}
+ else if(t.id==='zerar'){if(confirm('Apagar todas as posições?')){pos=[];ls('calc-carteira',pos);render()}}
+ else if(t.id==='tema'){mode=mode==='dark'?'light':'dark';document.documentElement.dataset.mode=mode;ls('calc-tema',mode)}
+ else if(t.id==='limpar'){if(confirm('Apagar tudo o que foi digitado neste navegador?')){['calc-dados','calc-carteira','calc-aba'].forEach(function(k){ls(k,null)});location.reload()}}
+});
+render();
+})();
+</script>
+</body>
+</html>
