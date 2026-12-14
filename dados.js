@@ -1,21 +1,15 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-14',
-  updatedAt: '14/12/2026 às 14:11',
-  asOfLabel: 'Parcial de segunda-feira, 14/12/2026: Ibovespa e dólar por volta das 11h30, Nova York por volta do meio-dia, PTAX de fechamento; IFIX, DIs e Tesouro são do início da manhã. Seguem de 11/12: máxima, mínima, volume, mês e ano do Ibovespa, máxima do IFIX e destaques de FIIs',
+  updatedAt: '14/12/2026 às 18:52',
+  asOfLabel: 'Fechamento de segunda-feira, 14/12/2026. Seguem anteriores os DIs (parcial das 9h32) e o Tesouro Direto (9h56) de 14/12, e o desempenho do Ibovespa no mês e no ano, de 11/12',
   src: {
-    exame: { n: 'BPMoney (Ibovespa e dólar comercial por volta das 11h30 de 14/12/2026)', u: 'https://bpmoney.com.br/economia/dolar-sobe-ibovespa-cai-g20-pacote-fiscal/' },
-    canal: { n: 'TradeMap (altas e baixas do Ibovespa às 10h19 de 14/12). Máxima, mínima, volume, mês e ano: Canal Rural, fechamento de 11/12', u: 'https://trademap.com.br/noticias/news-8708485' },
-    ny: { n: 'Around Prague (Nova York e VIX, manhã de 14/12) e Yahoo Finance (Treasuries, manhã de 14/12). Outros: nx1 (DXY 10h40), Invezz (Brent e WTI 10h59), Euronews (EUR/USD), Revista Fórum (bitcoin 10h13), InfoMoney (minério), Investing.com (ouro)', u: 'https://aroundprague.cz/en/news/us/stock-market-today-dow-edges-up-91-points-nasdaq-gains-1-as-oracle-rallies' },
+    exame: { n: 'Money Times (Ibovespa, dólar e DXY, fechamento de 14/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-fecha-em-queda-de-098-com-pressao-de-vale-vale3-e-bancos-dolar-sobe-davs/' },
+    canal: { n: 'SpaceMoney (altas e baixas do Ibovespa em 14/12). Máxima, mínima e volume: BPMoney. Mês e ano: InfoMoney, fechamento de 11/12', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-14-12-2026' },
+    ny: { n: 'BPMoney (Nova York, fechamento de 14/12). VIX: Everhint; Treasury 10 anos e euro: Swissinfo; 2 anos: Trading Economics; petróleo: Canal Rural; ouro: Tribuna do Sertão; minério: InfoMoney; bitcoin: Jovem Pan', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-ny-fecham-queda-cautela-tecnologia/' },
     ptax: { n: 'Piranot (PTAX de venda, fechamento de 14/12/2026)', u: 'https://www.piranot.com.br/2026/12/14/noticias/economia/dolar-ptax-fecha-em-r-57686-nesta-segunda-feira-14-12-2026-veja-a/' },
     di14: { n: 'InfoMoney (DIs às 9h32 de 14/12/2026; anterior = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
     dxy14: { n: 'InfoMoney (minério de ferro, 14/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
-    eur14: { n: 'Euronews (EUR/USD antes da abertura europeia, 14/12/2026)', u: 'https://www.euronews.com/2026/12/14/european-stocks-edge-higher-as-oil-rebounds-from-four-month-lows' },
-    btc14: { n: 'Revista Fórum (bitcoin às 10h13, variação em 24h, 14/12/2026)', u: 'https://revistaforum.com.br/economia/bitcoin-hoje-manha-14-12-2026' },
-    ouro14: { n: 'Investing.com (ouro, contrato fevereiro na Comex, 14/12/2026)', u: 'https://pt.investing.com/news/commodities-news/futuros-do-ouro-em-baixa-durante-a-sessao-europeia-1072875' },
-    ust14: { n: 'Yahoo Finance (Treasuries, manhã de 14/12/2026)', u: 'https://finance.yahoo.com/economy/policy/articles/u-two-10-yield-spread-095000016.html' },
-    nx14: { n: 'nx1 (DXY às 10h40 de 14/12/2026)', u: 'https://nx1.com.br/2026/12/14/dolar-sobe-a-r-577-com-g20-no-radar-e-ibovespa-recua/' },
-    oil14: { n: 'Invezz (Brent e WTI às 10h59 de Brasília, 14/12/2026)', u: 'https://invezz.com/news/2026/12/14/oil-price-today-opec-cuts-2026-demand-growth-saudi-output-falls/' },
     focus: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
     focus2: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
     focus3: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
@@ -23,8 +17,16 @@ var MKT = {
     ipca: { n: 'IBGE (IPCA de novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
     ipcaAno: { n: 'IBGE (IPCA acumulado no ano até novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
     tesouro: { n: 'InvestNews (Tesouro Direto, 9h56 de 14/12/2026)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-pacote-fiscal-14122026/' },
-    fii: { n: 'BPMoney (IFIX e mínima às 10h19 de 14/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-cai-com-vale-e-alta-das-projecoes-de-inflacao-dolar-sobe-a-r-577/' },
-    fii2: { n: 'FIIs.com.br (destaques, máxima e abertura de 11/12). Faixa de 52 semanas: Status Invest, 25/11', u: 'https://fiis.com.br/noticias/ifix-queda-segunda-semana-consecutiva-dezembro-2026/' },
+    fii: { n: 'FIIs.com.br (IFIX e destaques, fechamento de 14/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-fundos-imobiliarios-14-12-2026/' },
+    fii2: { n: 'Suno (IFIX, fechamento de 14/12/2026)', u: 'https://www.suno.com.br/noticias/ifix-fecha-segunda-feira-3507-pontos/' },
+    ibovdia: { n: 'BPMoney (máxima, mínima e volume do Ibovespa, 14/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-098-fecha-163-mil-pontos-dolar-sobe/' },
+    ibovmes: { n: 'InfoMoney (Ibovespa no mês e no ano, fechamento de 11/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
+    vix14: { n: 'Everhint (VIX, fechamento de 14/12/2026)', u: 'https://www.everhint.com/market-snapshot-daily-wrap-dec-14-2026/' },
+    mkt14: { n: 'Swissinfo (Treasury 10 anos e EUR/USD, 14/12/2026)', u: 'https://swissinfo.ch/eng/stocks-end-day-lower-with-oracle-report-in-focus:-markets-wrap/92535621' },
+    ust2: { n: 'Trading Economics (Treasury 2 anos, 14/12/2026)', u: 'https://tradingeconomics.com/united-states/2-year-note-yield' },
+    oil14: { n: 'Canal Rural (Brent e WTI, fechamento de 14/12/2026)', u: 'https://www.canalrural.com.br/economia/petroleo-fecha-em-alta-com-tensao-no-oriente-medio-e-revisao-da-opep/' },
+    ouro14: { n: 'Tribuna do Sertão (ouro, fechamento na Comex, 14/12/2026)', u: 'https://tribunadosertao.com.br/geral/2026/12/14/1044443-ouro-fecha-em-queda-com-dolar-forte-diante-de-juros-elevados-nos-eua' },
+    btc14: { n: 'Jovem Pan (bitcoin às 17h55, 14/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-14-12-2026/' },
   },
   juros: {
     selic: { v: 13.75, nota: 'mantida pelo Copom em 9/12', s: 'copom' },
@@ -56,34 +58,34 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,20%', 4196.15, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 164075.00, d: -0.67, pts: -1099.38, ant: 165174.38, max: 166709, min: 164996, mes: -7.39, ano: 2.51, vol: 18.00, s: 'exame', s2: 'canal' },
-    altas: { s: 'canal', v: [['PSSA3', 1.58], ['COGN3', 1.18], ['MBRF3', 0.78]] },
-    baixas: { s: 'canal', v: [['CSNA3', -2.83], ['CSAN3', -2.54], ['VALE3', -2.03]] }
+    ibov: { v: 163550.43, d: -0.98, pts: -1623.95, ant: 165174.38, max: 165145, min: 163294, mes: -7.39, ano: 2.51, vol: 22.50, s: 'exame', s2: 'canal' },
+    altas: { s: 'canal', v: [['MBRF3', 4.14], ['COGN3', 4.12], ['BEEF3', 3.46], ['CSMG3', 2.24], ['RENT3', 2.21]] },
+    baixas: { s: 'canal', v: [['HAPV3', -8.91], ['CSNA3', -4.95], ['BRAV3', -4.62], ['BRAP4', -4.38], ['VALE3', -4.22]] }
   },
   fiis: {
-    ifix: { v: 3499.68, d: -0.20, pts: -6.88, ant: 3506.56, abre: 3544.37, max: 3543.82, min: 3499.68, s52min: 3425.73, s52max: 3997.00, s: 'fii' },
-    altas: [['CACR11', 6.42], ['JSCR11', 2.81]],
-    baixas: [['ARRI11', -4.90], ['VGIR11', -4.70]]
+    ifix: { v: 3507.25, d: 0.02, pts: 0.69, ant: 3506.56, abre: 3507.02, max: 3513.63, min: 3489.95, s52min: 3425.73, s52max: 3997.00, s: 'fii' },
+    altas: [['TRBL11', 2.83], ['AJFI11', 2.67]],
+    baixas: [['CCME11', -3.48], ['MCCI11', -3.29]]
   },
   cambio: {
-    usd: { v: 5.7744, d: 0.42, nota: 'parcial por volta das 11h30 de 14/12', s: 'exame' },
+    usd: { v: 5.7739, d: 0.41, nota: 'fechamento de 14/12', s: 'exame' },
     ptax: { v: 5.7686, nota: 'venda, fechamento de 14/12', s: 'ptax' },
-    eurusd: { v: 1.0766, d: -0.13, s: 'eur14' },
-    dxy: { v: 105.82, d: 0.29, s: 'nx14' },
-    btc: { v: 46763, d: -2.04, s: 'btc14' },
+    eurusd: { v: 1.0742, d: -0.40, s: 'mkt14' },
+    dxy: { v: 105.93, d: 0.42, s: 'exame' },
+    btc: { v: 46513, d: -2.25, s: 'btc14' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7110.70, d: 0.63, s: 'ny' },
-    ndq: { n: 'Nasdaq', v: 23830.94, d: 1.03, s: 'ny' },
-    dji: { n: 'Dow Jones', v: 49085.04, d: 0.19, s: 'ny' },
-    vix: { n: 'VIX', v: 22.51, dp: -3.18, s: 'ny' },
-    t10: { n: 'Treasury 10 anos', v: 4.874, bp: -1, s: 'ust14' },
-    t2: { n: 'Treasury 2 anos', v: 4.753, bp: 1, s: 'ust14' }
+    spx: { n: 'S&P 500', v: 6984.58, d: -1.15, s: 'ny' },
+    ndq: { n: 'Nasdaq', v: 23308.75, d: -1.18, s: 'ny' },
+    dji: { n: 'Dow Jones', v: 48499.55, d: -1.01, s: 'ny' },
+    vix: { n: 'VIX', v: 24.72, dp: 6.32, s: 'vix14' },
+    t10: { n: 'Treasury 10 anos', v: 4.850, bp: -5, s: 'mkt14' },
+    t2: { n: 'Treasury 2 anos', v: 4.730, bp: -3, s: 'ust2' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 85.47, d: 0.80, u: 'US$/barril, 10h59 de 14/12', s: 'oil14' },
-    wti: { n: 'Petróleo WTI', v: 77.83, d: 0.80, u: 'US$/barril, 10h59 de 14/12', s: 'oil14' },
-    ouro: { n: 'Ouro', v: 3723.25, d: -0.55, u: 'US$/onça, futuro na Comex, manhã de 14/12', s: 'ouro14' },
+    brent: { n: 'Petróleo Brent', v: 84.78, d: 0.01, u: 'US$/barril, fechamento de 14/12', s: 'oil14' },
+    wti: { n: 'Petróleo WTI', v: 77.52, d: 0.41, u: 'US$/barril, fechamento de 14/12', s: 'oil14' },
+    ouro: { n: 'Ouro', v: 3689.60, d: -1.45, u: 'US$/onça, fechamento na Comex em 14/12', s: 'ouro14' },
     minerio: { n: 'Minério de ferro', v: 92.68, d: -3.05, u: 'US$/t em Dalian, fechamento de 14/12', s: 'dxy14' }
   }
 };
