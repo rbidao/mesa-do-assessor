@@ -1,14 +1,15 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-14',
-  updatedAt: '14/12/2026 às 18:52',
-  asOfLabel: 'Fechamento de segunda-feira, 14/12/2026. Seguem anteriores os DIs (parcial das 9h32) e o Tesouro Direto (9h56) de 14/12, e o desempenho do Ibovespa no mês e no ano, de 11/12',
+  updatedAt: '15/12/2026 às 08:12',
+  asOfLabel: 'Fechamento de segunda-feira, 14/12/2026 (pregão ainda não abriu hoje). Segue anterior o DI jan/33 (parcial das 9h32 de 14/12) e o Tesouro Direto (9h56 de 14/12)',
   src: {
     exame: { n: 'Money Times (Ibovespa, dólar e DXY, fechamento de 14/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-fecha-em-queda-de-098-com-pressao-de-vale-vale3-e-bancos-dolar-sobe-davs/' },
     canal: { n: 'SpaceMoney (altas e baixas do Ibovespa em 14/12). Máxima, mínima e volume: BPMoney. Mês e ano: InfoMoney, fechamento de 11/12', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-14-12-2026' },
     ny: { n: 'BPMoney (Nova York, fechamento de 14/12). VIX: Everhint; Treasury 10 anos e euro: Swissinfo; 2 anos: Trading Economics; petróleo: Canal Rural; ouro: Tribuna do Sertão; minério: InfoMoney; bitcoin: Jovem Pan', u: 'https://bpmoney.com.br/economia/internacional-economia/bolsas-ny-fecham-queda-cautela-tecnologia/' },
     ptax: { n: 'Piranot (PTAX de venda, fechamento de 14/12/2026)', u: 'https://www.piranot.com.br/2026/12/14/noticias/economia/dolar-ptax-fecha-em-r-57686-nesta-segunda-feira-14-12-2026-veja-a/' },
-    di14: { n: 'InfoMoney (DIs às 9h32 de 14/12/2026; anterior = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
+    di14: { n: 'InfoMoney (DI jan/33 às 9h32 de 14/12/2026; anterior = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
+    di14f: { n: 'InfoMoney/Reuters (DIs jan/28, jan/29, jan/31 e jan/35, fechamento de 14/12/2026 e ajuste anterior)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-caem-em-dia-de-agenda-esvaziada-e-recuo-dos-rendimentos-dos-treasuries/' },
     dxy14: { n: 'InfoMoney (minério de ferro, 14/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
     focus: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
     focus2: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
@@ -20,7 +21,7 @@ var MKT = {
     fii: { n: 'FIIs.com.br (IFIX e destaques, fechamento de 14/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-fundos-imobiliarios-14-12-2026/' },
     fii2: { n: 'Suno (IFIX, fechamento de 14/12/2026)', u: 'https://www.suno.com.br/noticias/ifix-fecha-segunda-feira-3507-pontos/' },
     ibovdia: { n: 'BPMoney (máxima, mínima e volume do Ibovespa, 14/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-098-fecha-163-mil-pontos-dolar-sobe/' },
-    ibovmes: { n: 'InfoMoney (Ibovespa no mês e no ano, fechamento de 11/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-14122026/' },
+    ibovmes: { n: 'Suno (Ibovespa no mês e no ano, fechamento de 14/12/2026)', u: 'https://www.suno.com.br/noticias/ibovespa-hoje-14-dezembro-queda-vale/' },
     vix14: { n: 'Everhint (VIX, fechamento de 14/12/2026)', u: 'https://www.everhint.com/market-snapshot-daily-wrap-dec-14-2026/' },
     mkt14: { n: 'Swissinfo (Treasury 10 anos e EUR/USD, 14/12/2026)', u: 'https://swissinfo.ch/eng/stocks-end-day-lower-with-oracle-report-in-focus:-markets-wrap/92535621' },
     ust2: { n: 'Trading Economics (Treasury 2 anos, 14/12/2026)', u: 'https://tradingeconomics.com/united-states/2-year-note-yield' },
@@ -42,8 +43,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.70, a27ant: 0.71, u: '%' }
     ] },
-  di: { s: 'di14', s2: 'di14', fech: '14/12, parcial das 9h32', ant: 'fechamento de 11/12',
-    v: [ ['jan/28', 13.720, 13.680], ['jan/29', 13.780, 13.720], ['jan/31', 14.090, 14.030], ['jan/33', 14.280, 14.225], ['jan/35', 14.340, 14.280] ] },
+  di: { s: 'di14f', s2: 'di14', fech: '14/12, fechamento (jan/33: parcial das 9h32)', ant: 'ajuste de 11/12',
+    v: [ ['jan/28', 13.595, 13.688], ['jan/29', 13.630, 13.750], ['jan/31', 13.935, 14.088], ['jan/33', 14.280, 14.225], ['jan/35', 14.180, 14.343] ] },
   tesouro: { s: 'tesouro', data: '14/12/2026 (9h56)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1096%', 20417.59, '01/03/2031'],
@@ -58,7 +59,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,20%', 4196.15, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 163550.43, d: -0.98, pts: -1623.95, ant: 165174.38, max: 165145, min: 163294, mes: -7.39, ano: 2.51, vol: 22.50, s: 'exame', s2: 'canal' },
+    ibov: { v: 163550.43, d: -0.98, pts: -1623.95, ant: 165174.38, max: 165145, min: 163294, mes: -8.30, ano: 1.51, vol: 22.50, s: 'exame', s2: 'canal' },
     altas: { s: 'canal', v: [['MBRF3', 4.14], ['COGN3', 4.12], ['BEEF3', 3.46], ['CSMG3', 2.24], ['RENT3', 2.21]] },
     baixas: { s: 'canal', v: [['HAPV3', -8.91], ['CSNA3', -4.95], ['BRAV3', -4.62], ['BRAP4', -4.38], ['VALE3', -4.22]] }
   },
