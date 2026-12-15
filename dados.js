@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-14',
-  updatedAt: '15/12/2026 às 08:12',
-  asOfLabel: 'Fechamento de segunda-feira, 14/12/2026 (pregão ainda não abriu hoje). Segue anterior o DI jan/33 (parcial das 9h32 de 14/12) e o Tesouro Direto (9h56 de 14/12)',
+  asOf: '2026-12-15',
+  updatedAt: '15/12/2026 às 11:10',
+  asOfLabel: 'Parcial de terça-feira, 15/12/2026, por volta das 10h20 (pregão em andamento). Ibovespa e dólar: parcial das 10h22; DIs: parcial das 9h13. Seguem com data anterior (fechamento de 14/12): máxima, mínima, volume, mês e ano do Ibovespa, altas e baixas, IFIX, mercado global, commodities, bitcoin, euro, DXY, PTAX e Tesouro Direto (9h56 de 14/12)',
   src: {
     exame: { n: 'Money Times (Ibovespa, dólar e DXY, fechamento de 14/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-fecha-em-queda-de-098-com-pressao-de-vale-vale3-e-bancos-dolar-sobe-davs/' },
     canal: { n: 'SpaceMoney (altas e baixas do Ibovespa em 14/12). Máxima, mínima e volume: BPMoney. Mês e ano: InfoMoney, fechamento de 11/12', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-14-12-2026' },
@@ -27,6 +27,8 @@ var MKT = {
     ust2: { n: 'Trading Economics (Treasury 2 anos, 14/12/2026)', u: 'https://tradingeconomics.com/united-states/2-year-note-yield' },
     oil14: { n: 'Canal Rural (Brent e WTI, fechamento de 14/12/2026)', u: 'https://www.canalrural.com.br/economia/petroleo-fecha-em-alta-com-tensao-no-oriente-medio-e-revisao-da-opep/' },
     ouro14: { n: 'Tribuna do Sertão (ouro, fechamento na Comex, 14/12/2026)', u: 'https://tribunadosertao.com.br/geral/2026/12/14/1044443-ouro-fecha-em-queda-com-dolar-forte-diante-de-juros-elevados-nos-eua' },
+    cnn15: { n: 'CNN Brasil (Ibovespa e dólar à vista, parcial das 10h22 de 15/12/2026)', u: 'https://cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-15-dezembro-2026' },
+    di15: { n: 'InfoMoney (DIs jan/28 a jan/35 às 9h13 de 15/12/2026; anterior = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-15122026/' },
     btc14: { n: 'Jovem Pan (bitcoin às 17h55, 14/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-14-12-2026/' },
   },
   juros: {
@@ -43,8 +45,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.70, a27ant: 0.71, u: '%' }
     ] },
-  di: { s: 'di14f', s2: 'di14', fech: '14/12, fechamento (jan/33: parcial das 9h32)', ant: 'ajuste de 11/12',
-    v: [ ['jan/28', 13.595, 13.688], ['jan/29', 13.630, 13.750], ['jan/31', 13.935, 14.088], ['jan/33', 14.280, 14.225], ['jan/35', 14.180, 14.343] ] },
+  di: { s: 'di15', s2: 'di14f', fech: '15/12, parcial das 9h13', ant: 'ajuste de 14/12',
+    v: [ ['jan/28', 13.620, 13.555], ['jan/29', 13.660, 13.575], ['jan/31', 13.965, 13.900], ['jan/33', 14.155, 14.095], ['jan/35', 14.220, 14.180] ] },
   tesouro: { s: 'tesouro', data: '14/12/2026 (9h56)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1096%', 20417.59, '01/03/2031'],
@@ -59,7 +61,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,20%', 4196.15, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 163550.43, d: -0.98, pts: -1623.95, ant: 165174.38, max: 165145, min: 163294, mes: -8.30, ano: 1.51, vol: 22.50, s: 'exame', s2: 'canal' },
+    ibov: { v: 163594.98, d: 0.03, pts: 44.55, ant: 163550.43, max: 165145, min: 163294, mes: -8.30, ano: 1.51, vol: 22.50, s: 'cnn15', s2: 'canal' },
     altas: { s: 'canal', v: [['MBRF3', 4.14], ['COGN3', 4.12], ['BEEF3', 3.46], ['CSMG3', 2.24], ['RENT3', 2.21]] },
     baixas: { s: 'canal', v: [['HAPV3', -8.91], ['CSNA3', -4.95], ['BRAV3', -4.62], ['BRAP4', -4.38], ['VALE3', -4.22]] }
   },
@@ -69,7 +71,7 @@ var MKT = {
     baixas: [['CCME11', -3.48], ['MCCI11', -3.29]]
   },
   cambio: {
-    usd: { v: 5.7739, d: 0.41, nota: 'fechamento de 14/12', s: 'exame' },
+    usd: { v: 5.7871, d: 0.29, nota: 'parcial das 10h22 de 15/12', s: 'cnn15' },
     ptax: { v: 5.7686, nota: 'venda, fechamento de 14/12', s: 'ptax' },
     eurusd: { v: 1.0742, d: -0.40, s: 'mkt14' },
     dxy: { v: 105.93, d: 0.42, s: 'exame' },
