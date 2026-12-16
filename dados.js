@@ -1,9 +1,15 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-15',
-  updatedAt: '16/12/2026 às 08:07',
-  asOfLabel: 'Fechamento de terça-feira, 15/12/2026 (Tesouro Direto: 10h03; bitcoin: 18h). Seguem com dado anterior: minério de ferro (fechamento de 14/12) e DI jan/33 (parcial das 9h13 de 15/12)',
+  asOf: '2026-12-16',
+  updatedAt: '16/12/2026 às 11:07',
+  asOfLabel: 'Parcial de quarta-feira, 16/12/2026, pela manhã (Ibovespa e IFIX por volta das 10h09; dólar às 9h51; DIs às 9h12; Tesouro às 9h43). Seguem de 15/12: máxima, mínima, volume, mês e ano do Ibovespa, altas e baixas, máxima, mínima e abertura do IFIX, PTAX, euro e Nova York (índices, VIX e Treasuries)',
   src: {
+    bp16: { n: 'BPMoney (Ibovespa e IFIX, parcial por volta das 10h09 de 16/12/2026)', u: 'https://bpmoney.com.br/noticias/ibovespa-sobe-com-vale-e-petrobras-dolar-recua-a-r-575' },
+    usd16: { n: 'Times Brasil (dólar à vista às 9h51 de 16/12/2026)', u: 'https://timesbrasil.com.br/mundo/dolar/dolar-cai-ante-o-real-e-contraria-movimento-no-exterior/' },
+    im16: { n: 'InfoMoney (DIs às 9h12, DXY às 9h04, Brent, WTI e minério de ferro às 8h12 de 16/12/2026; taxa anterior dos DIs = taxa menos a variação publicada)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-16122026/' },
+    tes16: { n: 'InvestNews (Tesouro Direto, 9h43 de 16/12/2026)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-renda-longo-16122026/' },
+    btc16: { n: 'Fortune (bitcoin às 8h45 de Brasília em 16/12/2026; variação contra a manhã anterior)', u: 'https://fortune.com/article/price-of-bitcoin-12-16-2026/' },
+    ouro16: { n: 'Yahoo Finance (ouro futuro GC=F, parcial da manhã de 16/12/2026)', u: 'https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-16-110925837.html' },
     exame: { n: 'Estadão Conteúdo/DGABC (dólar, EUR/USD e Ibovespa no mês e no ano, fechamento de 15/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4374566/fechamento-do-mercado-financeiro' },
     canal: { n: 'BPMoney (Ibovespa, volume, altas e baixas em 15/12). Máxima: B3 Bora Investir', u: 'https://bpmoney.com.br/mercado/ibovespa-cai-066-fecha-minima-juros-fiscal/' },
     ny: { n: 'The Company Chronicle (Nova York, VIX e Treasuries, fechamento de 15/12; variação % do VIX calculada sobre 24,61). DXY: The Fed Up Report; petróleo e ouro: Estadão Conteúdo/DGABC; bitcoin: Jovem Pan; minério (14/12): InfoMoney', u: 'https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026' },
@@ -45,37 +51,37 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.70, a27ant: 0.71, u: '%' }
     ] },
-  di: { s: 'di15f', s2: 'di15r', fech: '15/12 (jan/33: parcial das 9h13)', ant: 'ajuste de 14/12',
-    v: [ ['jan/28', 13.605, 13.605], ['jan/29', 13.615, 13.635], ['jan/31', 13.900, 13.940], ['jan/33', 14.155, 14.095], ['jan/35', 14.130, 14.190] ] },
-  tesouro: { s: 'tes15', s2: 'tes15', data: '15/12/2026 (10h03)',
+  di: { s: 'im16', s2: 'im16', fech: 'parcial das 9h12 de 16/12', ant: 'referência anterior',
+    v: [ ['jan/28', 13.625, 13.605], ['jan/29', 13.660, 13.615], ['jan/31', 13.950, 13.900], ['jan/33', 14.150, 14.100], ['jan/35', 14.215, 14.170] ] },
+  tesouro: { s: 'tes16', s2: 'tes16', data: '16/12/2026 (9h43)',
     v: [
-      ['Tesouro Selic 2031', 'Selic + 0,1093%', 20428.31, '01/03/2031'],
-      ['Tesouro Prefixado 2029', '13,74%', 770.62, '01/01/2029'],
-      ['Tesouro Prefixado 2032', '14,20%', 514.02, '01/01/2032'],
-      ['Tesouro Prefixado c/ juros semestrais 2037', '14,34%', 830.01, '01/01/2037'],
-      ['Tesouro IPCA+ 2032', 'IPCA + 7,55%', 3180.27, '15/08/2032'],
-      ['Tesouro IPCA+ 2040', 'IPCA + 7,18%', 1867.65, '15/08/2040'],
-      ['Tesouro IPCA+ 2050', 'IPCA + 7,17%', 940.29, '15/08/2050'],
-      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,38%', 4369.78, '15/05/2037'],
-      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,21%', 4263.54, '15/05/2045'],
-      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,23%', 4182.82, '15/08/2060']
+      ['Tesouro Selic 2031', 'Selic + 0,1085%', 20439.45, '01/03/2031'],
+      ['Tesouro Prefixado 2029', '13,71%', 771.42, '01/01/2029'],
+      ['Tesouro Prefixado 2032', '14,17%', 514.97, '01/01/2032'],
+      ['Tesouro Prefixado c/ juros semestrais 2037', '14,32%', 831.29, '01/01/2037'],
+      ['Tesouro IPCA+ 2032', 'IPCA + 7,56%', 3180.32, '15/08/2032'],
+      ['Tesouro IPCA+ 2040', 'IPCA + 7,19%', 1866.26, '15/08/2040'],
+      ['Tesouro IPCA+ 2050', 'IPCA + 7,22%', 930.52, '15/08/2050'],
+      ['Tesouro IPCA+ c/ juros semestrais 2037', 'IPCA + 7,39%', 4368.99, '15/05/2037'],
+      ['Tesouro IPCA+ c/ juros semestrais 2045', 'IPCA + 7,20%', 4270.11, '15/05/2045'],
+      ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,23%', 4185.03, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 162466, d: -0.66, pts: -1084.77, ant: 163550.43, max: 164703, min: 162466, mes: -8.91, ano: 0.83, vol: 28.10, s: 'ibov15', s2: 'fech15' },
+    ibov: { v: 163404.45, d: 0.58, pts: 938.79, ant: 162465.66, max: 164703, min: 162466, mes: -8.91, ano: 0.83, vol: 28.10, s: 'bp16', s2: 'fech15' },
     altas: { s: 'ibov15', v: [['YDUQ3', 5.34], ['MGLU3', 4.72], ['ASAI3', 3.93], ['CEAB3', 3.21], ['AZZA3', 2.87]] },
     baixas: { s: 'ibov15', v: [['CSNA3', -4.81], ['PRIO3', -3.03], ['FLRY3', -2.82], ['CMIN3', -2.65], ['MOTV3', -2.33]] }
   },
   fiis: {
-    ifix: { v: 3471.20, d: -1.03, pts: -36.05, ant: 3507.25, abre: 3508.60, max: 3509.50, min: 3464.99, s52min: 3425.73, s52max: 3997.00, s: 'fii' },
+    ifix: { v: 3457.00, d: -0.41, pts: -14.20, ant: 3471.20, abre: 3508.60, max: 3509.50, min: 3464.99, s52min: 3425.73, s52max: 3997.00, s: 'bp16' },
     altas: [['SPXS11', 2.29], ['GZIT11', 2.29]],
     baixas: [['VGRI11', -6.53], ['CPTS11', -3.76]]
   },
   cambio: {
-    usd: { v: 5.772, d: -0.03, nota: 'fechamento de 15/12', s: 'fech15' },
+    usd: { v: 5.7543, d: -0.31, nota: 'parcial das 9h51 de 16/12', s: 'usd16' },
     ptax: { v: 5.7868, nota: 'venda, fechamento de 15/12', s: 'ptax' },
     eurusd: { v: 1.0772, d: 0.00, s: 'fech15' },
-    dxy: { v: 105.79, d: -0.12, s: 'dxy15f' },
-    btc: { v: 45353, d: -0.75, s: 'btc15' },
+    dxy: { v: 106.33, d: 0.58, s: 'im16' },
+    btc: { v: 43957, d: -2.93, s: 'btc16' },
   },
   global: {
     spx: { n: 'S&P 500', v: 6893, d: -1.30, s: 'ny15' },
@@ -86,9 +92,9 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.670, bp: -5, s: 'ny15' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 83.17, d: -1.90, u: 'US$/barril, fechamento de 15/12', s: 'oil15f' },
-    wti: { n: 'Petróleo WTI', v: 76.08, d: -1.86, u: 'US$/barril, fechamento de 15/12', s: 'oil15f' },
-    ouro: { n: 'Ouro', v: 3738.10, d: 1.31, u: 'US$/onça, fechamento na Comex em 15/12', s: 'ouro15' },
-    minerio: { n: 'Minério de ferro', v: 92.68, d: -3.05, u: 'US$/t em Dalian, fechamento de 14/12', s: 'min14' }
+    brent: { n: 'Petróleo Brent', v: 84.03, d: 1.03, u: 'US$/barril, parcial das 8h12 de 16/12', s: 'im16' },
+    wti: { n: 'Petróleo WTI', v: 76.77, d: 0.91, u: 'US$/barril, parcial das 8h12 de 16/12', s: 'im16' },
+    ouro: { n: 'Ouro', v: 3680.60, d: -1.54, u: 'US$/onça, futuro, parcial da manhã de 16/12', s: 'ouro16' },
+    minerio: { n: 'Minério de ferro', v: 93.12, d: 0.32, u: 'US$/t em Dalian, fechamento de 16/12', s: 'im16' }
   }
 };
