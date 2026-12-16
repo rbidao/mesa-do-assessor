@@ -1,9 +1,16 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-16',
-  updatedAt: '16/12/2026 às 14:06',
-  asOfLabel: 'Parcial de quarta-feira, 16/12/2026, início da tarde (Ibovespa e máxima às 13h40; IFIX às 11h21; dólar às 11h16; PTAX oficial de hoje; DIs e Tesouro da manhã). Seguem de 15/12: mínima, volume, mês, ano, altas e baixas do Ibovespa, máxima, mínima e abertura do IFIX e Treasury de 2 anos',
+  updatedAt: '16/12/2026 às 18:16',
+  asOfLabel: 'Quarta-feira, 16/12/2026, fim do dia: dólar, PTAX, petróleo e ouro de fechamento; Ibovespa por volta das 17h48, ainda sem confirmação oficial (fontes divergem; máxima e mínima de outra fonte). Parciais de hoje: Nova York e Treasury de 10 anos às 16h48, bitcoin às 18h, IFIX às 11h21, DIs e Tesouro da manhã. Seguem de 15/12: volume, mês, ano, altas e baixas do Ibovespa, máxima, mínima e abertura do IFIX e Treasury de 2 anos',
   src: {
+    ib1748: { n: 'Misto Brasil (Ibovespa em 16/12/2026, matéria das 17h48; pontos calculados sobre o fechamento anterior)', u: 'https://mistobrasil.com/2026/12/16/ibovespa-sobe-099-apos-quatro-quedas-e-dolar-fecha-estavel/' },
+    ibfaixa: { n: 'GPS Brasília (máxima e mínima do Ibovespa em 16/12/2026; essa fonte publicou 164.439 pontos, +1,21%)', u: 'https://gpsbrasilia.com.br/ibovespa-sobe-121-e-dolar-fecha-quase-estavel-a-r-577-com-fiscal-no-radar/' },
+    usdf16: { n: 'BPMoney (dólar à vista, fechamento de 16/12/2026)', u: 'https://bpmoney.com.br/mercado/cambio/dolar-hoje-fecha-estavel-577-16122026/' },
+    sm1648: { n: 'SpaceMoney (S&P 500, Nasdaq, Dow e Treasury 10 anos às 16h48 de 16/12/2026; bp calculado sobre 4,839%)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-16-12-2026/' },
+    btc18: { n: 'Jovem Pan (bitcoin às 18h de 16/12/2026)', u: 'https://jovempan.com.br/economia/bitcoin-hoje-16-12-2026/' },
+    oil16f: { n: 'O Povo/Estadão Conteúdo (Brent e WTI, fechamento de 16/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/16/petroleo-fecha-em-alta-com-ameacas-ao-transporte-maritimo-no-golfo-brent-fica-acima-dos-uss-85.html' },
+    ouro16f: { n: 'O Povo/Estadão Conteúdo (ouro, fechamento na Comex, 16/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/16/ouro-fecha-em-queda-de-2-com-dolar-forte-e-perspectiva-de-juros-mais-altos-pelo-fed.html' },
     im1340: { n: 'InfoMoney (Ibovespa às 13h40, IFIX às 11h21, VIX às 11h34 de 16/12/2026; pontos calculados sobre o fechamento anterior)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-16122026/' },
     usd1116: { n: 'BPMoney (dólar à vista às 11h16 de 16/12/2026)', u: 'https://bpmoney.com.br/mercado/cambio/dolar-cai-ante-real-contramao-exterior-pressao-fiscal/' },
     ptax16: { n: 'Piranot (PTAX de venda, fechamento de 16/12/2026)', u: 'https://www.piranot.com.br/2026/12/16/noticias/economia/dolar-ptax-fecha-em-r-57691-nesta-quarta-feira-16-12-2026-veja-a/' },
@@ -75,7 +82,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,23%', 4185.03, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 163011.21, d: 0.34, pts: 545.55, ant: 162465.66, max: 163470.23, min: 162466, mes: -8.91, ano: 0.83, vol: 28.10, s: 'im1340', s2: 'fech15' },
+    ibov: { v: 164076, d: 0.99, pts: 1610.34, ant: 162465.66, max: 164439, min: 162382, mes: -8.91, ano: 0.83, vol: 28.10, s: 'ib1748', s2: 'ibfaixa' },
     altas: { s: 'ibov15', v: [['YDUQ3', 5.34], ['MGLU3', 4.72], ['ASAI3', 3.93], ['CEAB3', 3.21], ['AZZA3', 2.87]] },
     baixas: { s: 'ibov15', v: [['CSNA3', -4.81], ['PRIO3', -3.03], ['FLRY3', -2.82], ['CMIN3', -2.65], ['MOTV3', -2.33]] }
   },
@@ -85,24 +92,24 @@ var MKT = {
     baixas: [['VGRI11', -6.53], ['CPTS11', -3.76]]
   },
   cambio: {
-    usd: { v: 5.768, d: -0.07, nota: 'parcial das 11h16 de 16/12', s: 'usd1116' },
-    ptax: { v: 5.7868, nota: 'venda, fechamento de 15/12', s: 'ptax' },
+    usd: { v: 5.7773, d: 0.07, nota: 'fechamento de 16/12', s: 'usdf16' },
+    ptax: { v: 5.7691, nota: 'venda, fechamento de 16/12', s: 'ptax16' },
     eurusd: { v: 1.0743, d: -0.16, s: 'eur16' },
     dxy: { v: 106.57, d: 0.80, s: 'dxy16' },
-    btc: { v: 42585, d: -3.74, s: 'sm16' },
+    btc: { v: 43766, d: -1.07, s: 'btc18' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 6905, d: 0.16, s: 'sm16' },
-    ndq: { n: 'Nasdaq', v: 23122, d: 0.07, s: 'sm16' },
-    dji: { n: 'Dow Jones', v: 47711, d: -0.01, s: 'sm16' },
+    spx: { n: 'S&P 500', v: 6970, d: 1.11, s: 'sm1648' },
+    ndq: { n: 'Nasdaq', v: 23443, d: 1.45, s: 'sm1648' },
+    dji: { n: 'Dow Jones', v: 47948, d: 0.49, s: 'sm1648' },
     vix: { n: 'VIX', v: 24.44, dp: -3.78, s: 'im1340' },
-    t10: { n: 'Treasury 10 anos', v: 4.860, bp: 2, s: 'sm16' },
+    t10: { n: 'Treasury 10 anos', v: 4.890, bp: 5, s: 'sm1648' },
     t2: { n: 'Treasury 2 anos', v: 4.670, bp: -5, s: 'ny15' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 84.03, d: 1.03, u: 'US$/barril, parcial das 8h12 de 16/12', s: 'im16' },
-    wti: { n: 'Petróleo WTI', v: 76.77, d: 0.91, u: 'US$/barril, parcial das 8h12 de 16/12', s: 'im16' },
-    ouro: { n: 'Ouro', v: 3649.20, d: -2.40, u: 'US$/onça, futuro, parcial das 12h22 de 16/12', s: 'ouro16b' },
+    brent: { n: 'Petróleo Brent', v: 86.18, d: 3.62, u: 'US$/barril, fechamento de 16/12', s: 'oil16f' },
+    wti: { n: 'Petróleo WTI', v: 78.34, d: 2.97, u: 'US$/barril, fechamento de 16/12', s: 'oil16f' },
+    ouro: { n: 'Ouro', v: 3638.80, d: -2.66, u: 'US$/onça, futuro, fechamento de 16/12', s: 'ouro16f' },
     minerio: { n: 'Minério de ferro', v: 93.12, d: 0.32, u: 'US$/t em Dalian, fechamento de 16/12', s: 'im16' }
   }
 };
