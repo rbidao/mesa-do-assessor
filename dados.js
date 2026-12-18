@@ -1,20 +1,21 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-17',
-  updatedAt: '17/12/2026 às 14:11',
-  asOfLabel: 'Parcial de quinta-feira, 17/12/2026, por volta das 14h (Ibovespa e destaques por volta das 13h, dólar e índices de NY às 13h15, PTAX do dia, IFIX às 10h18, DIs às 9h22). Seguem de 16/12: volume, mês e ano do Ibovespa, abertura, mínima e destaques de FIIs e o Treasury de 2 anos',
+  updatedAt: '18/12/2026 às 08:12',
+  asOfLabel: 'Fechamento de quinta-feira, 17/12/2026 (dados de antes da abertura de sexta, 18/12). Seguem com data anterior: DI jan/33 (parcial das 9h22 de 17/12), Tesouro Direto (9h45 de 17/12) e minério de ferro (Dalian, 17/12). O DI jan/35 é do fim da tarde de 17/12',
   src: {
-    ag17: { n: 'Agora São Paulo (Ibovespa, altas e baixas por volta das 13h de 17/12/2026; pontos calculados sobre o fechamento anterior)', u: 'https://agorasp.com/ibovespa-hoje-ao-vivo-bolsa-sobe-e-retoma-os-165-mil-pontos' },
-    tb17: { n: 'Times Brasil (dólar, S&P 500, Nasdaq, Dow e mínima do Ibovespa, por volta das 13h15 de 17/12/2026)', u: 'https://timesbrasil.com.br/investimentos/acoes/ibovespa-dolar-apetite-por-risco-17-dezembro/' },
+    dg17: { n: 'Estadão Conteúdo/DGABC (Ibovespa: fechamento, máxima, volume, mês e ano, 17/12/2026; dólar comercial)', u: 'https://www.dgabc.com.br/Noticia/4375061/fechamento-do-mercado-financeiro' },
+    sm17: { n: 'SpaceMoney (Ibovespa, 5 maiores altas e 5 maiores baixas, fechamento de 17/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-17-12-2026' },
     ptax17: { n: 'Piranot (PTAX de venda, fechamento de 17/12/2026)', u: 'https://www.piranot.com.br/2026/12/17/noticias/economia/dolar-ptax-fecha-em-r-57256-nesta-quinta-feira-17-12-2026-veja-a/' },
-    fs17: { n: 'FinScans (EUR/USD às 10h56 de Brasília, 17/12/2026)', u: 'https://finscans.com/news/2026/12/17/eurusd-rallies-to-10706-as-us-dollar-pulls-back-from-21' },
-    yh17: { n: 'Yahoo Finance (VIX, Treasury 10 anos, bitcoin, ouro futuro e WTI por volta das 12h30 de Brasília, 17/12/2026)', u: 'https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html' },
+    ifix17: { n: 'SpaceMoney (IFIX, fechamento de 17/12/2026, e maiores altas e baixas de FIIs)', u: 'https://www.spacemoney.com.br/investimentos/fundos-imobiliarios/ifix-minima-anual-recr11-queda' },
+    ifix17b: { n: 'FIIs.com.br (IFIX, fechamento anterior, abertura, máxima e mínima, 17/12/2026)', u: 'https://fiis.com.br/noticias/ifix-minima-52-semanas-recr11-perde-28/' },
+    ny17: { n: 'CEO Economy (S&P 500, Nasdaq, Dow, VIX e Treasuries de 2 e 10 anos, fechamento de 17/12/2026)', u: 'https://ceoeconomy.com/article/nyse-market-close-2026-12-17' },
+    bp17: { n: 'Babypips (EUR/USD, DXY, ouro e bitcoin, 17/12/2026, até 16h de Nova York, níveis aproximados)', u: 'https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-17' },
+    oil17: { n: 'GMC Online (Brent e WTI, fechamento de 17/12/2026)', u: 'https://gmconline.com.br/economia/petroleo-fecha-em-alta-de-mais-de-3-com-novos-ataques-no-golfo-persico/' },
+    di17: { n: 'Canal Rural (DIs jan/28, jan/29 e jan/31, fechamento de 17/12/2026; taxa anterior = véspera)', u: 'https://www.canalrural.com.br/economia/juros-futuros-caem-com-dolar-mais-fraco-e-melhora-do-apetite-por-risco/' },
+    di35: { n: 'InfoMoney (DI jan/35, fim da tarde de 17/12/2026)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-caem-em-meio-a-mudancas-nas-projecoes-do-bc-e-comentarios-de-galipolo/' },
     tes17: { n: 'InvestNews (Tesouro Direto, 9h45 de 17/12/2026)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-queda-longos-17122026/' },
-    im17: { n: 'InfoMoney (IFIX às 10h18, DIs às 9h22, Brent e minério de ferro às 8h13 de 17/12/2026; taxa anterior dos DIs = taxa menos a variação publicada; pontos calculados sobre o fechamento anterior)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/' },
-    dxy17: { n: 'TMGM (DXY, manhã europeia de 17/12/2026)', u: 'https://www.tmgm.com/en/analysis/market-news/article/united-states-dollar-index-corrects-to-near-10620-outlook-remains-firm-202612171135' },
-    ib16f: { n: 'Estadão Conteúdo/DGABC (mês, ano e volume do Ibovespa, fechamento de 16/12/2026; pontos calculados sobre o fechamento anterior)', u: 'https://www.dgabc.com.br/Noticia/4374824/fechamento-do-mercado-financeiro' },
-    ny16: { n: 'CEO Economy (Treasury de 2 anos, fechamento de 16/12/2026)', u: 'https://ceoeconomy.com/article/nyse-market-close-2026-12-16' },
-    fii16b: { n: 'FIIs.com.br (IFIX, abertura, máxima, mínima e faixa de 52 semanas, 16/12/2026)', u: 'https://fiis.com.br/noticias/ifix-queda-recr11-despenca-16-12-2026/' },
+    im17: { n: 'InfoMoney (DI jan/33 às 9h22 e minério de ferro às 8h13 de 17/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/' },
     focus3: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
     copom: { n: 'Suno (Copom, 09/12/2026)', u: 'https://www.suno.com.br/noticias/copom-mantem-selic-dezembro-2026/' },
     ipca: { n: 'IBGE (IPCA de novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
@@ -34,8 +35,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.60, a26ant: 5.60, a27: 5.50, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.70, a26ant: 1.70, a27: 0.70, a27ant: 0.71, u: '%' }
     ] },
-  di: { s: 'im17', s2: 'im17', fech: 'parcial das 9h22 de 17/12', ant: 'ajuste de 16/12',
-    v: [ ['jan/28', 13.600, 13.605], ['jan/29', 13.585, 13.610], ['jan/31', 13.850, 13.860], ['jan/33', 14.050, 14.050], ['jan/35', 14.125, 14.115] ] },
+  di: { s: 'di17', s2: 'di35', fech: 'fechamento de 17/12 (jan/33: parcial das 9h22; jan/35: fim da tarde)', ant: 'taxa da véspera (16/12)',
+    v: [ ['jan/28', 13.560, 13.627], ['jan/29', 13.525, 13.619], ['jan/31', 13.770, 13.876], ['jan/33', 14.050, 14.050], ['jan/35', 14.005, 14.131] ] },
   tesouro: { s: 'tes17', s2: 'tes17', data: '17/12/2026 (9h45)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1078%', 20450.53, '01/03/2031'],
@@ -50,34 +51,34 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,15%', 4228.91, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 165764.03, d: 1.32, pts: 2154.03, ant: 163610.00, max: 165764, min: 163644, mes: -8.26, ano: 1.54, vol: 24.00, s: 'ag17', s2: 'ib16f' },
-    altas: { s: 'ag17', v: [['MGLU3', 4.68], ['DIRR3', 3.33], ['NATU3', 3.26], ['UGPA3', 3.08], ['VAMO3', 3.05]] },
-    baixas: { s: 'ag17', v: [['MBRF3', -1.99], ['SUZB3', -1.67], ['CSAN3', -1.55], ['ABEV3', -1.35], ['YDUQ3', -0.92]] }
+    ibov: { v: 165026.19, d: 0.87, pts: 1416.19, ant: 163610.00, max: 165829, min: 163644, mes: -7.47, ano: 2.42, vol: 21.00, s: 'dg17', s2: 'sm17' },
+    altas: { s: 'sm17', v: [['DIRR3', 6.44], ['TEND3', 3.90], ['PETR4', 3.03], ['PRIO3', 3.03], ['UGPA3', 2.95]] },
+    baixas: { s: 'sm17', v: [['VIVA3', -3.60], ['CSMG3', -3.26], ['AZZA3', -2.80], ['SUZB3', -2.61], ['BEEF3', -2.50]] }
   },
   fiis: {
-    ifix: { v: 3466.92, d: 0.39, pts: 13.61, ant: 3453.31, abre: 3471.59, max: 3466.92, min: 3436.52, s52min: 3425.73, s52max: 3997.00, s: 'im17' },
-    altas: [['BRCR11', 3.53]],
-    baixas: [['RECR11', -17.41], ['XPLG11', -5.68]]
+    ifix: { v: 3425.42, d: -0.81, pts: -27.89, ant: 3453.31, abre: 3454.20, max: 3466.92, min: 3417.11, s52min: 3417.11, s52max: 3997.00, s: 'ifix17' },
+    altas: [['CCME11', 2.42], ['HSML11', 2.15], ['SNEL11', 1.94]],
+    baixas: [['RECR11', -12.88], ['SNCI11', -4.67], ['GARE11', -2.08], ['CPTS11', -1.71]]
   },
   cambio: {
-    usd: { v: 5.71, d: -0.80, nota: 'parcial por volta das 13h15 de 17/12', s: 'tb17' },
+    usd: { v: 5.68, d: -1.72, nota: 'fechamento de 17/12', s: 'dg17' },
     ptax: { v: 5.7256, nota: 'venda, fechamento de 17/12', s: 'ptax17' },
-    eurusd: { v: 1.0706, d: 0.36, s: 'fs17' },
-    dxy: { v: 106.20, d: -0.33, s: 'dxy17' },
-    btc: { v: 45251, d: 5.74, s: 'yh17' },
+    eurusd: { v: 1.0730, d: 0.55, s: 'bp17' },
+    dxy: { v: 106.04, d: -0.51, s: 'bp17' },
+    btc: { v: 46076, d: 4.84, s: 'bp17' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7147, d: 2.48, s: 'tb17' },
-    ndq: { n: 'Nasdaq', v: 24220, d: 3.29, s: 'tb17' },
-    dji: { n: 'Dow Jones', v: 48702, d: 1.64, s: 'tb17' },
-    vix: { n: 'VIX', v: 21.23, dp: -10.69, s: 'yh17' },
-    t10: { n: 'Treasury 10 anos', v: 4.971, bp: 8, s: 'yh17' },
-    t2: { n: 'Treasury 2 anos', v: 4.710, bp: 4, s: 'ny16' }
+    spx: { n: 'S&P 500', v: 7196.60, d: 3.19, s: 'ny17' },
+    ndq: { n: 'Nasdaq', v: 24420.18, d: 4.14, s: 'ny17' },
+    dji: { n: 'Dow Jones', v: 48973.79, d: 2.21, s: 'ny17' },
+    vix: { n: 'VIX', v: 20.38, dp: -14.26, s: 'ny17' },
+    t10: { n: 'Treasury 10 anos', v: 4.99, bp: 9, s: 'ny17' },
+    t2: { n: 'Treasury 2 anos', v: 4.81, bp: 10, s: 'ny17' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 87.48, d: 1.51, u: 'US$/barril, parcial das 8h13 de 17/12', s: 'im17' },
-    wti: { n: 'Petróleo WTI', v: 80.27, d: 2.99, u: 'US$/barril, parcial das 12h30 de 17/12', s: 'yh17' },
-    ouro: { n: 'Ouro', v: 3688.50, d: 1.37, u: 'US$/onça, futuro, parcial das 12h30 de 17/12', s: 'yh17' },
-    minerio: { n: 'Minério de ferro', v: 93.42, d: -0.08, u: 'US$/t em Dalian, fechamento de 17/12', s: 'im17' }
+    brent: { n: 'Petróleo Brent', v: 89.66, d: 4.04, u: 'US$/barril, fechamento de 17/12', s: 'oil17' },
+    wti: { n: 'Petróleo WTI', v: 80.91, d: 3.81, u: 'US$/barril, fechamento de 17/12', s: 'oil17' },
+    ouro: { n: 'Ouro', v: 3702, d: 1.10, u: 'US$/onça, nível aproximado até as 16h de Nova York em 17/12', s: 'bp17' },
+    minerio: { n: 'Minério de ferro', v: 93.42, d: -0.08, u: 'US$/t em Dalian, parcial das 8h13 de 17/12 (sem dado novo)', s: 'im17' }
   }
 };
