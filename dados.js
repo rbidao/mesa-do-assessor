@@ -1,7 +1,7 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-18',
-  updatedAt: '21/12/2026 às 08:11',
+  updatedAt: '21/12/2026 às 08:12',
   asOfLabel: 'Fechamento de sexta-feira, 18/12/2026 (minério de ferro: cotação da madrugada de 21/12). Seguem com data anterior: DI jan/33 (parcial das 9h17 de 18/12) e Focus de 14/12 (o desta segunda ainda não saiu)',
   src: {
     exame: { n: 'Estadão Conteúdo/DGABC (Ibovespa e dólar comercial, fechamento de 18/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375315/fechamento-do-mercado-financeiro' },
@@ -12,11 +12,11 @@ var MKT = {
     ny: { n: 'CEO Economy (S&P 500, Nasdaq, Dow, VIX e Treasuries, 18/12/2026)', u: 'https://ceoeconomy.com/article/nyse-market-close-2026-12-18' },
     fx: { n: 'The Fed Up Report (EUR/USD, DXY, ouro e bitcoin, 18/12/2026, 16h de Nova York)', u: 'https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-friday-faa' },
     oil: { n: 'O Povo/Estadão (Brent e WTI, 18/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/18/petroleo-fecha-misto-mas-brent-avanca-6-na-semana-com-fluxos-do-oriente-medio-ameacados.html' },
-    minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, madrugada de 21/12', s: 'minerio' },
+    minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12, via InfoMoney', s: 'minerio' },
     di: { n: 'Estadão Conteúdo/DGABC (DIs jan/28, jan/29 e jan/31, fechamento de 18/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375314/taxas-de-juros-encerram-sessao-de-lado-mas-curva-perde-inclinacao-na-semana' },
     di35: { n: 'InfoMoney (DI jan/35, 18/12/2026, 17h12)', u: 'https://www.infomoney.com.br/mercados/taxas-dos-dis-fecham-em-baixa-treasuries-avancam/' },
     di33: { n: 'InfoMoney (DI jan/33, parcial das 9h17 de 18/12/2026)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-18122026/' },
-    tesouro: { n: 'Ouro', v: 3675.10, d: -1.59, u: 'US$/onça, futuro, 16h de Nova York em 18/12', s: 'fx' },
+    tesouro: { n: 'Ouro', v: 3675.10, d: -1.59, u: 'US$/onça, futuro, 18/12, via The Fed Up Report', s: 'fx' },
     focus: { n: 'Central do Varejo (Focus, 14/12/2026)', u: 'https://centraldovarejo.com.br/boletim-focus-mercado-preve-inflacao-de-520-em-2026-e-reduz-pib-de-2027/' },
     copom: { n: 'Suno (Copom, 09/12/2026)', u: 'https://www.suno.com.br/noticias/copom-mantem-selic-dezembro-2026/' },
     ipca: { n: 'IBGE (IPCA de novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
@@ -62,7 +62,7 @@ var MKT = {
     baixas: [['VGRI11', -3.53], ['CACR11', -2.73]]
   },
   cambio: {
-    usd: { v: 5.660, d: -0.31, nota: 'fechamento de 18/12', s: 'exame' },
+    usd: { v: 5.660, d: -0.31, nota: 'fechamento de 18/12. EUR/USD, DXY e bitcoin: The Fed Up Report, 16h de Nova York', s: 'exame' },
     ptax: { v: 5.6807, nota: 'venda, fechamento de 18/12', s: 'ptax' },
     eurusd: { v: 1.0670, d: -0.59, s: 'fx' },
     dxy: { v: 106.45, d: 0.38, s: 'fx' },
@@ -72,14 +72,14 @@ var MKT = {
     spx: { n: 'S&P 500', v: 7301.33, d: 1.46, s: 'ny' },
     ndq: { n: 'Nasdaq', v: 24888.18, d: 1.92, s: 'ny' },
     dji: { n: 'Dow Jones', v: 49574.63, d: 1.23, s: 'ny' },
-    vix: { n: 'VIX', v: 17.39, dp: -14.67, s: 'ny' },
+    vix: { n: 'VIX', v: 17.39, dp: -2.99, s: 'ny' },
     t10: { n: 'Treasury 10 anos', v: 4.98, bp: -1, s: 'ny' },
     t2: { n: 'Treasury 2 anos', v: 4.81, bp: 0, s: 'ny' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.02, d: 0.40, u: 'US$/barril, fechamento de 18/12', s: 'oil' },
-    wti: { n: 'Petróleo WTI', v: 80.69, d: 0.27, u: 'US$/barril, fechamento de 18/12', s: 'oil' },
-    ouro: { n: 'Ouro', v: 3675.10, d: -1.59, u: 'US$/onça, futuro, 16h de Nova York em 18/12', s: 'fx' },
-    minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, madrugada de 21/12', s: 'minerio' }
+    brent: { n: 'Petróleo Brent', v: 90.02, d: 0.40, u: 'US$/barril, 18/12, via O Povo/Estadão', s: 'oil' },
+    wti: { n: 'Petróleo WTI', v: 80.69, d: 0.27, u: 'US$/barril, 18/12, via O Povo/Estadão', s: 'oil' },
+    ouro: { n: 'Ouro', v: 3675.10, d: -1.59, u: 'US$/onça, futuro, 18/12, via The Fed Up Report', s: 'fx' },
+    minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12, via InfoMoney', s: 'minerio' }
   }
 };
