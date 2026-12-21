@@ -1,20 +1,21 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-21',
-  updatedAt: '21/12/2026 às 11:08',
-  asOfLabel: 'Parcial de segunda-feira, 21/12/2026, por volta das 11h (Ibovespa das 10h26, DIs das 9h25, dólar das 9h04). Seguem com data de 18/12: máxima, mínima, volume, mês, ano, altas e baixas do Ibovespa, IFIX e FIIs, PTAX, bolsas e Treasuries de Nova York',
+  updatedAt: '21/12/2026 às 14:11',
+  asOfLabel: 'Parcial de segunda-feira, 21/12/2026, no início da tarde (Ibovespa 13h02, IFIX 13h28, dólar e NY até 12h33; DIs, Tesouro e commodities da manhã). Seguem de 18/12: volume, mês e ano do Ibovespa, altas e baixas, máxima e mínima do IFIX, FIIs e Treasury de 2 anos',
   src: {
-    exame: { n: 'InfoMoney (ao vivo 21/12/2026: DIs às 9h25, DXY às 9h39, petróleo e minério às 8h12)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-21122026/' },
+    exame: { n: 'InfoMoney (ao vivo 21/12/2026: Ibovespa 13h02, IFIX 13h28, DIs 9h25, VIX 11h33, minério 8h12)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-21122026' },
     canal: { n: 'SpaceMoney (Ibovespa: maiores altas e baixas, fechamento de 18/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-18-12-2026' },
-    ibov: { n: 'TradeMap (Ibovespa às 10h26 de 21/12/2026)', u: 'https://trademap.com.br/noticias/news-8734721' },
+    ibov: { n: 'InfoMoney (Ibovespa às 13h02 de 21/12/2026)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-21122026' },
+    ibovmm: { n: 'Estadão Conteúdo/DGABC (Ibovespa: máxima e mínima até 11h17 de 21/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375648/ibovespa-sobe-com-bom-humor-externo-com-ia-e-petroleo-mas-minerio-limita' },
     dg18: { n: 'Estadão Conteúdo/DGABC (Ibovespa: máxima, mínima, volume, mês e ano; PTAX; 18/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375315/fechamento-do-mercado-financeiro' },
-    ptax: { n: 'Estadão Conteúdo/DGABC (PTAX de venda, 18/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375315/fechamento-do-mercado-financeiro' },
-    usd: { n: 'IstoÉ Dinheiro (dólar comercial às 9h04 de 21/12/2026)', u: 'https://istoedinheiro.com.br/dolar-hoje-21-12-2026-ipca-15-pce' },
-    eur: { n: 'Matrix News (EUR/USD, manhã de 21/12/2026)', u: 'https://web.matrixnews.in/news/je32jcgnc2wh4/euro-trades-at-1-0682-as-it-starts-the-week-little-changed' },
-    btc: { n: 'BitNotícias (bitcoin às 7h30 de 21/12/2026)', u: 'https://bitnoticias.com.br/noticias/preco-do-bitcoin-hoje-21-de-dezembro-de-2026/' },
-    ouro: { n: 'Yahoo Finance (ouro à vista às 8h de Brasília, 21/12/2026)', u: 'https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-21-111002601.html' },
-    ny: { n: 'The Closing Print (S&P 500, Nasdaq, Dow, VIX e Treasury de 2 anos, 18/12/2026)', u: 'https://www.theclosingprint.net/2026/12/post-market-summary-2026-12-18/' },
-    t10: { n: 'The Company Chronicle (Treasury de 10 anos, 18/12/2026)', u: 'https://thecompanychronicle.com/story/stocks-close-nasdaq-up-1-9-percent-sp500-3-3-percent-week-micron-falls-6-2-percent-december-18-2026' },
+    ptax: { n: 'TradeMap (PTAX de venda, 21/12/2026)', u: 'https://trademap.com.br/noticias/news-8735419' },
+    usd: { n: 'SpaceMoney (ao vivo, 12h33 de 21/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-21-12-2026/' },
+    eur: { n: 'aktiencheck (EUR/USD, DXY, petróleo e ouro por volta das 9h50 de Brasília, 21/12/2026)', u: 'https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026' },
+    btc: { n: 'SpaceMoney (bitcoin às 12h33 de 21/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-21-12-2026/' },
+    ouro: { n: 'aktiencheck (EUR/USD, DXY, petróleo e ouro por volta das 9h50 de Brasília, 21/12/2026)', u: 'https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026' },
+    ny: { n: 'SpaceMoney (S&P 500, Nasdaq, Dow e Treasury de 10 anos, 12h33 de 21/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-21-12-2026/' },
+    ny18: { n: 'The Closing Print (Treasury de 2 anos, 18/12/2026)', u: 'https://www.theclosingprint.net/2026/12/post-market-summary-2026-12-18/' },
     fii: { n: 'Suno (IFIX e maiores altas e baixas de FIIs, fechamento de 18/12/2026)', u: 'https://www.suno.com.br/noticias/ifix-fecha-semana-queda-apos-alta/' },
     fii2: { n: 'FIIs.com.br (mínima de 52 semanas do IFIX, 17/12/2026)', u: 'https://fiis.com.br/noticias/ifix-minima-52-semanas-recr11-perde-28/' },
     tesouro: { n: 'InvestNews (Tesouro Direto, 9h59 de 21/12/2026)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/' },
@@ -53,34 +54,34 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166882, d: 1.10, pts: 1820.59, ant: 165061.41, max: 165255, min: 163722, mes: -7.45, ano: 2.44, vol: 27.00, s: 'ibov', s2: 'dg18' },
+    ibov: { v: 166588, d: 0.92, pts: 1526.43, ant: 165061.41, max: 167094, min: 165211, mes: -7.45, ano: 2.44, vol: 27.00, s: 'ibov', s2: 'dg18' },
     altas: { s: 'canal', v: [['ASAI3', 6.14], ['NATU3', 4.19], ['CSNA3', 3.36], ['LREN3', 2.29], ['CSAN3', 1.90]] },
     baixas: { s: 'canal', v: [['TEND3', -7.39], ['MRVE3', -6.84], ['CSMG3', -4.93], ['RADL3', -3.33], ['VBBR3', -3.24]] }
   },
   fiis: {
-    ifix: { v: 3468.77, d: 1.27, pts: 43.35, ant: 3425.42, abre: null, max: 3489.59, min: 3419.89, s52min: 3417.11, s52max: 3997.00, s: 'fii' },
+    ifix: { v: 3527.91, d: 1.70, pts: 59.14, ant: 3468.77, abre: null, max: 3489.59, min: 3419.89, s52min: 3417.11, s52max: 3997.00, s: 'exame' },
     altas: [['RECR11', 11.92], ['VGIR11', 5.71]],
     baixas: [['VGRI11', -3.53], ['CACR11', -2.73]]
   },
   cambio: {
-    usd: { v: 5.675, d: 0.31, nota: 'parcial das 9h04 de 21/12', s: 'usd' },
-    ptax: { v: 5.6807, nota: 'venda, fechamento de 18/12', s: 'ptax' },
-    eurusd: { v: 1.0682, d: 0.14, s: 'eur' },
-    dxy: { v: 106.12, d: -0.17, s: 'exame' },
-    btc: { v: 45201, d: -2.50, s: 'btc' },
+    usd: { v: 5.681, d: 0.05, nota: 'parcial das 12h33 de 21/12', s: 'usd' },
+    ptax: { v: 5.6759, nota: 'venda, 21/12', s: 'ptax' },
+    eurusd: { v: 1.0707, d: 0.40, s: 'eur' },
+    dxy: { v: 106.15, d: -0.10, s: 'eur' },
+    btc: { v: 44983, d: -3.07, s: 'btc' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7301.33, d: 1.45, s: 'ny' },
-    ndq: { n: 'Nasdaq', v: 24888.18, d: 1.92, s: 'ny' },
-    dji: { n: 'Dow Jones', v: 49574.63, d: 1.23, s: 'ny' },
-    vix: { n: 'VIX', v: 17.39, dp: -2.99, s: 'ny' },
-    t10: { n: 'Treasury 10 anos', v: 4.98, bp: -1, s: 't10' },
-    t2: { n: 'Treasury 2 anos', v: 4.81, bp: 0, s: 'ny' }
+    spx: { n: 'S&P 500', v: 7343, d: 0.56, s: 'ny' },
+    ndq: { n: 'Nasdaq', v: 24984, d: 0.39, s: 'ny' },
+    dji: { n: 'Dow Jones', v: 49734, d: 0.32, s: 'ny' },
+    vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
+    t10: { n: 'Treasury 10 anos', v: 5.03, bp: 5, s: 'ny' },
+    t2: { n: 'Treasury 2 anos', v: 4.81, bp: 0, s: 'ny18' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.18, d: 0.18, u: 'US$/barril, parcial das 8h12 de 21/12', s: 'exame' },
-    wti: { n: 'Petróleo WTI', v: 81.63, d: 0.47, u: 'US$/barril, parcial das 8h12 de 21/12', s: 'exame' },
-    ouro: { n: 'Ouro', v: 3643.84, d: -0.81, u: 'US$/onça, parcial das 8h de 21/12', s: 'ouro' },
+    brent: { n: 'Petróleo Brent', v: 90.21, d: 0.20, u: 'US$/barril, parcial das 9h50 de 21/12', s: 'eur' },
+    wti: { n: 'Petróleo WTI', v: 81.14, d: 0.60, u: 'US$/barril, parcial das 9h50 de 21/12', s: 'eur' },
+    ouro: { n: 'Ouro', v: 3635.62, d: -0.50, u: 'US$/onça, parcial das 9h50 de 21/12', s: 'ouro' },
     minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12 (leitura das 8h12)', s: 'exame' }
   }
 };
