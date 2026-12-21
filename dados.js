@@ -1,9 +1,12 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-21',
-  updatedAt: '21/12/2026 às 14:11',
-  asOfLabel: 'Parcial de segunda-feira, 21/12/2026, no início da tarde (Ibovespa 13h02, IFIX 13h28, dólar e NY até 12h33; DIs, Tesouro e commodities da manhã). Seguem de 18/12: volume, mês e ano do Ibovespa, altas e baixas, máxima e mínima do IFIX, FIIs e Treasury de 2 anos',
+  updatedAt: '21/12/2026 às 18:12',
+  asOfLabel: 'Fechamento de segunda-feira, 21/12/2026, para Ibovespa, dólar e bolsas de Nova York (S&P 500, Nasdaq, Dow Jones); DXY às 17h e altas e baixas do Ibovespa parciais das 17h17. Seguem com data anterior: volume do Ibovespa (18/12), IFIX e FIIs (parcial das 13h28), DIs (parcial das 9h25), Tesouro (9h59), VIX, Treasury, bitcoin, EUR/USD e commodities (manhã de 21/12).',
   src: {
+    gps: { n: 'GPS Brasília (Ibovespa, dólar e DXY, fechamento de 21/12/2026)', u: 'https://gpsbrasilia.com.br/ibovespa-sobe-149-aos-167-529-pontos-e-dolar-cai-a-r-565-com-fraqueza-externa/' },
+    invnews: { n: 'InvestNews (maiores altas e baixas do Ibovespa, 17h17 de 21/12/2026)', u: 'https://investnews.com.br/investimentos/ibovespa-hoje-alta-21-12-2026/' },
+    ny21: { n: 'Money Times (S&P 500, Nasdaq e Dow Jones, fechamento de 21/12/2026)', u: 'https://www.moneytimes.com.br/wall-street-21-12-26-lils/' },
     exame: { n: 'InfoMoney (ao vivo 21/12/2026: Ibovespa 13h02, IFIX 13h28, DIs 9h25, VIX 11h33, minério 8h12)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-21122026' },
     canal: { n: 'SpaceMoney (Ibovespa: maiores altas e baixas, fechamento de 18/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-18-12-2026' },
     ibov: { n: 'InfoMoney (Ibovespa às 13h02 de 21/12/2026)', u: 'https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-21122026' },
@@ -54,9 +57,9 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166588, d: 0.92, pts: 1526.43, ant: 165061.41, max: 167094, min: 165211, mes: -7.45, ano: 2.44, vol: 27.00, s: 'ibov', s2: 'dg18' },
-    altas: { s: 'canal', v: [['ASAI3', 6.14], ['NATU3', 4.19], ['CSNA3', 3.36], ['LREN3', 2.29], ['CSAN3', 1.90]] },
-    baixas: { s: 'canal', v: [['TEND3', -7.39], ['MRVE3', -6.84], ['CSMG3', -4.93], ['RADL3', -3.33], ['VBBR3', -3.24]] }
+    ibov: { v: 167529, d: 1.49, pts: 2467.59, ant: 165061.41, max: 167786, min: 165211, mes: -4.01, ano: 4.42, vol: 27.00, s: 'gps', s2: 'dg18' },
+    altas: { s: 'invnews', v: [['SMFT3', 5.29], ['CSNA3', 4.69], ['AXIA3', 3.74], ['BRAV3', 3.52], ['HAPV3', 3.20]] },
+    baixas: { s: 'invnews', v: [['ASAI3', -7.19], ['BEEF3', -1.79], ['EMBJ3', -1.09], ['MGLU3', -1.01], ['BBAS3', -0.73]] }
   },
   fiis: {
     ifix: { v: 3527.91, d: 1.70, pts: 59.14, ant: 3468.77, abre: null, max: 3489.59, min: 3419.89, s52min: 3417.11, s52max: 3997.00, s: 'exame' },
@@ -64,16 +67,16 @@ var MKT = {
     baixas: [['VGRI11', -3.53], ['CACR11', -2.73]]
   },
   cambio: {
-    usd: { v: 5.681, d: 0.05, nota: 'parcial das 12h33 de 21/12', s: 'usd' },
+    usd: { v: 5.6565, d: -0.07, nota: 'fechamento de 21/12', s: 'gps' },
     ptax: { v: 5.6759, nota: 'venda, 21/12', s: 'ptax' },
     eurusd: { v: 1.0707, d: 0.40, s: 'eur' },
-    dxy: { v: 106.15, d: -0.10, s: 'eur' },
+    dxy: { v: 106.16, d: -0.13, s: 'gps' },
     btc: { v: 44983, d: -3.07, s: 'btc' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7343, d: 0.56, s: 'ny' },
-    ndq: { n: 'Nasdaq', v: 24984, d: 0.39, s: 'ny' },
-    dji: { n: 'Dow Jones', v: 49734, d: 0.32, s: 'ny' },
+    spx: { n: 'S&P 500', v: 7349.11, d: 0.65, s: 'ny21' },
+    ndq: { n: 'Nasdaq', v: 25017.28, d: 0.52, s: 'ny21' },
+    dji: { n: 'Dow Jones', v: 49799.24, d: 0.45, s: 'ny21' },
     vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
     t10: { n: 'Treasury 10 anos', v: 5.03, bp: 5, s: 'ny' },
     t2: { n: 'Treasury 2 anos', v: 4.81, bp: 0, s: 'ny18' }
