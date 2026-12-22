@@ -1,9 +1,11 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-22',
-  updatedAt: '22/12/2026 às 11:20',
-  asOfLabel: 'Parcial de terça-feira, 22/12/2026, por volta das 10h30, para Ibovespa (mínima do dia até 10h14; máxima: abertura das 10h02) e dólar (9h39); bitcoin das 7h03. Seguem com data anterior (fechamento de 21/12): mês, ano e volume do Ibovespa, altas e baixas do índice (parcial das 17h17 de 21/12), IFIX e FIIs, DIs (jan/33 e jan/35: parcial das 9h25), Tesouro (9h59), bolsas de Nova York, Treasury, VIX, DXY, EUR/USD, Brent, WTI, ouro e minério.',
+  updatedAt: '22/12/2026 às 14:12',
+  asOfLabel: 'Parcial de terça-feira, 22/12/2026, com leituras da manhã: Ibovespa das 10h58, dólar das 11h13 e DIs das 9h11. Seguem com data anterior (fechamento de 21/12): máxima, mínima, mês, ano e volume do Ibovespa, altas e baixas do índice, IFIX e FIIs, Tesouro (9h59 de 21/12), bitcoin (7h03), bolsas de Nova York, Treasury, VIX, DXY, EUR/USD, Brent, WTI, ouro e minério.',
   src: {
+    tm22: { n: 'Times Brasil (Ibovespa, 10h58, e dólar, 11h13, de 22/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-dolar-petroleo-hoje-22-dezembro-2026/' },
+    im22: { n: 'InfoMoney (ao vivo 22/12/2026: DIs às 9h11)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-22122026/' },
     sm22: { n: 'SpaceMoney (Ibovespa, 10h14 e 10h24, e dólar, 9h39, de 22/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje/ibovespa-hoje-cai-testa-165-mil-pontos-chips-bancos' },
     spn22: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 7h03 de 22/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-22-12-2026' },
     exame22: { n: 'Exame (fechamento de 21/12/2026: Ibovespa 167.388 pontos, mês, ano e giro)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-22-12-2026/' },
@@ -46,8 +48,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.68, a26ant: 5.60, a27: 5.55, a27ant: 5.50, u: 'R$' },
       { k: 'PIB', a26: 1.69, a26ant: 1.70, a27: 0.60, a27ant: 0.70, u: '%' }
     ] },
-  di: { s: 'di21', s2: 'exame', fech: '21/12, fechamento (jan/33 e jan/35: parcial das 9h25)', ant: 'ajuste de 18/12 (jan/33 e jan/35: fechamento de 18/12)',
-    v: [ ['jan/28', 13.555, 13.534], ['jan/29', 13.430, 13.442], ['jan/31', 13.610, 13.661], ['jan/33', 13.915, 13.915], ['jan/35', 13.965, 13.965] ] },
+  di: { s: 'im22', s2: 'di21', fech: '22/12, parcial das 9h11', ant: 'fechamento de 21/12',
+    v: [ ['jan/28', 13.580, 13.555], ['jan/29', 13.475, 13.430], ['jan/31', 13.665, 13.610], ['jan/33', 13.820, 13.765], ['jan/35', 13.885, 13.835] ] },
   tesouro: { s: 'tesouro', s2: 'tesouro', data: '21/12/2026 (9h59)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1068%', 20472.31, '01/03/2031'],
@@ -62,7 +64,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 165349, d: -1.22, pts: -2039.41, ant: 167388.41, max: 167336, min: 165095, mes: -6.15, ano: 3.89, vol: 22.40, s: 'sm22', s2: 'exame22' },
+    ibov: { v: 165198, d: -1.31, pts: -2190.41, ant: 167388.41, max: 167336, min: 165095, mes: -6.15, ano: 3.89, vol: 22.40, s: 'tm22', s2: 'exame22' },
     altas: { s: 'invnews', v: [['SMFT3', 5.29], ['CSNA3', 4.69], ['AXIA3', 3.74], ['BRAV3', 3.52], ['HAPV3', 3.20]] },
     baixas: { s: 'invnews', v: [['ASAI3', -7.19], ['BEEF3', -1.79], ['EMBJ3', -1.09], ['MGLU3', -1.01], ['BBAS3', -0.73]] }
   },
@@ -72,7 +74,7 @@ var MKT = {
     baixas: [['RBRL11', -3.41], ['BTAL11', -2.01]]
   },
   cambio: {
-    usd: { v: 5.665, d: 0.17, nota: 'parcial das 9h39 de 22/12', s: 'sm22' },
+    usd: { v: 5.656, d: 0.26, nota: 'parcial das 11h13 de 22/12', s: 'tm22' },
     ptax: { v: 5.6759, nota: 'venda, 21/12', s: 'ptax' },
     eurusd: { v: 1.0696, d: 0.30, s: 'inv' },
     dxy: { v: 106.16, d: -0.13, s: 'gps' },
