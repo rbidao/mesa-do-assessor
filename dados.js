@@ -1,9 +1,10 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-22',
-  updatedAt: '23/12/2026 às 08:20',
-  asOfLabel: 'Fechamento de terça-feira, 22/12/2026 (última sessão antes da abertura de hoje), para Ibovespa, IFIX, DIs, dólar, PTAX, DXY, EUR/USD, Nova York, Treasury, petróleo e ouro. Seguem com data anterior: Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX (21/12), minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '23/12/2026 às 14:10',
+  asOfLabel: 'Pregão de quarta-feira, 23/12/2026, em andamento: as fontes consultadas só traziam leituras da manhã (Ibovespa em 165.735 pontos, -0,12%, e dólar a R$ 5,664, +0,18%, às 10h50), sem os demais indicadores. Por isso os blocos seguem com o fechamento de terça-feira, 22/12/2026, e com as datas anteriores já indicadas: Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX (21/12), minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
+    tb23: { n: 'Times Brasil (Ibovespa e dólar às 10h50 de 23/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-dolar-hoje-23-de-dezembro-2026/' },
     ibov22: { n: 'InfoMoney (ao vivo 22/12/2026: Ibovespa fechamento, máxima, mínima, volume, mês e ano; DIs jan/29, jan/31 e jan/33)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-22122026/' },
     jp22: { n: 'Jovem Pan (Ibovespa: maiores altas e baixas, fechamento de 22/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-22-12-2026/' },
     di22: { n: 'Estadão Conteúdo/Brasil em Folhas (DIs jan/28 e jan/35, fechamento de 22/12/2026)', u: 'https://brasilemfolhas.com.br/2026/12/taxas-dos-dis-fecham-em-queda-nesta-terca-feira-6697b/' },
