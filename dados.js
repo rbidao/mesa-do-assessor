@@ -1,9 +1,11 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-22',
-  updatedAt: '23/12/2026 às 14:10',
-  asOfLabel: 'Pregão de quarta-feira, 23/12/2026, em andamento: as fontes consultadas só traziam leituras da manhã (Ibovespa em 165.735 pontos, -0,12%, e dólar a R$ 5,664, +0,18%, às 10h50), sem os demais indicadores. Por isso os blocos seguem com o fechamento de terça-feira, 22/12/2026, e com as datas anteriores já indicadas: Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX (21/12), minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '23/12/2026 às 18:10',
+  asOfLabel: 'Depois do fechamento de quarta-feira, 23/12/2026: só o dólar (R$ 5,6476) e a PTAX (R$ 5,6568) estão atualizados para o dia. As fontes consultadas ainda não traziam o fechamento oficial de 23/12 para os demais blocos, que seguem com o fechamento de terça-feira, 22/12/2026: Ibovespa, DIs, IFIX, DXY, EUR/USD, Wall Street, Treasuries, petróleo e ouro. Seguem com datas anteriores: Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX (21/12), minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
+    dol23: { n: 'BPMoney (dólar à vista, fechamento de 23/12/2026, publicado às 17h43)', u: 'https://bpmoney.com.br/mercado/cambio/dolar-cai-564-equipe-trabuco-confirmada/' },
+    ptax23: { n: 'Piranot (PTAX de venda, 23/12/2026)', u: 'https://www.piranot.com.br/2026/12/23/noticias/economia/dolar-ptax-fecha-em-r-56568-nesta-quarta-feira-23-12-2026-veja-a/' },
     tb23: { n: 'Times Brasil (Ibovespa e dólar às 10h50 de 23/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-dolar-hoje-23-de-dezembro-2026/' },
     ibov22: { n: 'InfoMoney (ao vivo 22/12/2026: Ibovespa fechamento, máxima, mínima, volume, mês e ano; DIs jan/29, jan/31 e jan/33)', u: 'https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-22122026/' },
     jp22: { n: 'Jovem Pan (Ibovespa: maiores altas e baixas, fechamento de 22/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-22-12-2026/' },
@@ -84,8 +86,8 @@ var MKT = {
     baixas: [['SPXS11', -3.23], ['BLMG11', -1.54]]
   },
   cambio: {
-    usd: { v: 5.6534, d: -0.05, nota: 'fechamento de 22/12', s: 'gps22' },
-    ptax: { v: 5.6635, nota: 'venda, 22/12', s: 'ptax22' },
+    usd: { v: 5.6476, d: -0.10, nota: 'fechamento de 23/12', s: 'dol23' },
+    ptax: { v: 5.6568, nota: 'venda, 23/12', s: 'ptax23' },
     eurusd: { v: 1.0703, d: 0.21, s: 'ceo22' },
     dxy: { v: 106.10, d: -0.05, s: 'gps22' },
     btc: { v: 45339, d: 0.79, s: 'spn22' },
