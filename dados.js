@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-23',
-  updatedAt: '24/12/2026 às 08:11',
-  asOfLabel: 'Antes da abertura de quinta-feira, 24/12/2026 (véspera de Natal): Ibovespa, IFIX, dólar, PTAX, Wall Street, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '24/12/2026 às 11:10',
+  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12; as negociações voltam em 28/12. Ibovespa, IFIX, dólar, PTAX, Wall Street, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
     bp23: { n: 'BPMoney (Ibovespa, máxima, mínima, volume, Wall Street, Brent e WTI, fechamento de 23/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/' },
     jp23: { n: 'Jovem Pan (Ibovespa: fechamento, maiores altas e baixas, 23/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-23-12-2026' },
