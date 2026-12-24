@@ -1,9 +1,12 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-23',
-  updatedAt: '24/12/2026 às 11:10',
-  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12; as negociações voltam em 28/12. Ibovespa, IFIX, dólar, PTAX, Wall Street, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '24/12/2026 às 18:10',
+  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12; as negociações voltam em 28/12. Ibovespa, IFIX, dólar, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Wall Street (fechamento de quinta-feira, 24/12), PTAX (24/12) e bitcoin (6h03 de 24/12) estão atualizados. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
+    ny24: { n: 'Vitória News/Estadão Conteúdo (S&P 500, Nasdaq e Dow Jones, fechamento de 24/12/2026)', u: 'https://vitorianews.com.br/bolsas-de-ny-fecham-em-alta-com-alivio-do-petroleo-e-continuidade-de-tregua-comercial-eua-china' },
+    ptax24: { n: 'Piranot (PTAX de venda, 24/12/2026)', u: 'https://www.piranot.com.br/2026/12/24/noticias/economia/dolar-ptax-fecha-em-r-56779-nesta-quinta-feira-24-12-2026-veja-a/' },
+    spn24: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 6h03 de 24/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-24-12-2026' },
     bp23: { n: 'BPMoney (Ibovespa, máxima, mínima, volume, Wall Street, Brent e WTI, fechamento de 23/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/' },
     jp23: { n: 'Jovem Pan (Ibovespa: fechamento, maiores altas e baixas, 23/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-23-12-2026' },
     sm23: { n: 'SpaceMoney (Ibovespa: fechamento, maiores altas e baixas, 23/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-23-12-2026' },
@@ -92,15 +95,15 @@ var MKT = {
   },
   cambio: {
     usd: { v: 5.6476, d: -0.10, nota: 'fechamento de 23/12', s: 'dol23' },
-    ptax: { v: 5.6568, nota: 'venda, 23/12', s: 'ptax23' },
+    ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0703, d: 0.21, s: 'ceo22' },
     dxy: { v: 106.10, d: -0.05, s: 'gps22' },
-    btc: { v: 45339, d: 0.79, s: 'spn22' },
+    btc: { v: 48025, d: 2.18, s: 'spn24' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7378.44, d: 0.82, s: 'bp23' },
-    ndq: { n: 'Nasdaq', v: 25028.96, d: 1.14, s: 'bp23' },
-    dji: { n: 'Dow Jones', v: 50106.46, d: 0.65, s: 'bp23' },
+    spx: { n: 'S&P 500', v: 7430.93, d: 0.71, s: 'ny24' },
+    ndq: { n: 'Nasdaq', v: 25187.15, d: 0.63, s: 'ny24' },
+    dji: { n: 'Dow Jones', v: 50539.15, d: 0.86, s: 'ny24' },
     vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
     t10: { n: 'Treasury 10 anos', v: 5.02, bp: 0, s: 'ceo22' },
     t2: { n: 'Treasury 2 anos', v: 4.85, bp: -1, s: 'ceo22' }
