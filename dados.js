@@ -1,9 +1,14 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-22',
-  updatedAt: '23/12/2026 às 18:10',
-  asOfLabel: 'Depois do fechamento de quarta-feira, 23/12/2026: só o dólar (R$ 5,6476) e a PTAX (R$ 5,6568) estão atualizados para o dia. As fontes consultadas ainda não traziam o fechamento oficial de 23/12 para os demais blocos, que seguem com o fechamento de terça-feira, 22/12/2026: Ibovespa, DIs, IFIX, DXY, EUR/USD, Wall Street, Treasuries, petróleo e ouro. Seguem com datas anteriores: Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX (21/12), minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  asOf: '2026-12-23',
+  updatedAt: '24/12/2026 às 08:11',
+  asOfLabel: 'Antes da abertura de quinta-feira, 24/12/2026 (véspera de Natal): Ibovespa, IFIX, dólar, PTAX, Wall Street, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), bitcoin (7h03 de 22/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
+    bp23: { n: 'BPMoney (Ibovespa, máxima, mínima, volume, Wall Street, Brent e WTI, fechamento de 23/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/' },
+    jp23: { n: 'Jovem Pan (Ibovespa: fechamento, maiores altas e baixas, 23/12/2026)', u: 'https://jovempan.com.br/economia/ibovespa-fecha-23-12-2026' },
+    sm23: { n: 'SpaceMoney (Ibovespa: fechamento, maiores altas e baixas, 23/12/2026)', u: 'https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-23-12-2026' },
+    tm23: { n: 'Trademap (Ibovespa: variação no mês e no ano, 23/12/2026)', u: 'https://trademap.com.br/noticias/news-8747011' },
+    fii23: { n: 'FIIs.com.br (IFIX, fechamento de 23/12/2026)', u: 'https://fiis.com.br/noticias/ifix-alta-semana-natal-23-12-2026/' },
     dol23: { n: 'BPMoney (dólar à vista, fechamento de 23/12/2026, publicado às 17h43)', u: 'https://bpmoney.com.br/mercado/cambio/dolar-cai-564-equipe-trabuco-confirmada/' },
     ptax23: { n: 'Piranot (PTAX de venda, 23/12/2026)', u: 'https://www.piranot.com.br/2026/12/23/noticias/economia/dolar-ptax-fecha-em-r-56568-nesta-quarta-feira-23-12-2026-veja-a/' },
     tb23: { n: 'Times Brasil (Ibovespa e dólar às 10h50 de 23/12/2026)', u: 'https://timesbrasil.com.br/investimentos/bolsa/ibovespa-dolar-hoje-23-de-dezembro-2026/' },
@@ -76,12 +81,12 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 165945, d: -0.86, pts: -1443.53, ant: 167388.40, max: 167336, min: 164592, mes: -6.95, ano: 2.99, vol: 21.20, s: 'ibov22', s2: 'jp22' },
-    altas: { s: 'jp22', v: [['VAMO3', 4.74], ['SANB11', 2.20], ['PRIO3', 1.61], ['RADL3', 1.12], ['PETR3', 1.08]] },
-    baixas: { s: 'jp22', v: [['HAPV3', -8.84], ['MRVE3', -5.09], ['CSAN3', -4.56], ['MBRF3', -4.07], ['ASAI3', -3.76]] }
+    ibov: { v: 166987, d: 0.63, pts: 1042.56, ant: 165944.87, max: 167098, min: 165299, mes: -6.37, ano: 3.64, vol: 14.75, s: 'bp23', s2: 'tm23' },
+    altas: { s: 'jp23', v: [['KLBN11', 3.84], ['POMO4', 3.67], ['EMBJ3', 3.42], ['MGLU3', 3.23]] },
+    baixas: { s: 'jp23', v: [['CSMG3', -4.39], ['HAPV3', -3.73], ['CEAB3', -2.75], ['BRAV3', -1.74], ['UGPA3', -1.73]] }
   },
   fiis: {
-    ifix: { v: 3561.16, d: 0.36, pts: 12.94, ant: 3548.22, abre: 3548.77, max: 3561.56, min: 3529.00, s52min: 3417.11, s52max: 3997.00, s: 'fii22' },
+    ifix: { v: 3626.87, d: 1.85, pts: 65.71, ant: 3561.16, abre: 3561.76, max: 3626.87, min: 3561.68, s52min: 3417.11, s52max: 3997.00, s: 'fii23' },
     altas: [['BTCI11', 3.18], ['BPML11', 2.96]],
     baixas: [['SPXS11', -3.23], ['BLMG11', -1.54]]
   },
@@ -93,16 +98,16 @@ var MKT = {
     btc: { v: 45339, d: 0.79, s: 'spn22' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7318.07, d: -0.42, s: 'ny22' },
-    ndq: { n: 'Nasdaq', v: 24745.98, d: -1.08, s: 'ny22' },
-    dji: { n: 'Dow Jones', v: 49781.23, d: -0.04, s: 'ny22' },
+    spx: { n: 'S&P 500', v: 7378.44, d: 0.82, s: 'bp23' },
+    ndq: { n: 'Nasdaq', v: 25028.96, d: 1.14, s: 'bp23' },
+    dji: { n: 'Dow Jones', v: 50106.46, d: 0.65, s: 'bp23' },
     vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
     t10: { n: 'Treasury 10 anos', v: 5.02, bp: 0, s: 'ceo22' },
     t2: { n: 'Treasury 2 anos', v: 4.85, bp: -1, s: 'ceo22' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 91.34, d: 3.10, u: 'US$/barril, fechamento de 22/12', s: 'oil22' },
-    wti: { n: 'Petróleo WTI', v: 83.34, d: 3.27, u: 'US$/barril, fechamento de 22/12', s: 'oil22' },
+    brent: { n: 'Petróleo Brent', v: 90.65, d: -3.46, u: 'US$/barril, fechamento de 23/12', s: 'bp23' },
+    wti: { n: 'Petróleo WTI', v: 81.29, d: -3.62, u: 'US$/barril, fechamento de 23/12', s: 'bp23' },
     ouro: { n: 'Ouro', v: 3613.90, d: -0.61, u: 'US$/onça, fechamento de 22/12', s: 'ceo22' },
     minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12 (leitura das 8h12)', s: 'exame' }
   }
