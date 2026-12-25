@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-23',
-  updatedAt: '25/12/2026 às 08:12',
-  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12 (Natal); as negociações voltam em 28/12. Sem novos fechamentos publicados até as 8h de 25/12. Ibovespa, IFIX, dólar, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Wall Street (fechamento de quinta-feira, 24/12), PTAX (24/12) e bitcoin (6h03 de 24/12) estão atualizados. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '25/12/2026 às 18:05',
+  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12 (Natal); as negociações voltam em 28/12. Sem novos fechamentos publicados até as 18h de 25/12. Ibovespa, IFIX, dólar, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Wall Street (fechamento de quinta-feira, 24/12), PTAX (24/12) e bitcoin (6h03 de 24/12) estão atualizados. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
   src: {
     ny24: { n: 'Vitória News/Estadão Conteúdo (S&P 500, Nasdaq e Dow Jones, fechamento de 24/12/2026)', u: 'https://vitorianews.com.br/bolsas-de-ny-fecham-em-alta-com-alivio-do-petroleo-e-continuidade-de-tregua-comercial-eua-china' },
     ptax24: { n: 'Piranot (PTAX de venda, 24/12/2026)', u: 'https://www.piranot.com.br/2026/12/24/noticias/economia/dolar-ptax-fecha-em-r-56779-nesta-quinta-feira-24-12-2026-veja-a/' },
