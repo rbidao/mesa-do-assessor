@@ -1,9 +1,10 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-28',
-  updatedAt: '28/12/2026 às 11:30',
-  asOfLabel: 'Parcial de segunda-feira, 28/12/2026, por volta das 10h30 (pregão em andamento). Ibovespa, dólar, DXY, Focus e bitcoin (0h03) são de hoje. Seguem com data anterior: máxima do dia, volume, mês e ano do Ibovespa e maiores altas e baixas (23/12); IFIX e FIIs (23/12 e 22/12); DIs (22/12); Tesouro (21/12); PTAX, EUR/USD, Wall Street, petróleo e ouro (24/12); Treasuries (22/12); VIX e minério (21/12); IPCA (novembro).',
+  updatedAt: '28/12/2026 às 14:10',
+  asOfLabel: 'Parcial de segunda-feira, 28/12/2026, por volta das 13h (pregão em andamento). Ibovespa (13h03), mínima do dia, dólar (13h03), maiores altas e baixas do Ibovespa (por volta das 12h), DXY e Focus (10h30) e bitcoin (0h03) são de hoje. Seguem com data anterior: máxima do dia, volume, mês e ano do Ibovespa (23/12); IFIX e FIIs (23/12 e 22/12); DIs (22/12); Tesouro (21/12); PTAX, EUR/USD, Wall Street, petróleo e ouro (24/12); Treasuries (22/12); VIX e minério (21/12); IPCA (novembro).',
   src: {
+    mi28: { n: 'Melhor Investimento (Ibovespa e dólar às 13h03, mínima do dia e maiores altas e baixas por volta das 12h de 28/12/2026)', u: 'https://melhorinvestimento.net/noticias/ataque-a-cuba-ibovespa-dolar' },
     mt28: { n: 'Money Times (Ibovespa, dólar e DXY por volta das 10h30 e Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
     tm28: { n: 'Trademap (Ibovespa na abertura, 10h10 de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8751105' },
     spn28: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 0h03 de 28/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-28-12-2026' },
@@ -92,9 +93,9 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 165243.99, d: -1.05, pts: -1743.44, ant: 166987.43, max: 165911, min: 165166, mes: -6.37, ano: 3.64, vol: 14.75, s: 'mt28', s2: 'tm28' },
-    altas: { s: 'jp23', v: [['KLBN11', 3.84], ['POMO4', 3.67], ['EMBJ3', 3.42], ['MGLU3', 3.23]] },
-    baixas: { s: 'jp23', v: [['CSMG3', -4.39], ['HAPV3', -3.73], ['CEAB3', -2.75], ['BRAV3', -1.74], ['UGPA3', -1.73]] }
+    ibov: { v: 166074, d: -0.55, pts: -913.43, ant: 166987.43, max: 165911, min: 165165, mes: -6.37, ano: 3.64, vol: 14.75, s: 'mi28', s2: 'bp23' },
+    altas: { s: 'mi28', v: [['PRIO3', 3.04], ['CSNA3', 1.68], ['PETR3', 0.76]] },
+    baixas: { s: 'mi28', v: [['MGLU3', -5.58], ['NATU3', -4.68], ['CEAB3', -3.57]] }
   },
   fiis: {
     ifix: { v: 3626.87, d: 1.85, pts: 65.71, ant: 3561.16, abre: 3561.76, max: 3626.87, min: 3561.68, s52min: 3417.11, s52max: 3997.00, s: 'fii23' },
@@ -102,7 +103,7 @@ var MKT = {
     baixas: [['SPXS11', -3.23], ['BLMG11', -1.54]]
   },
   cambio: {
-    usd: { v: 5.6769, d: 0.52, nota: 'parcial de 28/12, por volta das 10h30', s: 'mt28' },
+    usd: { v: 5.669, d: 0.44, nota: 'parcial de 28/12, às 13h03', s: 'mi28' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
     dxy: { v: 106.33, d: 0.26, s: 'mt28' },
