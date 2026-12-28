@@ -1,9 +1,12 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-23',
-  updatedAt: '28/12/2026 às 08:05',
-  asOfLabel: 'Antes da abertura de segunda-feira, 28/12/2026. A B3 não teve pregão em 24 e 25/12; Ibovespa, IFIX e dólar à vista trazem o fechamento de quarta-feira, 23/12. Atualizados: petróleo, ouro e Wall Street (fechamento de 24/12), PTAX, EUR/USD e DXY (24/12) e bitcoin (23h03 de 25/12). Seguem com datas anteriores: DIs (22/12), Treasuries e VIX, Tesouro (21/12), maiores altas e baixas de FIIs (22/12) e Focus (21/12; o de hoje sai às 8h30). Minério (21/12) e IPCA (novembro).',
+  asOf: '2026-12-28',
+  updatedAt: '28/12/2026 às 11:30',
+  asOfLabel: 'Parcial de segunda-feira, 28/12/2026, por volta das 10h30 (pregão em andamento). Ibovespa, dólar, DXY, Focus e bitcoin (0h03) são de hoje. Seguem com data anterior: máxima do dia, volume, mês e ano do Ibovespa e maiores altas e baixas (23/12); IFIX e FIIs (23/12 e 22/12); DIs (22/12); Tesouro (21/12); PTAX, EUR/USD, Wall Street, petróleo e ouro (24/12); Treasuries (22/12); VIX e minério (21/12); IPCA (novembro).',
   src: {
+    mt28: { n: 'Money Times (Ibovespa, dólar e DXY por volta das 10h30 e Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
+    tm28: { n: 'Trademap (Ibovespa na abertura, 10h10 de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8751105' },
+    spn28: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 0h03 de 28/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-28-12-2026' },
     oil24: { n: 'O Povo/Estadão Conteúdo (Brent e WTI, fechamento de 24/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/24/petroleo-fecha-em-queda-com-reducao-das-tensoes-eua-ira-e-pregao-reduzido-por-recesso-de-natal.html' },
     ouro24: { n: 'O Povo/Estadão Conteúdo (ouro Comex, fechamento de 24/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/24/ouro-fecha-em-alta-e-estende-ganhos-em-sessao-com-liquidez-limitada-pelo-feriado-de-natal.html' },
     dxy24: { n: 'Ámbito (DXY e EUR/USD, fechamento de 24/12/2026)', u: 'https://www.ambito.com/uruguay/el-dolar-global-retrocedio-pero-se-encamina-cerrar-el-ano-su-mejor-desempeno-2022-n6359579' },
@@ -53,7 +56,8 @@ var MKT = {
     di21: { n: 'Estadão Conteúdo/DGABC (taxas dos DIs jan/28, jan/29 e jan/31 e Treasury de 10 anos, fechamento de 21/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4375737/taxas-de-juros-fecham-estaveis-em-pregao-com-liquidez-baixa-e-sem-direcionadores' },
     inv: { n: 'Investrade (Brent, WTI, ouro e EUR/USD, fechamento de 21/12/2026)', u: 'https://investrade.com/market-review-december-21-2026/' },
     tesouro: { n: 'InvestNews (Tesouro Direto, 9h59 de 21/12/2026)', u: 'https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/' },
-    focus: { n: 'Exame (Boletim Focus de 21/12/2026)', u: 'https://exame.com/economia/focus-dolar-568-dezembro-2026/' },
+    focus: { n: 'IstoÉ Dinheiro (Boletim Focus de 28/12/2026)', u: 'https://istoedinheiro.com.br/boletim-focus-ipca-pib-selic-dolar-28-12-2026' },
+    focus2: { n: 'Money Times (Boletim Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
     copom: { n: 'Suno (Copom, 09/12/2026)', u: 'https://www.suno.com.br/noticias/copom-mantem-selic-dezembro-2026/' },
     ipca: { n: 'IBGE (IPCA de novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
     ipcaAno: { n: 'IBGE (IPCA acumulado no ano até novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
@@ -65,12 +69,12 @@ var MKT = {
     ipca12: { v: 4.82, ant: 4.63, nota: 'acumulado em 12 meses até novembro', s: 'ipca' },
     ipcaAno: { v: 4.47, nota: 'acumulado em 2026', s: 'ipcaAno' }
   },
-  focus: { s: 'focus', data: 'divulgado em 21/12',
+  focus: { s: 'focus', data: 'divulgado em 28/12',
     linhas: [
-      { k: 'IPCA', a26: 5.20, a26ant: 5.20, a27: 5.38, a27ant: 5.32, u: '%' },
-      { k: 'Selic (fim do ano)', a26: 13.75, a26ant: 13.75, a27: 12.75, a27ant: 13.00, u: '%' },
-      { k: 'Dólar (fim do ano)', a26: 5.68, a26ant: 5.60, a27: 5.55, a27ant: 5.50, u: 'R$' },
-      { k: 'PIB', a26: 1.69, a26ant: 1.70, a27: 0.60, a27ant: 0.70, u: '%' }
+      { k: 'IPCA', a26: 5.21, a26ant: 5.20, a27: 5.38, a27ant: 5.38, u: '%' },
+      { k: 'Selic (fim do ano)', a26: 13.75, a26ant: 13.75, a27: 12.75, a27ant: 12.75, u: '%' },
+      { k: 'Dólar (fim do ano)', a26: 5.68, a26ant: 5.68, a27: 5.55, a27ant: 5.55, u: 'R$' },
+      { k: 'PIB', a26: 1.67, a26ant: 1.69, a27: 0.60, a27ant: 0.60, u: '%' }
     ] },
   di: { s: 'di22', s2: 'ibov22', fech: '22/12, fechamento (jan/29, jan/31 e jan/33 pela leitura do InfoMoney)', ant: 'fechamento de 21/12',
     v: [ ['jan/28', 13.540, 13.574], ['jan/29', 13.440, 13.430], ['jan/31', 13.585, 13.610], ['jan/33', 13.745, 13.765], ['jan/35', 13.765, 13.862] ] },
@@ -88,7 +92,7 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166987, d: 0.63, pts: 1042.56, ant: 165944.87, max: 167098, min: 165299, mes: -6.37, ano: 3.64, vol: 14.75, s: 'bp23', s2: 'tm23' },
+    ibov: { v: 165243.99, d: -1.05, pts: -1743.44, ant: 166987.43, max: 165911, min: 165166, mes: -6.37, ano: 3.64, vol: 14.75, s: 'mt28', s2: 'tm28' },
     altas: { s: 'jp23', v: [['KLBN11', 3.84], ['POMO4', 3.67], ['EMBJ3', 3.42], ['MGLU3', 3.23]] },
     baixas: { s: 'jp23', v: [['CSMG3', -4.39], ['HAPV3', -3.73], ['CEAB3', -2.75], ['BRAV3', -1.74], ['UGPA3', -1.73]] }
   },
@@ -98,11 +102,11 @@ var MKT = {
     baixas: [['SPXS11', -3.23], ['BLMG11', -1.54]]
   },
   cambio: {
-    usd: { v: 5.6476, d: -0.10, nota: 'fechamento de 23/12', s: 'dol23' },
+    usd: { v: 5.6769, d: 0.52, nota: 'parcial de 28/12, por volta das 10h30', s: 'mt28' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
-    dxy: { v: 106.07, d: -0.27, s: 'dxy24' },
-    btc: { v: 50002, d: 0.29, s: 'spn25' },
+    dxy: { v: 106.33, d: 0.26, s: 'mt28' },
+    btc: { v: 48552, d: -1.40, s: 'spn28' },
   },
   global: {
     spx: { n: 'S&P 500', v: 7430.93, d: 0.71, s: 'ny24' },
