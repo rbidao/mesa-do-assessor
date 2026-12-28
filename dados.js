@@ -1,9 +1,13 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-23',
-  updatedAt: '25/12/2026 às 18:05',
-  asOfLabel: 'B3 sem pregão em 24/12 (véspera de Natal) e 25/12 (Natal); as negociações voltam em 28/12. Sem novos fechamentos publicados até as 18h de 25/12. Ibovespa, IFIX, dólar, Brent e WTI trazem o fechamento de quarta-feira, 23/12/2026. Wall Street (fechamento de quinta-feira, 24/12), PTAX (24/12) e bitcoin (6h03 de 24/12) estão atualizados. Seguem com datas anteriores: DIs, EUR/USD, DXY, Treasuries e ouro (fechamento de 22/12), maiores altas e baixas de FIIs (22/12), Tesouro (9h59 de 21/12), VIX e minério de ferro (21/12), Focus (21/12) e IPCA (novembro).',
+  updatedAt: '28/12/2026 às 08:05',
+  asOfLabel: 'Antes da abertura de segunda-feira, 28/12/2026. A B3 não teve pregão em 24 e 25/12; Ibovespa, IFIX e dólar à vista trazem o fechamento de quarta-feira, 23/12. Atualizados: petróleo, ouro e Wall Street (fechamento de 24/12), PTAX, EUR/USD e DXY (24/12) e bitcoin (23h03 de 25/12). Seguem com datas anteriores: DIs (22/12), Treasuries e VIX, Tesouro (21/12), maiores altas e baixas de FIIs (22/12) e Focus (21/12; o de hoje sai às 8h30). Minério (21/12) e IPCA (novembro).',
   src: {
+    oil24: { n: 'O Povo/Estadão Conteúdo (Brent e WTI, fechamento de 24/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/24/petroleo-fecha-em-queda-com-reducao-das-tensoes-eua-ira-e-pregao-reduzido-por-recesso-de-natal.html' },
+    ouro24: { n: 'O Povo/Estadão Conteúdo (ouro Comex, fechamento de 24/12/2026)', u: 'https://www.opovo.com.br/noticias/economia/2026/12/24/ouro-fecha-em-alta-e-estende-ganhos-em-sessao-com-liquidez-limitada-pelo-feriado-de-natal.html' },
+    dxy24: { n: 'Ámbito (DXY e EUR/USD, fechamento de 24/12/2026)', u: 'https://www.ambito.com/uruguay/el-dolar-global-retrocedio-pero-se-encamina-cerrar-el-ano-su-mejor-desempeno-2022-n6359579' },
+    spn25: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 23h03 de 25/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-25-12-2026/' },
     ny24: { n: 'Vitória News/Estadão Conteúdo (S&P 500, Nasdaq e Dow Jones, fechamento de 24/12/2026)', u: 'https://vitorianews.com.br/bolsas-de-ny-fecham-em-alta-com-alivio-do-petroleo-e-continuidade-de-tregua-comercial-eua-china' },
     ptax24: { n: 'Piranot (PTAX de venda, 24/12/2026)', u: 'https://www.piranot.com.br/2026/12/24/noticias/economia/dolar-ptax-fecha-em-r-56779-nesta-quinta-feira-24-12-2026-veja-a/' },
     spn24: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 6h03 de 24/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-24-12-2026' },
@@ -96,9 +100,9 @@ var MKT = {
   cambio: {
     usd: { v: 5.6476, d: -0.10, nota: 'fechamento de 23/12', s: 'dol23' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
-    eurusd: { v: 1.0703, d: 0.21, s: 'ceo22' },
-    dxy: { v: 106.10, d: -0.05, s: 'gps22' },
-    btc: { v: 48025, d: 2.18, s: 'spn24' },
+    eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
+    dxy: { v: 106.07, d: -0.27, s: 'dxy24' },
+    btc: { v: 50002, d: 0.29, s: 'spn25' },
   },
   global: {
     spx: { n: 'S&P 500', v: 7430.93, d: 0.71, s: 'ny24' },
@@ -109,9 +113,9 @@ var MKT = {
     t2: { n: 'Treasury 2 anos', v: 4.85, bp: -1, s: 'ceo22' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 90.65, d: -3.46, u: 'US$/barril, fechamento de 23/12', s: 'bp23' },
-    wti: { n: 'Petróleo WTI', v: 81.29, d: -3.62, u: 'US$/barril, fechamento de 23/12', s: 'bp23' },
-    ouro: { n: 'Ouro', v: 3613.90, d: -0.61, u: 'US$/onça, fechamento de 22/12', s: 'ceo22' },
+    brent: { n: 'Petróleo Brent', v: 88.22, d: -0.26, u: 'US$/barril, fechamento de 24/12', s: 'oil24' },
+    wti: { n: 'Petróleo WTI', v: 80.93, d: -0.44, u: 'US$/barril, fechamento de 24/12', s: 'oil24' },
+    ouro: { n: 'Ouro', v: 3646.70, d: 0.78, u: 'US$/onça, Comex, fechamento de 24/12', s: 'ouro24' },
     minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12 (leitura das 8h12)', s: 'exame' }
   }
 };
