@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-28',
-  updatedAt: '29/12/2026 às 08:11',
-  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026 (pregão encerrado; abertura de hoje às 10h). Ibovespa, IFIX, dólar à vista, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); DXY (parcial de 28/12, 10h30); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
+  updatedAt: '29/12/2026 às 11:10',
+  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026 (pregão de terça, 29/12, em andamento; as parciais divulgadas até as 11h divergem entre as fontes e não foram incorporadas). Ibovespa, IFIX, dólar à vista, DXY, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
   src: {
     bi28: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 28/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-estavel-em-dia-de-cautela-com-ataque-a-cuba-dolar-vai-a-r-568/' },
     tm28c: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8753796' },
@@ -10,6 +10,7 @@ var MKT = {
     di28: { n: 'Floresta Notícias/Estadão Conteúdo (DIs jan/28, jan/29, jan/31 e jan/33, fechamento de 28/12/2026)', u: 'https://www.florestanoticias.com/2026/12/28/juros-futuros-sobem-com-foco-em-gasolina-e-repercussao-de-ataque-dos-eua-a-cuba/' },
     dc28: { n: 'Diário do Comércio (dólar comercial, fechamento de 28/12/2026)', u: 'https://diariodocomercio.com.br/financas/dolar-sobe-ataque-eua-cuba-bolsa-estavel/' },
     ny28: { n: 'InfoMoney (S&P 500, Nasdaq e Dow Jones, fechamento de 28/12/2026)', u: 'https://www.infomoney.com.br/mercados/wall-street-fecha-em-baixa-com-tensao-entre-eua-e-cuba-e-incerteza-sobre-chips/' },
+    ex28: { n: 'Exame (Ibovespa, dólar e DXY, fechamento de 28/12/2026)', u: 'https://exame.com/invest/mercados/ibovespa-hoje-28-12-2026/' },
     mi28: { n: 'Melhor Investimento (Ibovespa e dólar às 13h03, mínima do dia e maiores altas e baixas por volta das 12h de 28/12/2026)', u: 'https://melhorinvestimento.net/noticias/ataque-a-cuba-ibovespa-dolar' },
     mt28: { n: 'Money Times (Ibovespa, dólar e DXY por volta das 10h30 e Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
     tm28: { n: 'Trademap (Ibovespa na abertura, 10h10 de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8751105' },
@@ -112,7 +113,7 @@ var MKT = {
     usd: { v: 5.679, d: 0.54, nota: 'fechamento de 28/12', s: 'dc28' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
-    dxy: { v: 106.33, d: 0.26, s: 'mt28' },
+    dxy: { v: 106.43, d: 0.35, s: 'ex28' },
     btc: { v: 48552, d: -1.40, s: 'spn28' },
   },
   global: {
