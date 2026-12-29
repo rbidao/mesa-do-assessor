@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-28',
-  updatedAt: '29/12/2026 às 14:15',
-  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026 (pregão de terça, 29/12, em andamento; as parciais divulgadas até as 14h só trazem leituras da manhã e divergem entre as fontes, por isso não foram incorporadas). Ibovespa, IFIX, dólar à vista, DXY, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
+  updatedAt: '29/12/2026 às 18:10',
+  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026. O fechamento de terça, 29/12, ainda não estava disponível nas fontes consultadas às 18h, e as parciais da manhã divergem entre si, por isso não foram incorporadas. Ibovespa, IFIX, dólar à vista, DXY, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
   src: {
     bi28: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 28/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-estavel-em-dia-de-cautela-com-ataque-a-cuba-dolar-vai-a-r-568/' },
     tm28c: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8753796' },
