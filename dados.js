@@ -1,9 +1,15 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-28',
-  updatedAt: '28/12/2026 às 14:10',
-  asOfLabel: 'Parcial de segunda-feira, 28/12/2026, por volta das 13h (pregão em andamento). Ibovespa (13h03), mínima do dia, dólar (13h03), maiores altas e baixas do Ibovespa (por volta das 12h), DXY e Focus (10h30) e bitcoin (0h03) são de hoje. Seguem com data anterior: máxima do dia, volume, mês e ano do Ibovespa (23/12); IFIX e FIIs (23/12 e 22/12); DIs (22/12); Tesouro (21/12); PTAX, EUR/USD, Wall Street, petróleo e ouro (24/12); Treasuries (22/12); VIX e minério (21/12); IPCA (novembro).',
+  updatedAt: '29/12/2026 às 08:11',
+  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026 (pregão encerrado; abertura de hoje às 10h). Ibovespa, IFIX, dólar à vista, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); DXY (parcial de 28/12, 10h30); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
   src: {
+    bi28: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 28/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-estavel-em-dia-de-cautela-com-ataque-a-cuba-dolar-vai-a-r-568/' },
+    tm28c: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8753796' },
+    fii28: { n: 'FIIs.com.br (IFIX, maiores altas e baixas de FIIs, fechamento de 28/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-28-dezembro-2026/' },
+    di28: { n: 'Floresta Notícias/Estadão Conteúdo (DIs jan/28, jan/29, jan/31 e jan/33, fechamento de 28/12/2026)', u: 'https://www.florestanoticias.com/2026/12/28/juros-futuros-sobem-com-foco-em-gasolina-e-repercussao-de-ataque-dos-eua-a-cuba/' },
+    dc28: { n: 'Diário do Comércio (dólar comercial, fechamento de 28/12/2026)', u: 'https://diariodocomercio.com.br/financas/dolar-sobe-ataque-eua-cuba-bolsa-estavel/' },
+    ny28: { n: 'InfoMoney (S&P 500, Nasdaq e Dow Jones, fechamento de 28/12/2026)', u: 'https://www.infomoney.com.br/mercados/wall-street-fecha-em-baixa-com-tensao-entre-eua-e-cuba-e-incerteza-sobre-chips/' },
     mi28: { n: 'Melhor Investimento (Ibovespa e dólar às 13h03, mínima do dia e maiores altas e baixas por volta das 12h de 28/12/2026)', u: 'https://melhorinvestimento.net/noticias/ataque-a-cuba-ibovespa-dolar' },
     mt28: { n: 'Money Times (Ibovespa, dólar e DXY por volta das 10h30 e Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
     tm28: { n: 'Trademap (Ibovespa na abertura, 10h10 de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8751105' },
@@ -77,8 +83,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.68, a26ant: 5.68, a27: 5.55, a27ant: 5.55, u: 'R$' },
       { k: 'PIB', a26: 1.67, a26ant: 1.69, a27: 0.60, a27ant: 0.60, u: '%' }
     ] },
-  di: { s: 'di22', s2: 'ibov22', fech: '22/12, fechamento (jan/29, jan/31 e jan/33 pela leitura do InfoMoney)', ant: 'fechamento de 21/12',
-    v: [ ['jan/28', 13.540, 13.574], ['jan/29', 13.440, 13.430], ['jan/31', 13.585, 13.610], ['jan/33', 13.745, 13.765], ['jan/35', 13.765, 13.862] ] },
+  di: { s: 'di28', s2: 'ibov22', fech: '28/12, fechamento (jan/35 segue de 22/12)', ant: 'ajuste anterior',
+    v: [ ['jan/28', 13.515, 13.487], ['jan/29', 13.415, 13.349], ['jan/31', 13.660, 13.558], ['jan/33', 13.830, 13.723], ['jan/35', 13.765, 13.862] ] },
   tesouro: { s: 'tesouro', s2: 'tesouro', data: '21/12/2026 (9h59)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1068%', 20472.31, '01/03/2031'],
@@ -93,26 +99,26 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166074, d: -0.55, pts: -913.43, ant: 166987.43, max: 165911, min: 165165, mes: -6.37, ano: 3.64, vol: 14.75, s: 'mi28', s2: 'bp23' },
-    altas: { s: 'mi28', v: [['PRIO3', 3.04], ['CSNA3', 1.68], ['PETR3', 0.76]] },
-    baixas: { s: 'mi28', v: [['MGLU3', -5.58], ['NATU3', -4.68], ['CEAB3', -3.57]] }
+    ibov: { v: 166995, d: 0.01, pts: 7.35, ant: 166987.43, max: 166995, min: 165166, mes: -6.36, ano: 3.64, vol: 19.4, s: 'bi28', s2: 'tm28c' },
+    altas: { s: 'tm28c', v: [['MGLU3', 12.39], ['CSNA3', 5.72], ['PRIO3', 3.71], ['BRAV3', 1.67], ['BBSE3', 1.63]] },
+    baixas: { s: 'tm28c', v: [['NATU3', -4.68], ['HAPV3', -4.65], ['MRVE3', -4.02], ['RENT3', -3.59], ['VAMO3', -3.40]] }
   },
   fiis: {
-    ifix: { v: 3626.87, d: 1.85, pts: 65.71, ant: 3561.16, abre: 3561.76, max: 3626.87, min: 3561.68, s52min: 3417.11, s52max: 3997.00, s: 'fii23' },
-    altas: [['BTCI11', 3.18], ['BPML11', 2.96]],
-    baixas: [['SPXS11', -3.23], ['BLMG11', -1.54]]
+    ifix: { v: 3607.95, d: -0.52, pts: -18.92, ant: 3626.87, abre: 3627.35, max: 3628.73, min: 3597.96, s52min: 3417.11, s52max: 3997.00, s: 'fii28' },
+    altas: [['SNEL11', 2.86], ['VGRI11', 2.09]],
+    baixas: [['CACR11', -4.97], ['PSEC11', -3.05], ['TGAR11', -3.00]]
   },
   cambio: {
-    usd: { v: 5.669, d: 0.44, nota: 'parcial de 28/12, às 13h03', s: 'mi28' },
+    usd: { v: 5.679, d: 0.54, nota: 'fechamento de 28/12', s: 'dc28' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
     dxy: { v: 106.33, d: 0.26, s: 'mt28' },
     btc: { v: 48552, d: -1.40, s: 'spn28' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7430.93, d: 0.71, s: 'ny24' },
-    ndq: { n: 'Nasdaq', v: 25187.15, d: 0.63, s: 'ny24' },
-    dji: { n: 'Dow Jones', v: 50539.15, d: 0.86, s: 'ny24' },
+    spx: { n: 'S&P 500', v: 7418.97, d: -0.16, s: 'ny28' },
+    ndq: { n: 'Nasdaq', v: 25090.63, d: -0.38, s: 'ny28' },
+    dji: { n: 'Dow Jones', v: 50481.92, d: -0.11, s: 'ny28' },
     vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
     t10: { n: 'Treasury 10 anos', v: 5.02, bp: 0, s: 'ceo22' },
     t2: { n: 'Treasury 2 anos', v: 4.85, bp: -1, s: 'ceo22' }
