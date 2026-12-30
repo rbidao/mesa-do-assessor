@@ -1,9 +1,10 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-29',
-  updatedAt: '30/12/2026 às 11:12',
-  asOfLabel: 'Pregão de quarta-feira, 30/12/2026 (último de 2026) em andamento, por volta das 11h. Os números abaixo seguem sendo o fechamento de terça, 29/12: só havia fontes parciais da manhã de 30/12, sem máxima, mínima, DIs nem demais dados (às 10h26, Ibovespa perto de 168.472 pontos, alta de 0,15%, e dólar perto de R$ 5,67). Seguem com data anterior: IFIX e FIIs (28/12, fechamento de 29/12 não localizado); DI jan/33 (28/12) e jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD (24/12); Treasury 2 anos (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro). Bitcoin: 20h48 de 29/12.',
+  updatedAt: '30/12/2026 às 18:20',
+  asOfLabel: 'Último pregão de 2026 (quarta-feira, 30/12) já encerrado, mas o fechamento oficial da B3 ainda não estava publicado nas fontes às 18h. Só o dólar está atualizado para 30/12 (R$ 5,73, em alta de 0,92%, dado com duas casas). O restante segue com o fechamento de terça, 29/12 (Ibovespa 168.224,93 pontos), e com data anterior: IFIX e FIIs (28/12); DI jan/33 (28/12) e jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD (24/12); Treasury 2 anos (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro). Bitcoin: 20h48 de 29/12.',
   src: {
+    nc30: { n: 'NC News (dólar à vista, fechamento de 30/12/2026, publicado às 17h59)', u: 'https://ncnews.com.br/2026/12/30/dolar-ibovespa-fechamento-2026/' },
     bp30: { n: 'BPMoney (Ibovespa e dólar por volta das 10h26 de 30/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-no-ultimo-pregao-de-2026-dolar-recua-a-r-567/' },
     bi29: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 29/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-074-com-altas-de-petrobras-e-banco-do-brasil-dolar-cai-a-r-567/' },
     tm29: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 29/12/2026)', u: 'https://trademap.com.br/noticias/news-8758247' },
@@ -118,7 +119,7 @@ var MKT = {
     baixas: [['CACR11', -4.97], ['PSEC11', -3.05], ['TGAR11', -3.00]]
   },
   cambio: {
-    usd: { v: 5.6778, d: -0.03, nota: 'fechamento de 29/12', s: 'rep29' },
+    usd: { v: 5.73, d: 0.92, nota: 'fechamento de 30/12', s: 'nc30' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
     dxy: { v: 106.79, d: 0.33, s: 'fu29' },
