@@ -1,9 +1,16 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
-  asOf: '2026-12-28',
-  updatedAt: '29/12/2026 às 18:10',
-  asOfLabel: 'Fechamento de segunda-feira, 28/12/2026. O fechamento de terça, 29/12, ainda não estava disponível nas fontes consultadas às 18h, e as parciais da manhã divergem entre si, por isso não foram incorporadas. Ibovespa, IFIX, dólar à vista, DXY, DIs jan/28, jan/29, jan/31 e jan/33, S&P 500, Nasdaq, Dow Jones e Focus são de 28/12. Seguem com data anterior: DI jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD, petróleo e ouro (24/12); bitcoin (28/12, 0h03); Treasuries (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; IPCA (novembro).',
+  asOf: '2026-12-29',
+  updatedAt: '30/12/2026 às 08:20',
+  asOfLabel: 'Fechamento de terça-feira, 29/12/2026 (pré-abertura de quarta, 30/12, último pregão de 2026). Ibovespa, dólar à vista, DXY, DIs jan/28, jan/29 e jan/31, S&P 500, Nasdaq, Dow Jones, Treasury 10 anos, Brent, WTI e ouro são de 29/12. Seguem com data anterior: IFIX e FIIs (28/12, fechamento de 29/12 não localizado); DI jan/33 (28/12) e jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD (24/12); Treasury 2 anos (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro). Bitcoin: 20h48 de 29/12.',
   src: {
+    bi29: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 29/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-074-com-altas-de-petrobras-e-banco-do-brasil-dolar-cai-a-r-567/' },
+    tm29: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 29/12/2026)', u: 'https://trademap.com.br/noticias/news-8758247' },
+    di29: { n: 'Estadão Conteúdo/DGABC (DIs jan/28, jan/29 e jan/31, fechamento de 29/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4376939/juros-dis-perdem-forca-ao-longo-da-tarde-com-melhora-de-apetite-por-ativos-locais' },
+    rep29: { n: 'O Repórter (dólar comercial, fechamento de 29/12/2026)', u: 'https://oreporter.com/economia/dolar-fecha-queda-ibovespa-sobe-29-dezembro-2026' },
+    fu29: { n: 'The Fed Up Report (S&P 500, Nasdaq, Dow, Treasury 10 anos, DXY e ouro, fechamento de 29/12/2026)', u: 'https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-tuesday-c84' },
+    oil29: { n: 'SpaceMoney (Brent e WTI, fechamento de 29/12/2026)', u: 'https://www.spacemoney.com.br/commodities/petroleo-wti-brent-queda' },
+    spn29: { n: 'SpaceMoney (SpaceNow ao vivo: bitcoin, 20h48 de 29/12/2026)', u: 'https://www.spacemoney.com.br/spacenow/spacenow-ao-vivo-29-12-2026/' },
     bi28: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 28/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-estavel-em-dia-de-cautela-com-ataque-a-cuba-dolar-vai-a-r-568/' },
     tm28c: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 28/12/2026)', u: 'https://trademap.com.br/noticias/news-8753796' },
     fii28: { n: 'FIIs.com.br (IFIX, maiores altas e baixas de FIIs, fechamento de 28/12/2026)', u: 'https://fiis.com.br/noticias/ifix-fechamento-28-dezembro-2026/' },
@@ -84,8 +91,8 @@ var MKT = {
       { k: 'Dólar (fim do ano)', a26: 5.68, a26ant: 5.68, a27: 5.55, a27ant: 5.55, u: 'R$' },
       { k: 'PIB', a26: 1.67, a26ant: 1.69, a27: 0.60, a27ant: 0.60, u: '%' }
     ] },
-  di: { s: 'di28', s2: 'ibov22', fech: '28/12, fechamento (jan/35 segue de 22/12)', ant: 'ajuste anterior',
-    v: [ ['jan/28', 13.515, 13.487], ['jan/29', 13.415, 13.349], ['jan/31', 13.660, 13.558], ['jan/33', 13.830, 13.723], ['jan/35', 13.765, 13.862] ] },
+  di: { s: 'di29', s2: 'di28', fech: '29/12, fechamento (jan/33 segue de 28/12 e jan/35 de 22/12)', ant: 'ajuste anterior',
+    v: [ ['jan/28', 13.440, 13.467], ['jan/29', 13.325, 13.340], ['jan/31', 13.575, 13.560], ['jan/33', 13.830, 13.723], ['jan/35', 13.765, 13.862] ] },
   tesouro: { s: 'tesouro', s2: 'tesouro', data: '21/12/2026 (9h59)',
     v: [
       ['Tesouro Selic 2031', 'Selic + 0,1068%', 20472.31, '01/03/2031'],
@@ -100,9 +107,9 @@ var MKT = {
       ['Tesouro IPCA+ c/ juros semestrais 2060', 'IPCA + 7,22%', 4198.94, '15/08/2060']
     ] },
   bolsa: {
-    ibov: { v: 166995, d: 0.01, pts: 7.35, ant: 166987.43, max: 166995, min: 165166, mes: -6.36, ano: 3.64, vol: 19.4, s: 'bi28', s2: 'tm28c' },
-    altas: { s: 'tm28c', v: [['MGLU3', 12.39], ['CSNA3', 5.72], ['PRIO3', 3.71], ['BRAV3', 1.67], ['BBSE3', 1.63]] },
-    baixas: { s: 'tm28c', v: [['NATU3', -4.68], ['HAPV3', -4.65], ['MRVE3', -4.02], ['RENT3', -3.59], ['VAMO3', -3.40]] }
+    ibov: { v: 168224.93, d: 0.74, pts: 1228.05, ant: 166996.88, max: 168840.11, min: 166998.56, mes: -5.68, ano: 4.41, vol: 19.4, s: 'bi29', s2: 'tm29' },
+    altas: { s: 'tm29', v: [['HAPV3', 6.71], ['ASAI3', 4.26], ['VBBR3', 3.95], ['CSAN3', 3.85], ['UGPA3', 3.85]] },
+    baixas: { s: 'tm29', v: [['MGLU3', -19.76], ['BEEF3', -2.69], ['NATU3', -1.03], ['CSMG3', -0.82], ['VALE3', -0.69]] }
   },
   fiis: {
     ifix: { v: 3607.95, d: -0.52, pts: -18.92, ant: 3626.87, abre: 3627.35, max: 3628.73, min: 3597.96, s52min: 3417.11, s52max: 3997.00, s: 'fii28' },
@@ -110,24 +117,24 @@ var MKT = {
     baixas: [['CACR11', -4.97], ['PSEC11', -3.05], ['TGAR11', -3.00]]
   },
   cambio: {
-    usd: { v: 5.679, d: 0.54, nota: 'fechamento de 28/12', s: 'dc28' },
+    usd: { v: 5.6778, d: -0.03, nota: 'fechamento de 29/12', s: 'rep29' },
     ptax: { v: 5.6779, nota: 'venda, 24/12', s: 'ptax24' },
     eurusd: { v: 1.0708, d: 0.32, s: 'dxy24' },
-    dxy: { v: 106.43, d: 0.35, s: 'ex28' },
-    btc: { v: 48552, d: -1.40, s: 'spn28' },
+    dxy: { v: 106.79, d: 0.33, s: 'fu29' },
+    btc: { v: 48062, d: -1.85, s: 'spn29' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7418.97, d: -0.16, s: 'ny28' },
-    ndq: { n: 'Nasdaq', v: 25090.63, d: -0.38, s: 'ny28' },
-    dji: { n: 'Dow Jones', v: 50481.92, d: -0.11, s: 'ny28' },
+    spx: { n: 'S&P 500', v: 7393.40, d: -0.34, s: 'fu29' },
+    ndq: { n: 'Nasdaq', v: 24936.33, d: -0.61, s: 'fu29' },
+    dji: { n: 'Dow Jones', v: 50455.94, d: -0.05, s: 'fu29' },
     vix: { n: 'VIX', v: 17.21, dp: -0.18, s: 'exame' },
-    t10: { n: 'Treasury 10 anos', v: 5.02, bp: 0, s: 'ceo22' },
+    t10: { n: 'Treasury 10 anos', v: 5.07, bp: 3, s: 'fu29' },
     t2: { n: 'Treasury 2 anos', v: 4.85, bp: -1, s: 'ceo22' }
   },
   commod: {
-    brent: { n: 'Petróleo Brent', v: 88.22, d: -0.26, u: 'US$/barril, fechamento de 24/12', s: 'oil24' },
-    wti: { n: 'Petróleo WTI', v: 80.93, d: -0.44, u: 'US$/barril, fechamento de 24/12', s: 'oil24' },
-    ouro: { n: 'Ouro', v: 3646.70, d: 0.78, u: 'US$/onça, Comex, fechamento de 24/12', s: 'ouro24' },
+    brent: { n: 'Petróleo Brent', v: 87.18, d: -0.92, u: 'US$/barril, fechamento de 29/12', s: 'oil29' },
+    wti: { n: 'Petróleo WTI', v: 78.93, d: -1.20, u: 'US$/barril, fechamento de 29/12', s: 'oil29' },
+    ouro: { n: 'Ouro', v: 3554.60, d: -1.46, u: 'US$/onça, fechamento de 29/12', s: 'fu29' },
     minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12 (leitura das 8h12)', s: 'exame' }
   }
 };
