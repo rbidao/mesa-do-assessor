@@ -1,9 +1,10 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-29',
-  updatedAt: '30/12/2026 às 08:20',
-  asOfLabel: 'Fechamento de terça-feira, 29/12/2026 (pré-abertura de quarta, 30/12, último pregão de 2026). Ibovespa, dólar à vista, DXY, DIs jan/28, jan/29 e jan/31, S&P 500, Nasdaq, Dow Jones, Treasury 10 anos, Brent, WTI e ouro são de 29/12. Seguem com data anterior: IFIX e FIIs (28/12, fechamento de 29/12 não localizado); DI jan/33 (28/12) e jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD (24/12); Treasury 2 anos (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro). Bitcoin: 20h48 de 29/12.',
+  updatedAt: '30/12/2026 às 11:12',
+  asOfLabel: 'Pregão de quarta-feira, 30/12/2026 (último de 2026) em andamento, por volta das 11h. Os números abaixo seguem sendo o fechamento de terça, 29/12: só havia fontes parciais da manhã de 30/12, sem máxima, mínima, DIs nem demais dados (às 10h26, Ibovespa perto de 168.472 pontos, alta de 0,15%, e dólar perto de R$ 5,67). Seguem com data anterior: IFIX e FIIs (28/12, fechamento de 29/12 não localizado); DI jan/33 (28/12) e jan/35 (22/12); Tesouro (21/12); PTAX, EUR/USD (24/12); Treasury 2 anos (22/12); VIX e minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro). Bitcoin: 20h48 de 29/12.',
   src: {
+    bp30: { n: 'BPMoney (Ibovespa e dólar por volta das 10h26 de 30/12/2026)', u: 'https://bpmoney.com.br/mercado/ibovespa-sobe-no-ultimo-pregao-de-2026-dolar-recua-a-r-567/' },
     bi29: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima e volume de 29/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-074-com-altas-de-petrobras-e-banco-do-brasil-dolar-cai-a-r-567/' },
     tm29: { n: 'Trademap (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 29/12/2026)', u: 'https://trademap.com.br/noticias/news-8758247' },
     di29: { n: 'Estadão Conteúdo/DGABC (DIs jan/28, jan/29 e jan/31, fechamento de 29/12/2026)', u: 'https://www.dgabc.com.br/Noticia/4376939/juros-dis-perdem-forca-ao-longo-da-tarde-com-melhora-de-apetite-por-ativos-locais' },
