@@ -1,7 +1,7 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-30',
-  updatedAt: '01/01/2027 às 08:25',
+  updatedAt: '01/01/2027 às 14:10',
   asOfLabel: 'Feriado de 1º de janeiro, B3 fechada: números brasileiros do último pregão de 2026 (quarta-feira, 30/12). S&P 500, Nasdaq, Dow Jones, VIX e WTI com fechamento de Nova York de 31/12. Seguem com data anterior: Treasuries, Brent, ouro, DXY e bitcoin (30/12 ou antes); IFIX e FIIs (29/12); DI jan/33 (28/12) e jan/35 (29/12); Tesouro (21/12); EUR/USD (24/12); minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro).',
   src: {
     bi30: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima, volume e dólar de 30/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fica-perto-da-estabilidade-no-ultimo-pregao-do-ano-e-fecha-2026-com-valorizacao-de-471-dolar-vai-a-r-572/' },
