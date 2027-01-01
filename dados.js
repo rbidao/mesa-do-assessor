@@ -1,8 +1,8 @@
 /* Painel de mercado: fotografia do fechamento. Atualizado automaticamente (Claude busca e publica). */
 var MKT = {
   asOf: '2026-12-30',
-  updatedAt: '31/12/2026 às 14:10',
-  asOfLabel: 'B3 sem pregão hoje (31/12); números do último pregão de 2026 (quarta-feira, 30/12). Ibovespa, dólar, PTAX, DIs jan/28, jan/29 e jan/31, Wall Street, petróleo e ouro com fechamento de 30/12. IFIX e FIIs são de 29/12. Seguem com data anterior: DI jan/33 (28/12) e jan/35 (29/12); Tesouro (21/12); EUR/USD (24/12); DXY e bitcoin (29/12); minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro).',
+  updatedAt: '01/01/2027 às 08:25',
+  asOfLabel: 'Feriado de 1º de janeiro, B3 fechada: números brasileiros do último pregão de 2026 (quarta-feira, 30/12). S&P 500, Nasdaq, Dow Jones, VIX e WTI com fechamento de Nova York de 31/12. Seguem com data anterior: Treasuries, Brent, ouro, DXY e bitcoin (30/12 ou antes); IFIX e FIIs (29/12); DI jan/33 (28/12) e jan/35 (29/12); Tesouro (21/12); EUR/USD (24/12); minério (21/12); faixa de 52 semanas do IFIX; Focus (28/12); IPCA (novembro).',
   src: {
     bi30: { n: 'Bora Investir/B3 (Ibovespa: fechamento, máxima, mínima, volume e dólar de 30/12/2026)', u: 'https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fica-perto-da-estabilidade-no-ultimo-pregao-do-ano-e-fecha-2026-com-valorizacao-de-471-dolar-vai-a-r-572/' },
     sn30: { n: 'Suno (Ibovespa: mês, ano, maiores altas e baixas, fechamento de 30/12/2026)', u: 'https://suno.com.br/noticias/ibovespa-hoje-30-dezembro-2026-fechamento-vale' },
@@ -85,6 +85,8 @@ var MKT = {
     focus: { n: 'IstoÉ Dinheiro (Boletim Focus de 28/12/2026)', u: 'https://istoedinheiro.com.br/boletim-focus-ipca-pib-selic-dolar-28-12-2026' },
     focus2: { n: 'Money Times (Boletim Focus de 28/12/2026)', u: 'https://www.moneytimes.com.br/ibovespa-cai-mais-de-1-com-ultimo-boletim-focus-e-ataque-dos-eua-a-cuba-5-coisas-para-saber-antes-de-investir-hoje-28-davs/' },
     copom: { n: 'Suno (Copom, 09/12/2026)', u: 'https://www.suno.com.br/noticias/copom-mantem-selic-dezembro-2026/' },
+    ny31: { n: 'AP/Yahoo Finance (S&P 500, Nasdaq e Dow Jones, fechamento de 31/12/2026)', u: 'https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html' },
+    ts31: { n: 'TheStreet Pro (VIX e WTI, fechamento de 31/12/2026)', u: 'https://pro.thestreet.com/stock-market-today/2026-12-31' },
     ipca: { n: 'IBGE (IPCA de novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
     ipcaAno: { n: 'IBGE (IPCA acumulado no ano até novembro/2026)', u: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro' },
   },
@@ -135,16 +137,16 @@ var MKT = {
     btc: { v: 48062, d: -1.85, s: 'spn29' },
   },
   global: {
-    spx: { n: 'S&P 500', v: 7331.44, d: -0.84, s: 'ny30' },
-    ndq: { n: 'Nasdaq', v: 24729.82, d: -0.83, s: 'ny30' },
-    dji: { n: 'Dow Jones', v: 49962.51, d: -0.98, s: 'ny30' },
-    vix: { n: 'VIX', v: 16.82, dp: 1.27, s: 'ny30' },
+    spx: { n: 'S&P 500', v: 7265.61, d: -0.90, s: 'ny31' },
+    ndq: { n: 'Nasdaq', v: 24493.17, d: -0.96, s: 'ny31' },
+    dji: { n: 'Dow Jones', v: 49520.78, d: -0.88, s: 'ny31' },
+    vix: { n: 'VIX', v: 17.69, dp: 5.17, s: 'ts31' },
     t10: { n: 'Treasury 10 anos', v: 5.06, bp: -1, s: 'ny30' },
     t2: { n: 'Treasury 2 anos', v: 4.83, bp: -2, s: 'ny30' }
   },
   commod: {
     brent: { n: 'Petróleo Brent', v: 84.32, d: -3.28, u: 'US$/barril, fechamento de 30/12', s: 'oil30' },
-    wti: { n: 'Petróleo WTI', v: 76.36, d: -3.26, u: 'US$/barril, fechamento de 30/12', s: 'oil30' },
+    wti: { n: 'Petróleo WTI', v: 80.87, d: 5.9, u: 'US$/barril, fechamento de 31/12', s: 'ts31' },
     ouro: { n: 'Ouro', v: 3533.60, d: -0.86, u: 'US$/onça, fechamento de 30/12', s: 'au30' },
     minerio: { n: 'Minério de ferro', v: 91.64, d: -1.68, u: 'US$/t em Dalian, 21/12 (leitura das 8h12)', s: 'exame' }
   }
